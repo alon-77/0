@@ -7,8 +7,8 @@
 <style>
   :root {
     --bg-dark: #0f1117;
-    --panel: rgba(20, 23, 33, 0.92);
-    --border: rgba(255, 255, 255, 0.12);
+    --panel: rgba(20, 23, 33, 0.96);
+    --border: rgba(255, 255, 255, 0.14);
     --accent: #ff5c39;
     --accent-hover: #ff7759;
     --text: #f3f4f6;
@@ -28,26 +28,29 @@
 
   html, body {
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
     background: var(--bg-dark);
     color: var(--text);
     font-family: "Inter", "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
   }
 
   .app {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
     width: 100%;
-    height: 100%;
     position: relative;
+    background: radial-gradient(circle at 50% 30%, #1c2233 0%, #0b0d12 100%);
   }
 
-  .app.pseudo-fullscreen {
+  .app.pseudo-fullscreen,
+  .app:fullscreen {
     position: fixed;
     inset: 0;
     z-index: 9999;
     background: #000;
+    overflow-y: auto;
   }
 
   /* Top Toolbar */
@@ -56,13 +59,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 10px 14px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
-    flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
+    position: sticky;
+    top: 0;
     z-index: 20;
   }
   .topbar::-webkit-scrollbar { display: none; }
@@ -75,18 +79,18 @@
     flex-shrink: 0;
   }
   .brand-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     background: linear-gradient(135deg, #ff5c39, #e11d48);
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 16px;
     box-shadow: 0 2px 10px rgba(255, 92, 57, 0.35);
   }
   .brand-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -101,12 +105,12 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.08);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
   }
   .pill.twist {
@@ -129,18 +133,18 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.09);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 7px 11px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.15s, transform 0.1s, border-color 0.15s;
   }
-  button.btn:hover { background: rgba(255,255,255,0.16); }
+  button.btn:hover { background: rgba(255,255,255,0.18); }
   button.btn:active { transform: scale(0.95); }
   button.btn.primary {
     background: var(--accent);
@@ -149,7 +153,7 @@
   }
   button.btn.primary:hover { background: var(--accent-hover); }
   button.btn.recording {
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.22);
     border-color: var(--red);
     color: #fecaca;
     animation: pulseRec 1.1s infinite;
@@ -169,30 +173,40 @@
     background: var(--accent);
     color: #fff;
     border-radius: 999px;
-    font-size: 10px;
+    font-size: 11px;
     padding: 1px 6px;
     font-weight: 700;
   }
 
+  /* Main Vertical Content */
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 12px 24px;
+    gap: 12px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
   /* Game Stage */
   .stage-wrap {
-    flex: 1;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
-    padding: 10px;
-    background: radial-gradient(circle at 50% 45%, #1c2030 0%, #0b0d12 100%);
   }
 
   canvas#gameCanvas {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
+    width: 100%;
+    max-width: 1024px;
+    aspect-ratio: 860 / 480;
     height: auto;
-    border-radius: 12px;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.08);
+    border-radius: 14px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255,255,255,0.1);
     display: block;
     background: #111;
     touch-action: none;
@@ -207,34 +221,40 @@
     justify-content: center;
     background: rgba(10, 12, 18, 0.72);
     backdrop-filter: blur(5px);
-    z-index: 30;
+    border-radius: 14px;
+    z-index: 15;
     padding: 16px;
   }
   .overlay.hidden { display: none; }
 
   .card {
     background: #181c28;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.16);
     border-radius: 18px;
-    padding: 24px 28px;
-    max-width: 460px;
+    padding: 22px 26px;
+    max-width: 480px;
     width: 100%;
     text-align: center;
     box-shadow: 0 24px 60px rgba(0,0,0,0.65);
   }
   .card h1 {
     font-size: 26px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     background: linear-gradient(90deg, #ff7a59, #facc15);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  .card h1 .emoji-plain {
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: #fff;
+  }
   .card p {
-    font-size: 13px;
-    color: var(--muted);
+    font-size: 14px;
+    color: #d1d5db;
     line-height: 1.55;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .controls-hint {
     display: flex;
@@ -246,70 +266,144 @@
     color: #d1d5db;
   }
   .kbd {
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
     border-radius: 6px;
     padding: 2px 7px;
     font-family: ui-monospace, monospace;
-    font-size: 11px;
+    font-size: 12px;
   }
 
-  /* Touch Controls */
-  .touch-controls {
-    position: absolute;
-    bottom: 14px;
-    left: 14px;
-    right: 14px;
+  /* Dedicated Control Bar BELOW the Game Canvas */
+  .controls-bar {
+    width: 100%;
+    max-width: 1024px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-end;
-    pointer-events: none;
-    z-index: 25;
+    gap: 14px;
+    padding: 10px 14px;
+    background: rgba(24, 28, 40, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
   }
-  .touch-group {
+  .ctrl-group {
     display: flex;
-    gap: 10px;
-    pointer-events: auto;
+    align-items: center;
+    gap: 12px;
   }
-  .touch-btn {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+  .ctrl-btn {
+    min-width: 82px;
+    height: 62px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.24);
     color: #fff;
-    font-size: 22px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    backdrop-filter: blur(4px);
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     cursor: pointer;
     touch-action: none;
+    transition: transform 0.08s, background 0.12s;
   }
-  .touch-btn.jump {
-    width: 68px;
-    height: 68px;
-    background: rgba(255, 92, 57, 0.35);
-    border-color: rgba(255, 92, 57, 0.7);
+  .ctrl-btn.jump {
+    min-width: 124px;
+    height: 62px;
+    background: linear-gradient(180deg, #ff6c4a, #e54322);
+    border-color: rgba(255, 210, 195, 0.55);
+    box-shadow: 0 6px 18px rgba(255, 92, 57, 0.35);
   }
-  .touch-btn:active, .touch-btn.active {
-    background: rgba(255, 255, 255, 0.35);
-    transform: scale(0.92);
+  .ctrl-btn:active, .ctrl-btn.active {
+    transform: scale(0.94);
+    background: rgba(255, 255, 255, 0.28);
   }
-  .touch-btn.jump:active, .touch-btn.jump.active {
-    background: rgba(255, 92, 57, 0.65);
+  .ctrl-btn.jump:active, .ctrl-btn.jump.active {
+    background: #ff4520;
+  }
+  .ctrl-label {
+    font-size: 14px;
+    font-weight: 700;
   }
 
-  @media (min-width: 900px) and (pointer: fine) {
-    .touch-controls { opacity: 0.4; }
-    .touch-controls:hover { opacity: 0.9; }
+  /* 600x300 Custom Paid Ad Banner Slot BELOW Control Buttons */
+  .ad-banner-section {
+    width: 100%;
+    max-width: 600px;
+    margin: 4px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .ad-banner-frame {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 600 / 300;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #141824;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ad-banner-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ad-fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1b2236 0%, #2a1b34 100%);
+    color: #e5e7eb;
+    gap: 6px;
+  }
+  .ad-fallback.show {
+    display: flex;
+  }
+  .ad-fallback .ad-size {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--yellow);
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .ad-fallback .ad-title {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .ad-fallback .ad-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ad-tag {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
   }
 
   /* Modals */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(4px);
     display: none;
     align-items: center;
@@ -321,7 +415,7 @@
 
   .modal {
     background: #181c28;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.16);
     border-radius: 16px;
     width: 100%;
     max-width: 720px;
@@ -369,9 +463,9 @@
     margin-bottom: 12px;
   }
   .chunk-tab {
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     background: rgba(255,255,255,0.06);
     border: 1px solid var(--border);
     color: var(--muted);
@@ -384,7 +478,7 @@
   }
   .level-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
     gap: 8px;
   }
   .lvl-tile {
@@ -394,7 +488,7 @@
     border: 1px solid var(--border);
     color: var(--text);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -406,7 +500,7 @@
   .lvl-tile:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
   .lvl-tile.current { border-color: var(--yellow); background: rgba(250,204,21,0.18); color: var(--yellow); }
   .lvl-tile.cleared { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.15); color: #86efac; }
-  .lvl-tile span.mini { font-size: 9px; font-weight: 500; opacity: 0.75; }
+  .lvl-tile span.mini { font-size: 10px; font-weight: 500; opacity: 0.78; }
 
   /* Recordings List */
   .rec-empty {
@@ -463,11 +557,11 @@
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: #1f2433;
-    border: 1px solid rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.2);
     color: #fff;
-    padding: 8px 16px;
+    padding: 9px 18px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     opacity: 0;
     pointer-events: none;
@@ -478,6 +572,21 @@
   .toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 560px) {
+    .ctrl-btn {
+      min-width: 68px;
+      height: 58px;
+      padding: 0 12px;
+      font-size: 18px;
+    }
+    .ctrl-btn.jump {
+      min-width: 102px;
+      height: 58px;
+    }
+    .ctrl-label { display: none; }
+    .card h1 { font-size: 22px; }
   }
 </style>
 </head>
@@ -510,38 +619,54 @@
     </div>
   </header>
 
-  <!-- Main Game Stage -->
-  <main class="stage-wrap" id="stageWrap">
-    <canvas id="gameCanvas" width="960" height="540"></canvas>
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Game Stage -->
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="gameCanvas" width="860" height="480"></canvas>
 
-    <!-- Start Overlay -->
-    <div class="overlay" id="startOverlay">
-      <div class="card">
-        <h1>গরিবের লেভেল ডেভিল <span style="background:none;-webkit-text-fill-color:initial;color:#fff;">😈</span></h1>
-        <p>৯৯৯টি ভিন্ন ভিন্ন ফ্লোর ডিজাইন ও ধোঁকাবাজ ট্রাপ! প্রতিটি লেভেলেই নতুন ফাঁদ অপেক্ষা করছে। সাউন্ডসহ স্ক্রিন রেকর্ড করে ভিডিও ডাউনলোড বা ডিলিট করুন।</p>
-        <div class="controls-hint">
-          <span><span class="kbd">A/D</span> বা <span class="kbd">←/→</span> হাঁটা</span>
-          <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> লাফ</span>
-          <span><span class="kbd">R</span> রিস্টার্ট</span>
-          <span><span class="kbd">F</span> ফুল স্ক্রিন</span>
-        </div>
-        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn primary" id="startPlayBtn" style="padding:10px 24px; font-size:15px;">▶ খেলা শুরু করুন</button>
-          <button class="btn" id="startLevelsBtn" style="padding:10px 18px; font-size:14px;">লেভেল বাছাই (১-৯৯৯)</button>
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <h1>গরিবের লেভেল ডেভিল <span class="emoji-plain">😈</span></h1>
+          <p>৯৯৯টি ভিন্ন ভিন্ন ফ্লোর ডিজাইন ও ব্যালেন্সড ট্রাপ! বড় ও পরিষ্কার গ্রাফিক্সে আরাম করে খেলুন, আর সাউন্ডসহ স্ক্রিন রেকর্ড করে ভিডিও ডাউনলোড বা ডিলিট করুন।</p>
+          <div class="controls-hint">
+            <span><span class="kbd">A/D</span> বা <span class="kbd">←/→</span> হাঁটা</span>
+            <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> লাফ</span>
+            <span><span class="kbd">R</span> রিস্টার্ট</span>
+            <span><span class="kbd">F</span> ফুল স্ক্রিন</span>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn primary" id="startPlayBtn" style="padding:11px 26px; font-size:16px;">▶ খেলা শুরু করুন</button>
+            <button class="btn" id="startLevelsBtn" style="padding:11px 20px; font-size:14px;">লেভেল বাছাই (১-৯৯৯)</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Touch Controls -->
-    <div class="touch-controls" id="touchControls">
-      <div class="touch-group">
-        <button class="touch-btn" id="btnLeft" aria-label="বামে">◀</button>
-        <button class="touch-btn" id="btnRight" aria-label="ডানে">▶</button>
+    <!-- Dedicated Control Buttons Bar BELOW Canvas -->
+    <div class="controls-bar" id="touchControls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="btnLeft" aria-label="বামে">◀ <span class="ctrl-label">বামে</span></button>
+        <button class="ctrl-btn" id="btnRight" aria-label="ডানে"><span class="ctrl-label">ডানে</span> ▶</button>
       </div>
-      <div class="touch-group">
-        <button class="touch-btn jump" id="btnJump" aria-label="লাফ">▲</button>
+      <div class="ctrl-group">
+        <button class="ctrl-btn jump" id="btnJump" aria-label="লাফ">▲ <span class="ctrl-label">লাফ</span></button>
       </div>
     </div>
+
+    <!-- 600x300 Custom Paid Ad Promotion Banner BELOW Control Buttons -->
+    <section class="ad-banner-section" aria-label="বিজ্ঞাপন ব্যানার">
+      <div class="ad-banner-frame">
+        <img id="promoBannerImg" alt="প্রমোশন ব্যানার (600×300)" width="600" height="300" style="display:none;">
+        <div class="ad-fallback" id="adFallback">
+          <span class="ad-size">600 × 300</span>
+          <div class="ad-title">নিজস্ব পেইড অ্যাড ব্যানার স্পট</div>
+          <div class="ad-sub">একই ফোল্ডারে <strong>banner.png</strong> ফাইল রাখলেই বা বদলালেই নতুন বিজ্ঞাপন সঙ্গে সঙ্গে এখানে দেখাবে</div>
+        </div>
+      </div>
+      <div class="ad-tag">স্পনসরড ব্যানার • banner.png (600×300)</div>
+    </section>
   </main>
 </div>
 
@@ -587,10 +712,10 @@
   'use strict';
 
   // ---------- CONSTANTS & DOM ----------
-  const CANVAS_W = 960;
-  const CANVAS_H = 540;
+  const CANVAS_W = 860;
+  const CANVAS_H = 480;
   const TOTAL_LEVELS = 999;
-  const STORAGE_KEY = 'goriber_level_devil_v1';
+  const STORAGE_KEY = 'goriber_level_devil_v2';
 
   const appRoot = document.getElementById('appRoot');
   const canvas = document.getElementById('gameCanvas');
@@ -625,6 +750,25 @@
   const galleryBody = document.getElementById('galleryBody');
   const clearAllRecBtn = document.getElementById('clearAllRecBtn');
   const toastEl = document.getElementById('toast');
+
+  // ---------- LIVE AUTO-REFRESHING BANNER.PNG (600x300) ----------
+  const promoBannerImg = document.getElementById('promoBannerImg');
+  const adFallback = document.getElementById('adFallback');
+
+  function loadPromoBanner() {
+    if (!promoBannerImg || !adFallback) return;
+    promoBannerImg.onload = () => {
+      promoBannerImg.style.display = 'block';
+      adFallback.classList.remove('show');
+    };
+    promoBannerImg.onerror = () => {
+      promoBannerImg.style.display = 'none';
+      adFallback.classList.add('show');
+    };
+    // Cache-busting query string so replacing banner.png shows immediately without clearing browser cache
+    promoBannerImg.src = 'banner.png?v=' + Date.now();
+  }
+  loadPromoBanner();
 
   // ---------- TOAST ----------
   let toastTimer = null;
@@ -669,18 +813,18 @@
 
   // ---------- THEMES & FLOOR DESIGNS ----------
   const THEMES = [
-    { name: 'মরুভূমির ফাঁদ', bg1: '#f5b041', bg2: '#e67e22', floor: '#7d3c11', floorTop: '#4e2408', accent: '#2c1506', spike: '#2b2b2b', player: '#111111', door: '#fff7d6', pattern: 'brick' },
-    { name: 'রক্তিম অন্ধকূপ', bg1: '#3b1523', bg2: '#1f0b13', floor: '#6d213c', floorTop: '#a4385c', accent: '#ff5c7c', spike: '#e5e7eb', player: '#fef08a', door: '#ffccd5', pattern: 'stone' },
-    { name: 'নিয়ন সাইবার', bg1: '#0f172a', bg2: '#090d16', floor: '#1e293b', floorTop: '#38bdf8', accent: '#0ea5e9', spike: '#f43f5e', player: '#e2e8f0', door: '#a7f3d0', pattern: 'circuit' },
-    { name: 'বিষাক্ত জলাভূমি', bg1: '#1c3323', bg2: '#0f1f15', floor: '#2f5233', floorTop: '#84cc16', accent: '#a3e635', spike: '#e2e8f0', player: '#fef9c3', door: '#d9f99d', pattern: 'hazard' },
-    { name: 'বরফের গুহা', bg1: '#cde8f6', bg2: '#89c4e1', floor: '#1d4f6e', floorTop: '#3b82b6', accent: '#0f2d42', spike: '#0b192c', player: '#0f172a', door: '#ffffff', pattern: 'ice' },
-    { name: 'লাভা কোর', bg1: '#45120e', bg2: '#1f0605', floor: '#6b1d14', floorTop: '#f97316', accent: '#fbbf24', spike: '#f8fafc', player: '#fde047', door: '#fef3c7', pattern: 'cracked' },
-    { name: 'রেট্রো গেমবয়', bg1: '#c4cfa1', bg2: '#8b956d', floor: '#414141', floorTop: '#1f1f1f', accent: '#2b331f', spike: '#0f140a', player: '#111111', door: '#e6f0c2', pattern: 'checker' },
-    { name: 'সূর্যাস্ত ধ্বংসাবশেষ', bg1: '#f9a875', bg2: '#c0567d', floor: '#4a1d3f', floorTop: '#752b57', accent: '#2b0f26', spike: '#1e1b29', player: '#120a14', door: '#fff1f2', pattern: 'planks' },
-    { name: 'বেগুনি শূন্যতা', bg1: '#2e1065', bg2: '#170733', floor: '#4c1d95', floorTop: '#a78bfa', accent: '#c4b5fd', spike: '#fde047', player: '#f8fafc', door: '#fbcfe8', pattern: 'dots' },
-    { name: 'খাতার পাতা', bg1: '#f8fafc', bg2: '#e2e8f0', floor: '#334155', floorTop: '#0f172a', accent: '#ef4444', spike: '#0f172a', player: '#020617', door: '#22c55e', pattern: 'grid' },
-    { name: 'সোনালী প্রাসাদ', bg1: '#272009', bg2: '#141004', floor: '#715611', floorTop: '#facc15', accent: '#fde047', spike: '#f8fafc', player: '#ffffff', door: '#fef08a', pattern: 'stripes' },
-    { name: 'মহাকাশ স্টেশন', bg1: '#111827', bg2: '#030712', floor: '#374151', floorTop: '#10b981', accent: '#34d399', spike: '#fb7185', player: '#f9fafb', door: '#6ee7b7', pattern: 'grate' }
+    { name: 'মরুভূমির ফাঁদ', bg1: '#f5b041', bg2: '#d97706', floor: '#7c2d12', floorTop: '#451a03', accent: '#fff7ed', spike: '#1f2937', player: '#111111', playerEye: '#ffffff', door: '#fef9c3', pattern: 'brick' },
+    { name: 'রক্তিম অন্ধকূপ', bg1: '#4c1d2e', bg2: '#1f0b13', floor: '#831843', floorTop: '#f43f5e', accent: '#fda4af', spike: '#f3f4f6', player: '#fef08a', playerEye: '#111111', door: '#ffe4e6', pattern: 'stone' },
+    { name: 'নিয়ন সাইবার', bg1: '#0f172a', bg2: '#090d16', floor: '#1e293b', floorTop: '#38bdf8', accent: '#7dd3fc', spike: '#fb7185', player: '#f8fafc', playerEye: '#0f172a', door: '#6ee7b7', pattern: 'circuit' },
+    { name: 'বিষাক্ত জলাভূমি', bg1: '#1e3a28', bg2: '#0f1f15', floor: '#365314', floorTop: '#a3e635', accent: '#d9f99d', spike: '#f3f4f6', player: '#fef9c3', playerEye: '#111111', door: '#bef264', pattern: 'hazard' },
+    { name: 'বরফের গুহা', bg1: '#dbeafe', bg2: '#93c5fd', floor: '#1e3a8a', floorTop: '#3b82f6', accent: '#eff6ff', spike: '#0f172a', player: '#0f172a', playerEye: '#ffffff', door: '#ffffff', pattern: 'ice' },
+    { name: 'লাভা কোর', bg1: '#45120e', bg2: '#1f0605', floor: '#7c2d12', floorTop: '#fb923c', accent: '#fed7aa', spike: '#f8fafc', player: '#fde047', playerEye: '#111111', door: '#fef3c7', pattern: 'cracked' },
+    { name: 'রেট্রো গেমবয়', bg1: '#cdd8ad', bg2: '#99a87a', floor: '#3b422f', floorTop: '#1c2116', accent: '#e7f2c9', spike: '#11140d', player: '#111111', playerEye: '#ffffff', door: '#ecfccb', pattern: 'checker' },
+    { name: 'সূর্যাস্ত ধ্বংসাবশেষ', bg1: '#fb923c', bg2: '#be185d', floor: '#4a044e', floorTop: '#e879f9', accent: '#fae8ff', spike: '#1e1b29', player: '#120a14', playerEye: '#ffffff', door: '#fff1f2', pattern: 'planks' },
+    { name: 'বেগুনি শূন্যতা', bg1: '#3b0764', bg2: '#170733', floor: '#581c87', floorTop: '#c084fc', accent: '#e9d5ff', spike: '#fde047', player: '#f8fafc', playerEye: '#111111', door: '#fbcfe8', pattern: 'dots' },
+    { name: 'খাতার পাতা', bg1: '#f8fafc', bg2: '#cbd5e1', floor: '#334155', floorTop: '#0f172a', accent: '#ef4444', spike: '#0f172a', player: '#020617', playerEye: '#ffffff', door: '#22c55e', pattern: 'grid' },
+    { name: 'সোনালী প্রাসাদ', bg1: '#2e2409', bg2: '#141004', floor: '#854d0e', floorTop: '#facc15', accent: '#fef08a', spike: '#f8fafc', player: '#ffffff', playerEye: '#111111', door: '#fef08a', pattern: 'stripes' },
+    { name: 'মহাকাশ স্টেশন', bg1: '#111827', bg2: '#030712', floor: '#374151', floorTop: '#10b981', accent: '#6ee7b7', spike: '#fb7185', player: '#f9fafb', playerEye: '#111111', door: '#6ee7b7', pattern: 'grate' }
   ];
 
   // ---------- SYSTEM DEFAULT AUDIO (WEB AUDIO API) ----------
@@ -755,7 +899,7 @@
     jump() { playTone(210, 520, 0.14, 'triangle', 0.24); },
     spring() { playTone(180, 760, 0.22, 'sine', 0.28); },
     land() { playTone(120, 60, 0.06, 'sine', 0.12); },
-    trap() { playTone(380, 140, 0.12, 'sawtooth', 0.18); },
+    trap() { playTone(360, 130, 0.14, 'sawtooth', 0.18); },
     troll() { playTone(520, 290, 0.12, 'square', 0.16); playTone(290, 620, 0.14, 'square', 0.14, 0.1); },
     die() { playNoise(0.24, 0.3); playTone(220, 48, 0.28, 'sawtooth', 0.28); },
     win() {
@@ -773,7 +917,7 @@
   let isRecording = false;
   let recStartTime = 0;
   let recTimerInterval = null;
-  let recordings = []; // { id, url, blob, name, level, duration, sizeText, createdAt }
+  let recordings = [];
 
   function pickSupportedMime() {
     const candidates = [
@@ -797,11 +941,8 @@
   }
 
   function toggleRecording() {
-    if (isRecording) {
-      stopRecording();
-    } else {
-      startRecording();
-    }
+    if (isRecording) stopRecording();
+    else startRecording();
   }
 
   function startRecording() {
@@ -814,8 +955,7 @@
       const videoStream = canvas.captureStream(30);
       const tracks = [...videoStream.getVideoTracks()];
       if (recordAudioDest && recordAudioDest.stream) {
-        const audioTracks = recordAudioDest.stream.getAudioTracks();
-        tracks.push(...audioTracks);
+        tracks.push(...recordAudioDest.stream.getAudioTracks());
       }
       const combined = new MediaStream(tracks);
       const mimeType = pickSupportedMime();
@@ -836,9 +976,7 @@
         const now = new Date();
         const stamp = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         recordings.unshift({
-          id,
-          url,
-          blob,
+          id, url, blob,
           name: `goriber-level-devil-lvl-${currentLevel}.${ext}`,
           level: currentLevel,
           duration: formatDuration(dur),
@@ -856,11 +994,10 @@
       recordBtn.classList.add('recording');
       recLabel.textContent = '00:00';
       recTimerInterval = setInterval(() => {
-        const sec = (Date.now() - recStartTime) / 1000;
-        recLabel.textContent = formatDuration(sec);
+        recLabel.textContent = formatDuration((Date.now() - recStartTime) / 1000);
       }, 500);
       showToast('সাউন্ডসহ স্ক্রিন রেকর্ডিং শুরু হয়েছে');
-    } catch (err) {
+    } catch (_) {
       showToast('রেকর্ডিং শুরু করা যায়নি');
     }
   }
@@ -871,9 +1008,7 @@
     isRecording = false;
     recordBtn.classList.remove('recording');
     recLabel.textContent = 'রেকর্ড';
-    try {
-      mediaRecorder.stop();
-    } catch (_) {}
+    try { mediaRecorder.stop(); } catch (_) {}
   }
 
   function updateRecCount() {
@@ -939,19 +1074,18 @@
     });
   }
 
-  // ---------- LEVEL GENERATOR (999 UNIQUE DETERMINISTIC LEVELS) ----------
+  // ---------- BALANCED, PLAYABLE LEVEL GENERATOR (999 UNIQUE LEVELS) ----------
+  // Physics math:
+  // Normal gravity = 1550, jumpVel = -620 -> max jump height ~124px, horizontal speed = 310 -> max jump span ~248px.
+  // Therefore every gap is strictly <= 115px and every step-up is strictly <= 75px!
   function generateLevel(lvl) {
-    const rng = mulberry32(lvl * 2654435761 + 1337);
+    const rng = mulberry32(lvl * 2654435761 + 4242);
     const theme = THEMES[(lvl - 1) % THEMES.length];
 
-    // Special twists for extra Level Devil flavor
-    let reverseControls = false;
-    let lowGravity = false;
-    let doorTroll = false;
-
-    if (lvl % 9 === 0) reverseControls = true;
-    if (lvl % 7 === 0 && !reverseControls) lowGravity = true;
-    if (lvl % 3 === 0 || lvl === 2) doorTroll = true;
+    // NO reverse controls! Only fun low-gravity & fair single-hop door troll twists
+    const lowGravity = lvl % 7 === 0;
+    const doorTroll = lvl % 3 === 0 || lvl === 2;
+    const archetype = (lvl - 1) % 8;
 
     const platforms = [];
     const spikes = [];
@@ -959,140 +1093,118 @@
     const crushers = [];
     const springs = [];
 
-    const baseFloorY = 405 + Math.floor((rng() - 0.5) * 30);
-    const diff = Math.min(1, lvl / 150);
-
-    // Choose floor layout archetype (rotates every level for distinct designs)
-    const archetype = (lvl - 1) % 6;
-
-    // Starting safe platform
-    platforms.push({
-      x: 20, y: baseFloorY, w: 145, h: 180,
-      type: 'solid', origY: baseFloorY, vy: 0, alpha: 1, triggered: false
+    const mkSolid = (x, y, w, h = CANVAS_H - y + 40) => ({
+      x, y, w, h, type: 'solid', origY: y, vy: 0, alpha: 1, triggered: false, delay: 0.42, shake: 0
+    });
+    const mkCollapse = (x, y, w, h = CANVAS_H - y + 40, delay = 0.42) => ({
+      x, y, w, h, type: 'collapse', origY: y, vy: 0, alpha: 1, triggered: false, delay, shake: 0
+    });
+    const mkSpike = (x, floorY, count = 2, popup = false) => {
+      const sw = 32;
+      return {
+        x, y: floorY - 34, w: count * sw, h: 34, count,
+        popup, risen: !popup, riseProgress: popup ? 0 : 1,
+        triggerDist: 92
+      };
+    };
+    const mkSaw = (cx, cy, range, speed, horizontal = true) => ({
+      x: cx, y: cy, baseX: cx, baseY: cy, r: 24,
+      range, speed, phase: rng() * Math.PI * 2,
+      horizontal, angle: 0
+    });
+    const mkCrusher = (x, floorY) => ({
+      x, y: 0, w: 64, h: 78, origY: 0,
+      maxY: floorY - 80, vy: 0,
+      state: 'idle', telegraphTimer: 0, pauseTimer: 0,
+      triggerX: x + 32
+    });
+    const mkSpring = (x, floorY) => ({
+      x, y: floorY - 18, w: 50, h: 18, bounce: 0
     });
 
-    let cursorX = 165;
-    let cursorY = baseFloorY;
-    const goalZoneStart = 800;
+    const floorY = 365;
+    const diff = Math.min(1, lvl / 200);
+    const sawSpd = 1.45 + diff * 1.1;
 
-    let segIndex = 0;
-    while (cursorX < goalZoneStart - 40) {
-      const remaining = goalZoneStart - cursorX;
-      const segW = Math.min(remaining, Math.floor(85 + rng() * 95));
-      const isGap = segIndex > 0 && rng() < (0.34 + diff * 0.22);
-
-      if (isGap) {
-        const gapW = Math.floor(58 + rng() * (42 + diff * 30));
-        cursorX += Math.min(gapW, remaining - 40);
-        // Vary height smoothly (always reachable)
-        if (archetype === 1 || archetype === 3) {
-          const dy = Math.floor((rng() - 0.5) * 80);
-          cursorY = Math.max(290, Math.min(445, cursorY + dy));
-        }
-        segIndex++;
-        continue;
-      }
-
-      // Decide segment trap type
-      let pType = 'solid';
-      const roll = rng();
-      if (roll < 0.28 + diff * 0.14 && segIndex > 0) {
-        pType = 'collapse';
-      } else if (roll < 0.42 + diff * 0.1 && segIndex > 0 && segW <= 115) {
-        pType = 'fake';
-      }
-
-      const h = (archetype === 4 && segIndex % 2 === 1) ? 32 : (CANVAS_H - cursorY + 40);
-      platforms.push({
-        x: cursorX,
-        y: cursorY,
-        w: segW,
-        h,
-        type: pType,
-        origY: cursorY,
-        vy: 0,
-        alpha: 1,
-        triggered: false,
-        delay: 0.12 + rng() * 0.12
-      });
-
-      // Add spikes on solid segments
-      if (pType === 'solid' && segW >= 78 && rng() < (0.48 + diff * 0.25)) {
-        const count = segW > 130 ? (rng() < 0.5 ? 2 : 3) : 1;
-        const sw = 24;
-        const totalW = count * sw;
-        const sx = cursorX + Math.floor((segW - totalW) * (0.25 + rng() * 0.5));
-        const popup = rng() < (0.45 + diff * 0.25);
-        spikes.push({
-          x: sx, y: cursorY - 22, w: totalW, h: 22, count,
-          dir: 'up', popup, risen: !popup, riseProgress: popup ? 0 : 1,
-          triggerDist: 75 + rng() * 45
-        });
-      }
-
-      // Add ceiling crusher trap
-      if ((archetype === 2 || archetype === 5 || rng() < 0.32) && segW >= 75 && segIndex > 0 && pType !== 'fake') {
-        crushers.push({
-          x: cursorX + Math.floor(segW * 0.5) - 24,
-          y: 0,
-          w: 48,
-          h: 64,
-          origY: 0,
-          maxY: cursorY - 68,
-          vy: 0,
-          state: 'idle',
-          triggerX: cursorX + segW * 0.5
-        });
-      }
-
-      // Add bouncing spring
-      if ((archetype === 3 || rng() < 0.18) && pType === 'solid' && segW >= 70 && segIndex % 2 === 1) {
-        springs.push({
-          x: cursorX + 12,
-          y: cursorY - 14,
-          w: 36,
-          h: 14,
-          bounce: 0
-        });
-      }
-
-      cursorX += segW;
-      segIndex++;
+    // 8 hand-tuned, guaranteed-playable Level Devil floor blueprints
+    if (archetype === 0) {
+      // Classic: Collapse bridge + single clear spike jump
+      platforms.push(mkSolid(0, floorY, 210));
+      platforms.push(mkCollapse(210, floorY, 130, 46, 0.48));
+      platforms.push(mkSolid(340, floorY, 220));
+      platforms.push(mkSolid(655, floorY, 205));
+      spikes.push(mkSpike(422, floorY, 2, lvl > 1));
+    } else if (archetype === 1) {
+      // Stepping Stones over pits with optional pop-up spike on middle
+      platforms.push(mkSolid(0, floorY, 185));
+      platforms.push(mkSolid(275, floorY - 35, 165, 42));
+      platforms.push(mkSolid(525, floorY - 10, 145, 42));
+      platforms.push(mkSolid(710, floorY, 150));
+      if (lvl % 2 === 0) spikes.push(mkSpike(340, floorY - 35, 1, true));
+      else saws.push(mkSaw(480, floorY - 70, 58, sawSpd, false));
+    } else if (archetype === 2) {
+      // Ceiling Crusher Hallway (with generous telegraph!)
+      platforms.push(mkSolid(0, floorY, 220));
+      platforms.push(mkSolid(220, floorY, 440));
+      platforms.push(mkSolid(660, floorY, 200));
+      crushers.push(mkCrusher(285, floorY));
+      crushers.push(mkCrusher(485, floorY));
+      spikes.push(mkSpike(398, floorY, 1, false));
+    } else if (archetype === 3) {
+      // Spring Jump Arena
+      platforms.push(mkSolid(0, floorY, 210));
+      platforms.push(mkSolid(210, floorY, 140));
+      platforms.push(mkSolid(350, floorY - 95, 220, 44));
+      platforms.push(mkSolid(655, floorY, 205));
+      springs.push(mkSpring(245, floorY));
+      spikes.push(mkSpike(440, floorY - 95, 1, true));
+      saws.push(mkSaw(610, floorY - 85, 65, sawSpd, false));
+    } else if (archetype === 4) {
+      // Twin Moving Saw Crossing
+      platforms.push(mkSolid(0, floorY, 185));
+      platforms.push(mkSolid(185, floorY, 480));
+      platforms.push(mkSolid(665, floorY, 195));
+      saws.push(mkSaw(335, floorY - 30, 85, sawSpd, true));
+      saws.push(mkSaw(545, floorY - 115, 70, sawSpd * 1.05, false));
+    } else if (archetype === 5) {
+      // Double Collapse Run
+      platforms.push(mkSolid(0, floorY, 180));
+      platforms.push(mkCollapse(180, floorY, 120, 44, 0.44));
+      platforms.push(mkSolid(300, floorY, 125));
+      platforms.push(mkCollapse(425, floorY, 125, 44, 0.44));
+      platforms.push(mkSolid(550, floorY, 105));
+      platforms.push(mkSolid(710, floorY, 150));
+      spikes.push(mkSpike(346, floorY, 1, true));
+    } else if (archetype === 6) {
+      // High Road + Crusher Combo
+      platforms.push(mkSolid(0, floorY, 190));
+      platforms.push(mkSolid(275, floorY - 40, 290, 46));
+      platforms.push(mkSolid(655, floorY, 205));
+      crushers.push(mkCrusher(388, floorY - 40));
+      spikes.push(mkSpike(495, floorY - 40, 1, false));
+    } else {
+      // Grand Mix: Collapse + Saw + Pop-up Spike
+      platforms.push(mkSolid(0, floorY, 175));
+      platforms.push(mkCollapse(175, floorY, 115, 44, 0.48));
+      platforms.push(mkSolid(290, floorY, 275));
+      platforms.push(mkSolid(655, floorY, 205));
+      spikes.push(mkSpike(375, floorY, 2, true));
+      saws.push(mkSaw(505, floorY - 95, 70, sawSpd, false));
     }
 
-    // Add moving saw blade(s)
-    const sawCount = (archetype === 4 || lvl > 5) ? (rng() < 0.45 + diff * 0.3 ? 2 : 1) : (rng() < 0.55 ? 1 : 0);
-    for (let i = 0; i < sawCount; i++) {
-      const sx = 270 + i * 260 + Math.floor(rng() * 120);
-      const sy = Math.max(210, baseFloorY - 40 - Math.floor(rng() * 110));
-      const horizontal = rng() < 0.6;
-      const range = 70 + rng() * 75;
-      saws.push({
-        x: sx, y: sy, r: 16 + Math.floor(rng() * 6),
-        baseX: sx, baseY: sy,
-        range,
-        speed: 1.8 + diff * 2.1 + rng() * 0.8,
-        phase: rng() * Math.PI * 2,
-        horizontal,
-        angle: 0
-      });
-    }
+    // Small per-level jitter so every single level 1..999 feels slightly distinct while staying 100% playable
+    const spikeShift = Math.floor((rng() - 0.5) * 18);
+    spikes.forEach(s => { s.x = Math.max(210, Math.min(620, s.x + spikeShift)); });
+    saws.forEach(sw => { sw.speed = +(sw.speed * (0.9 + rng() * 0.25)).toFixed(2); });
 
-    // Goal platform
-    const goalY = Math.max(295, Math.min(425, cursorY));
-    platforms.push({
-      x: goalZoneStart, y: goalY, w: CANVAS_W - goalZoneStart - 16, h: CANVAS_H - goalY + 40,
-      type: 'solid', origY: goalY, vy: 0, alpha: 1, triggered: false
-    });
-
-    const door = {
-      x: goalZoneStart + 68,
-      y: goalY - 64,
-      w: 44,
-      h: 64,
-      origX: goalZoneStart + 68,
+    const goalDoor = {
+      x: 742,
+      y: floorY - 92,
+      w: 62,
+      h: 92,
+      origX: 742,
       trolled: false,
-      trollTargetX: goalZoneStart + 68,
+      trollTargetX: 742,
       trollEnabled: doorTroll
     };
 
@@ -1100,15 +1212,14 @@
       level: lvl,
       theme,
       archetype,
-      reverseControls,
       lowGravity,
-      spawn: { x: 64, y: baseFloorY - 44 },
+      spawn: { x: 46, y: floorY - 62 },
       platforms,
       spikes,
       saws,
       crushers,
       springs,
-      door
+      door: goalDoor
     };
   }
 
@@ -1117,7 +1228,7 @@
   let deaths = saved.deaths;
   let levelData = null;
   let gameStarted = false;
-  let state = 'play'; // 'play' | 'dead' | 'win'
+  let state = 'play';
   let stateTimer = 0;
   let shakeTime = 0;
   let shakeMag = 0;
@@ -1125,8 +1236,9 @@
   let particles = [];
   let flashAlpha = 0;
 
+  // Big, chunky, super visible player!
   const player = {
-    x: 64, y: 300, w: 26, h: 36,
+    x: 46, y: 260, w: 40, h: 54,
     vx: 0, vy: 0,
     onGround: false,
     facing: 1,
@@ -1147,13 +1259,13 @@
 
   function resetAttempt(playRespawnSfx = true) {
     if (!levelData) return;
-    // Restore mutable level traps
     levelData.platforms.forEach(p => {
       p.y = p.origY;
       p.vy = 0;
       p.alpha = 1;
       p.triggered = false;
       p.fallTimer = 0;
+      p.shake = 0;
     });
     levelData.spikes.forEach(s => {
       s.risen = !s.popup;
@@ -1163,6 +1275,8 @@
       c.y = c.origY;
       c.vy = 0;
       c.state = 'idle';
+      c.telegraphTimer = 0;
+      c.pauseTimer = 0;
     });
     levelData.springs.forEach(sp => { sp.bounce = 0; });
     levelData.door.x = levelData.door.origX;
@@ -1182,7 +1296,7 @@
     state = 'play';
     stateTimer = 0;
     levelTime = 0;
-    flashAlpha = 0.25;
+    flashAlpha = 0.22;
     if (playRespawnSfx) SFX.click();
   }
 
@@ -1191,9 +1305,8 @@
     deathPill.textContent = `💀 ${deaths}`;
     if (levelData) {
       const twists = [];
-      if (levelData.reverseControls) twists.push('উল্টো কন্ট্রোল!');
-      if (levelData.lowGravity) twists.push('কম গ্র্যাভিটি!');
-      if (levelData.door.trollEnabled) twists.push('দরজা ট্রল!');
+      if (levelData.lowGravity) twists.push('কম গ্র্যাভিটি');
+      if (levelData.door.trollEnabled) twists.push('দরজা ট্রল');
       if (twists.length > 0) {
         twistPill.textContent = '⚠️ ' + twists.join(' • ');
         twistPill.classList.add('visible');
@@ -1211,7 +1324,7 @@
         x, y,
         vx: Math.cos(angle) * spd,
         vy: Math.sin(angle) * spd - 60,
-        size: 3 + Math.random() * 5,
+        size: 5 + Math.random() * 6,
         color,
         life: 0.45 + Math.random() * 0.4,
         maxLife: 0.85
@@ -1219,7 +1332,7 @@
     }
   }
 
-  function triggerShake(mag = 8, dur = 0.24) {
+  function triggerShake(mag = 8, dur = 0.22) {
     shakeMag = mag;
     shakeTime = dur;
   }
@@ -1227,15 +1340,15 @@
   function killPlayer() {
     if (state !== 'play') return;
     state = 'dead';
-    stateTimer = 0.58;
+    stateTimer = 0.55;
     deaths++;
     saved.deaths = deaths;
     persistSave();
     updateHUD();
     SFX.die();
-    triggerShake(11, 0.3);
+    triggerShake(10, 0.28);
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, levelData.theme.player, 24, 300);
-    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 12, 260);
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 14, 260);
   }
 
   function winLevel() {
@@ -1245,8 +1358,8 @@
     saved.cleared[currentLevel] = true;
     persistSave();
     SFX.win();
-    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 30, '#facc15', 22, 240);
-    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 30, '#22c55e', 16, 200);
+    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#facc15', 24, 260);
+    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#22c55e', 18, 220);
   }
 
   function rectsOverlap(a, b) {
@@ -1260,7 +1373,6 @@
     if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
     if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
 
-    // Update particles always
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.life -= dt;
@@ -1284,9 +1396,8 @@
     if (state === 'win') {
       stateTimer -= dt;
       if (stateTimer <= 0) {
-        if (currentLevel < TOTAL_LEVELS) {
-          loadLevel(currentLevel + 1);
-        } else {
+        if (currentLevel < TOTAL_LEVELS) loadLevel(currentLevel + 1);
+        else {
           showToast('অভিনন্দন! আপনি ৯৯৯টি লেভেলই শেষ করেছেন! 🎉');
           loadLevel(1);
         }
@@ -1296,13 +1407,11 @@
 
     levelTime += dt;
 
-    // Input direction (with reverse controls twist)
-    let moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    if (levelData.reverseControls) moveDir *= -1;
-
-    const maxSpeed = 290;
-    const accel = player.onGround ? 2400 : 1650;
-    const friction = player.onGround ? 2100 : 400;
+    // Normal, responsive controls (NO reverse controls!)
+    const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    const maxSpeed = 310;
+    const accel = player.onGround ? 2600 : 1850;
+    const friction = player.onGround ? 2200 : 450;
 
     if (moveDir !== 0) {
       player.vx += moveDir * accel * dt;
@@ -1314,16 +1423,16 @@
       else player.vx -= Math.sign(player.vx) * friction * dt;
     }
 
-    const gravity = levelData.lowGravity ? 820 : 1680;
-    const jumpVel = levelData.lowGravity ? -495 : -595;
+    const gravity = levelData.lowGravity ? 860 : 1550;
+    const jumpVel = levelData.lowGravity ? -510 : -620;
 
     if (keys.jumpPressed && player.onGround) {
       player.vy = jumpVel;
       player.onGround = false;
-      player.scaleX = 0.76;
-      player.scaleY = 1.28;
+      player.scaleX = 0.78;
+      player.scaleY = 1.24;
       SFX.jump();
-      spawnParticles(player.x + player.w / 2, player.y + player.h, levelData.theme.accent, 6, 110);
+      spawnParticles(player.x + player.w / 2, player.y + player.h, levelData.theme.accent, 6, 120);
     }
     keys.jumpPressed = false;
 
@@ -1335,7 +1444,7 @@
     if (player.x + player.w > CANVAS_W - 4) { player.x = CANVAS_W - 4 - player.w; player.vx = 0; }
 
     for (const p of levelData.platforms) {
-      if (p.type === 'fake' && p.triggered) continue;
+      if (p.y > CANVAS_H + 100) continue;
       if (rectsOverlap(player, p)) {
         if (player.vx > 0) player.x = p.x - player.w;
         else if (player.vx < 0) player.x = p.x + p.w;
@@ -1349,28 +1458,24 @@
     player.y += player.vy * dt;
 
     for (const p of levelData.platforms) {
-      if (p.type === 'fake' && p.triggered) continue;
+      if (p.y > CANVAS_H + 100) continue;
       if (rectsOverlap(player, p)) {
         if (player.vy > 0) {
           player.y = p.y - player.h;
           if (!wasOnGround && player.vy > 220) {
-            player.scaleX = 1.26;
-            player.scaleY = 0.76;
+            player.scaleX = 1.22;
+            player.scaleY = 0.8;
             SFX.land();
           }
           player.vy = 0;
           player.onGround = true;
 
-          // Trigger trap floor
+          // Trigger collapsing floor with generous warning shake
           if (p.type === 'collapse' && !p.triggered) {
             p.triggered = true;
             p.fallTimer = p.delay;
             SFX.trap();
             triggerShake(4, 0.14);
-          } else if (p.type === 'fake' && !p.triggered) {
-            p.triggered = true;
-            SFX.trap();
-            spawnParticles(p.x + p.w / 2, p.y + 8, levelData.theme.floorTop, 10, 140);
           }
         } else if (player.vy < 0) {
           player.y = p.y + p.h;
@@ -1379,21 +1484,20 @@
       }
     }
 
-    // Smooth squash/stretch return
     player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
     player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
 
-    // Update collapsing & fake floors
+    // Update collapsing floors
     for (const p of levelData.platforms) {
       if (p.type === 'collapse' && p.triggered) {
         if (p.fallTimer > 0) {
           p.fallTimer -= dt;
+          p.shake = Math.sin(performance.now() * 0.08) * 4;
         } else {
+          p.shake = 0;
           p.vy += 1200 * dt;
           p.y += p.vy * dt;
         }
-      } else if (p.type === 'fake' && p.triggered) {
-        p.alpha = Math.max(0, p.alpha - dt * 3.5);
       }
     }
 
@@ -1401,30 +1505,35 @@
     for (const sp of levelData.springs) {
       if (sp.bounce > 0) sp.bounce = Math.max(0, sp.bounce - dt * 5);
       if (rectsOverlap(player, sp) && player.vy >= 0) {
-        player.vy = -790;
+        player.vy = -780;
         player.onGround = false;
         sp.bounce = 1;
-        player.scaleX = 0.7;
-        player.scaleY = 1.35;
+        player.scaleX = 0.72;
+        player.scaleY = 1.32;
         SFX.spring();
         spawnParticles(sp.x + sp.w / 2, sp.y, '#facc15', 10, 180);
       }
     }
 
-    // Spikes
+    // Spikes (forgiving inner hitbox so grazing the air near a spike doesn't feel unfair)
     const pxCenter = player.x + player.w / 2;
     for (const s of levelData.spikes) {
       if (s.popup && !s.risen) {
-        if (Math.abs(pxCenter - (s.x + s.w / 2)) < s.triggerDist && player.y + player.h > s.y - 60) {
+        if (Math.abs(pxCenter - (s.x + s.w / 2)) < s.triggerDist && player.y + player.h > s.y - 80) {
           s.risen = true;
           SFX.trap();
         }
       }
       if (s.risen && s.riseProgress < 1) {
-        s.riseProgress = Math.min(1, s.riseProgress + dt * 9);
+        s.riseProgress = Math.min(1, s.riseProgress + dt * 7.5);
       }
-      if (s.riseProgress > 0.35) {
-        const hitBox = { x: s.x + 5, y: s.y + (1 - s.riseProgress) * s.h + 5, w: s.w - 10, h: s.h - 5 };
+      if (s.riseProgress > 0.45) {
+        const hitBox = {
+          x: s.x + 8,
+          y: s.y + (1 - s.riseProgress) * s.h + 10,
+          w: s.w - 16,
+          h: s.h - 10
+        };
         if (rectsOverlap(player, hitBox)) {
           killPlayer();
           return;
@@ -1434,7 +1543,7 @@
 
     // Moving Saws
     for (const saw of levelData.saws) {
-      saw.angle += dt * 7;
+      saw.angle += dt * 6;
       if (saw.horizontal) {
         saw.x = saw.baseX + Math.sin(levelTime * saw.speed + saw.phase) * saw.range;
       } else {
@@ -1442,53 +1551,57 @@
       }
       const dx = (player.x + player.w / 2) - saw.x;
       const dy = (player.y + player.h / 2) - saw.y;
-      if (dx * dx + dy * dy < (saw.r + 9) * (saw.r + 9)) {
+      if (dx * dx + dy * dy < (saw.r + 12) * (saw.r + 12)) {
         killPlayer();
         return;
       }
     }
 
-    // Ceiling Crushers
+    // Ceiling Crushers (with clear 0.24s telegraph shake before dropping!)
     for (const c of levelData.crushers) {
-      if (c.state === 'idle' && Math.abs(pxCenter - c.triggerX) < 58 && player.y > c.y) {
-        c.state = 'drop';
+      if (c.state === 'idle' && Math.abs(pxCenter - c.triggerX) < 70 && player.y > c.y) {
+        c.state = 'telegraph';
+        c.telegraphTimer = 0.24;
         SFX.trap();
+      } else if (c.state === 'telegraph') {
+        c.telegraphTimer -= dt;
+        if (c.telegraphTimer <= 0) c.state = 'drop';
       } else if (c.state === 'drop') {
-        c.vy += 1750 * dt;
+        c.vy += 1700 * dt;
         c.y += c.vy * dt;
         if (c.y >= c.maxY) {
           c.y = c.maxY;
           c.state = 'pause';
-          c.pauseTimer = 0.35;
+          c.pauseTimer = 0.4;
           triggerShake(6, 0.16);
         }
       } else if (c.state === 'pause') {
         c.pauseTimer -= dt;
         if (c.pauseTimer <= 0) c.state = 'rise';
       } else if (c.state === 'rise') {
-        c.y -= 140 * dt;
+        c.y -= 130 * dt;
         if (c.y <= c.origY) {
           c.y = c.origY;
           c.vy = 0;
           c.state = 'idle';
         }
       }
-      if (rectsOverlap(player, c)) {
+      const crusherHit = { x: c.x + 6, y: c.y + 4, w: c.w - 12, h: c.h - 2 };
+      if (rectsOverlap(player, crusherHit)) {
         killPlayer();
         return;
       }
     }
 
-    // Door Troll Logic
+    // Door Troll Logic (fair single short hop within safe goal platform)
     const d = levelData.door;
-    if (d.trollEnabled && !d.trolled && Math.abs((player.x + player.w / 2) - (d.x + d.w / 2)) < 75 && Math.abs(player.y - d.y) < 90) {
+    if (d.trollEnabled && !d.trolled && Math.abs((player.x + player.w / 2) - (d.x + d.w / 2)) < 90 && Math.abs(player.y - d.y) < 110) {
       d.trolled = true;
-      d.trollTargetX = Math.min(CANVAS_W - d.w - 22, d.x + 48);
-      if (d.trollTargetX <= d.x + 8) d.trollTargetX = Math.max(760, d.x - 52);
+      d.trollTargetX = Math.min(CANVAS_W - d.w - 18, d.x + 42);
       SFX.troll();
-      spawnParticles(d.x + d.w / 2, d.y + d.h / 2, '#facc15', 10, 150);
+      spawnParticles(d.x + d.w / 2, d.y + d.h / 2, '#facc15', 12, 160);
     }
-    d.x += (d.trollTargetX - d.x) * Math.min(1, dt * 12);
+    d.x += (d.trollTargetX - d.x) * Math.min(1, dt * 11);
 
     // Goal check
     if (rectsOverlap(player, d)) {
@@ -1497,97 +1610,99 @@
     }
 
     // Pit death
-    if (player.y > CANVAS_H + 50) {
+    if (player.y > CANVAS_H + 60) {
       killPlayer();
     }
   }
 
   // ---------- RENDER ----------
   function drawFloorPattern(p, t) {
+    const px = p.x + (p.shake || 0);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(p.x, p.y, p.w, p.h);
+    ctx.rect(px, p.y, p.w, p.h);
     ctx.clip();
 
     ctx.fillStyle = t.floor;
-    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillRect(px, p.y, p.w, p.h);
 
-    ctx.strokeStyle = 'rgba(0,0,0,0.22)';
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = 'rgba(0,0,0,0.24)';
     ctx.lineWidth = 2;
 
     if (t.pattern === 'brick' || t.pattern === 'stone') {
-      const bw = 36, bh = 20;
+      const bw = 42, bh = 24;
       for (let y = p.y; y < p.y + p.h; y += bh) {
         const offset = Math.floor((y - p.y) / bh) % 2 === 0 ? 0 : bw / 2;
-        for (let x = p.x - offset; x < p.x + p.w; x += bw) {
+        for (let x = px - offset; x < px + p.w; x += bw) {
           ctx.strokeRect(x, y, bw, bh);
         }
       }
     } else if (t.pattern === 'hazard' || t.pattern === 'stripes') {
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      for (let x = p.x - p.h; x < p.x + p.w + p.h; x += 28) {
+      ctx.fillStyle = 'rgba(0,0,0,0.24)';
+      for (let x = px - p.h; x < px + p.w + p.h; x += 32) {
         ctx.beginPath();
         ctx.moveTo(x, p.y);
-        ctx.lineTo(x + 12, p.y);
-        ctx.lineTo(x - 16, p.y + 40);
-        ctx.lineTo(x - 28, p.y + 40);
+        ctx.lineTo(x + 14, p.y);
+        ctx.lineTo(x - 18, p.y + 48);
+        ctx.lineTo(x - 32, p.y + 48);
         ctx.closePath();
         ctx.fill();
       }
     } else if (t.pattern === 'circuit' || t.pattern === 'grid' || t.pattern === 'grate') {
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-      for (let x = p.x; x < p.x + p.w; x += 24) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      for (let x = px; x < px + p.w; x += 28) {
         ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x, p.y + p.h); ctx.stroke();
       }
-      for (let y = p.y; y < p.y + p.h; y += 24) {
-        ctx.beginPath(); ctx.moveTo(p.x, y); ctx.lineTo(p.x + p.w, y); ctx.stroke();
+      for (let y = p.y; y < p.y + p.h; y += 28) {
+        ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + p.w, y); ctx.stroke();
       }
     } else if (t.pattern === 'checker') {
-      ctx.fillStyle = 'rgba(0,0,0,0.18)';
-      const sz = 20;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      const sz = 24;
       for (let y = p.y; y < p.y + p.h; y += sz) {
-        for (let x = p.x; x < p.x + p.w; x += sz) {
-          if (((Math.floor((x - p.x) / sz) + Math.floor((y - p.y) / sz)) % 2) === 0) {
+        for (let x = px; x < px + p.w; x += sz) {
+          if (((Math.floor((x - px) / sz) + Math.floor((y - p.y) / sz)) % 2) === 0) {
             ctx.fillRect(x, y, sz, sz);
           }
         }
       }
     } else if (t.pattern === 'ice' || t.pattern === 'cracked') {
-      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-      for (let x = p.x + 12; x < p.x + p.w; x += 48) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      for (let x = px + 14; x < px + p.w; x += 52) {
         ctx.beginPath();
         ctx.moveTo(x, p.y);
-        ctx.lineTo(x + 14, p.y + 24);
-        ctx.lineTo(x + 4, p.y + 52);
+        ctx.lineTo(x + 16, p.y + 26);
+        ctx.lineTo(x + 6, p.y + 58);
         ctx.stroke();
       }
     } else if (t.pattern === 'planks') {
-      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
-      for (let y = p.y + 18; y < p.y + p.h; y += 18) {
-        ctx.beginPath(); ctx.moveTo(p.x, y); ctx.lineTo(p.x + p.w, y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+      for (let y = p.y + 20; y < p.y + p.h; y += 20) {
+        ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + p.w, y); ctx.stroke();
       }
     } else if (t.pattern === 'dots') {
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
-      for (let y = p.y + 16; y < p.y + p.h; y += 22) {
-        for (let x = p.x + 12; x < p.x + p.w; x += 22) {
-          ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      for (let y = p.y + 18; y < p.y + p.h; y += 24) {
+        for (let x = px + 14; x < px + p.w; x += 24) {
+          ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
         }
       }
     }
 
-    // Top bevel edge
-    ctx.fillStyle = p.type === 'collapse' ? '#f97316' : (p.type === 'fake' ? 'rgba(255,255,255,0.35)' : t.floorTop);
-    ctx.fillRect(p.x, p.y, p.w, 8);
+    // Thick high-contrast top surface edge
+    ctx.fillStyle = p.type === 'collapse' ? '#f97316' : t.floorTop;
+    ctx.fillRect(px, p.y, p.w, 12);
 
-    // Subtle warning crack for collapsing floors
+    // Clear warning crack icon on collapsing floors
     if (p.type === 'collapse') {
-      ctx.strokeStyle = 'rgba(0,0,0,0.55)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(p.x + p.w * 0.35, p.y + 2);
-      ctx.lineTo(p.x + p.w * 0.42, p.y + 16);
-      ctx.lineTo(p.x + p.w * 0.38, p.y + 28);
+      ctx.moveTo(px + p.w * 0.35, p.y + 2);
+      ctx.lineTo(px + p.w * 0.44, p.y + 18);
+      ctx.lineTo(px + p.w * 0.38, p.y + 34);
+      ctx.moveTo(px + p.w * 0.65, p.y + 2);
+      ctx.lineTo(px + p.w * 0.58, p.y + 20);
       ctx.stroke();
     }
 
@@ -1600,7 +1715,7 @@
 
     ctx.save();
     if (shakeTime > 0) {
-      const mag = shakeMag * (shakeTime / 0.3);
+      const mag = shakeMag * (shakeTime / 0.28);
       ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
     }
 
@@ -1611,46 +1726,43 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    // Subtle background watermark level number & theme name
+    // Big subtle level number & theme name
     ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
-    ctx.font = '800 130px Inter, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.font = '900 150px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(String(currentLevel), CANVAS_W / 2, CANVAS_H / 2 + 25);
-    ctx.font = '700 18px Inter, system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.font = '700 20px Inter, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.48)';
     ctx.fillText(t.name, CANVAS_W / 2, 34);
     ctx.restore();
 
     // Platforms
     for (const p of levelData.platforms) {
-      if (p.alpha <= 0.02) continue;
-      ctx.save();
-      ctx.globalAlpha = p.alpha;
       drawFloorPattern(p, t);
-      ctx.restore();
     }
 
-    // Springs
+    // Springs (big & bright)
     for (const sp of levelData.springs) {
-      const squash = sp.bounce * 8;
+      const squash = sp.bounce * 10;
       ctx.fillStyle = '#374151';
-      ctx.fillRect(sp.x + 6, sp.y + 6 - squash, sp.w - 12, 8 + squash);
+      ctx.fillRect(sp.x + 8, sp.y + 8 - squash, sp.w - 16, 10 + squash);
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(sp.x, sp.y - squash, sp.w, 6);
+      ctx.fillRect(sp.x, sp.y - squash, sp.w, 8);
     }
 
-    // Spikes
+    // Spikes (chunky & super visible)
     for (const s of levelData.spikes) {
       if (s.riseProgress <= 0.02) {
-        // Subtle glint for hidden pop-up spikes
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(s.x + 4, s.y + s.h - 2, s.w - 8, 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.fillRect(s.x + 4, s.y + s.h - 4, s.w - 8, 4);
         continue;
       }
       const sw = s.w / s.count;
       const h = s.h * s.riseProgress;
       ctx.fillStyle = t.spike;
+      ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+      ctx.lineWidth = 2;
       for (let i = 0; i < s.count; i++) {
         const bx = s.x + i * sw;
         ctx.beginPath();
@@ -1659,38 +1771,65 @@
         ctx.lineTo(bx + sw, s.y + s.h);
         ctx.closePath();
         ctx.fill();
+        ctx.stroke();
       }
     }
 
-    // Crushers
+    // Saw track guide rails (behind saws for visual clarity!)
+    for (const saw of levelData.saws) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      if (saw.horizontal) {
+        ctx.moveTo(saw.baseX - saw.range, saw.baseY);
+        ctx.lineTo(saw.baseX + saw.range, saw.baseY);
+      } else {
+        ctx.moveTo(saw.baseX, saw.baseY - saw.range);
+        ctx.lineTo(saw.baseX, saw.baseY + saw.range);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Crushers (with hanging guide chain & telegraph shake)
     for (const c of levelData.crushers) {
+      const cxShake = c.state === 'telegraph' ? Math.sin(performance.now() * 0.12) * 5 : 0;
+      const cx = c.x + cxShake;
+      // Chain
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.fillRect(cx + c.w / 2 - 4, 0, 8, c.y);
+
       ctx.fillStyle = '#1f2937';
-      ctx.fillRect(c.x, c.y, c.w, c.h);
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(c.x + 1.5, c.y + 1.5, c.w - 3, c.h - 3);
-      // Angry eyes on crusher
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(c.x + 10, c.y + c.h - 22, 8, 6);
-      ctx.fillRect(c.x + c.w - 18, c.y + c.h - 22, 8, 6);
+      ctx.fillRect(cx, c.y, c.w, c.h);
+      ctx.strokeStyle = c.state === 'telegraph' ? '#facc15' : '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(cx + 2, c.y + 2, c.w - 4, c.h - 4);
+      // Angry eyes
+      ctx.fillStyle = c.state === 'telegraph' ? '#facc15' : '#ef4444';
+      ctx.fillRect(cx + 12, c.y + c.h - 28, 12, 9);
+      ctx.fillRect(cx + c.w - 24, c.y + c.h - 28, 12, 9);
       // Bottom spikes
-      ctx.fillStyle = '#e5e7eb';
-      for (let x = c.x; x < c.x + c.w; x += 12) {
+      ctx.fillStyle = '#f3f4f6';
+      for (let x = cx; x < cx + c.w; x += 16) {
         ctx.beginPath();
         ctx.moveTo(x, c.y + c.h);
-        ctx.lineTo(x + 6, c.y + c.h + 10);
-        ctx.lineTo(x + 12, c.y + c.h);
+        ctx.lineTo(x + 8, c.y + c.h + 12);
+        ctx.lineTo(x + 16, c.y + c.h);
         ctx.closePath();
         ctx.fill();
       }
     }
 
-    // Moving Saws
+    // Moving Saws (big & crisp)
     for (const saw of levelData.saws) {
       ctx.save();
       ctx.translate(saw.x, saw.y);
       ctx.rotate(saw.angle);
-      ctx.fillStyle = '#e5e7eb';
+      ctx.fillStyle = '#f3f4f6';
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
       const teeth = 10;
       ctx.beginPath();
       for (let i = 0; i < teeth * 2; i++) {
@@ -1701,45 +1840,45 @@
       }
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = '#ef4444';
       ctx.beginPath();
-      ctx.arc(0, 0, saw.r * 0.34, 0, Math.PI * 2);
+      ctx.arc(0, 0, saw.r * 0.36, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Goal Door
+    // Big Glowing Goal Door
     const d = levelData.door;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.fillRect(d.x - 4, d.y - 4, d.w + 8, d.h + 4);
+    ctx.fillRect(d.x - 5, d.y - 5, d.w + 10, d.h + 5);
     ctx.fillStyle = t.door;
     ctx.beginPath();
-    ctx.roundRect(d.x, d.y, d.w, d.h, [10, 10, 0, 0]);
+    ctx.roundRect(d.x, d.y, d.w, d.h, [14, 14, 0, 0]);
     ctx.fill();
-    // Door inner glow
-    const glow = ctx.createRadialGradient(d.x + d.w / 2, d.y + d.h / 2, 4, d.x + d.w / 2, d.y + d.h / 2, 44);
-    glow.addColorStop(0, 'rgba(255,255,255,0.55)');
+    const glow = ctx.createRadialGradient(d.x + d.w / 2, d.y + d.h / 2, 8, d.x + d.w / 2, d.y + d.h / 2, 60);
+    glow.addColorStop(0, 'rgba(255,255,255,0.6)');
     glow.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = glow;
-    ctx.fillRect(d.x - 20, d.y - 20, d.w + 40, d.h + 40);
+    ctx.fillRect(d.x - 24, d.y - 24, d.w + 48, d.h + 48);
     // Knob
     ctx.fillStyle = '#111';
     ctx.beginPath();
-    ctx.arc(d.x + d.w - 10, d.y + d.h * 0.55, 3.5, 0, Math.PI * 2);
+    ctx.arc(d.x + d.w - 13, d.y + d.h * 0.56, 5, 0, Math.PI * 2);
     ctx.fill();
-    // Floating arrow above door
-    const bob = Math.sin(performance.now() * 0.006) * 5;
+    // Arrow above door
+    const bob = Math.sin(performance.now() * 0.006) * 6;
     ctx.fillStyle = '#facc15';
     ctx.beginPath();
     ctx.moveTo(d.x + d.w / 2, d.y - 12 + bob);
-    ctx.lineTo(d.x + d.w / 2 - 8, d.y - 24 + bob);
-    ctx.lineTo(d.x + d.w / 2 + 8, d.y - 24 + bob);
+    ctx.lineTo(d.x + d.w / 2 - 12, d.y - 28 + bob);
+    ctx.lineTo(d.x + d.w / 2 + 12, d.y - 28 + bob);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
 
-    // Player
+    // Big Chunky Player
     if (state !== 'dead') {
       ctx.save();
       const cx = player.x + player.w / 2;
@@ -1747,37 +1886,37 @@
       ctx.translate(cx, by);
       ctx.scale(player.scaleX, player.scaleY);
 
-      // Tiny legs animation
-      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 5 : 0;
+      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 7 : 0;
       ctx.fillStyle = t.player;
-      ctx.fillRect(-9 + swing, -8, 6, 8);
-      ctx.fillRect(3 - swing, -8, 6, 8);
+      // Legs
+      ctx.fillRect(-13 + swing, -12, 9, 12);
+      ctx.fillRect(4 - swing, -12, 9, 12);
 
       // Body
       ctx.beginPath();
-      ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 6, 6);
+      ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 8, 9);
       ctx.fill();
 
-      // Little devil horns
+      // Devil horns
       ctx.fillStyle = '#ff5c39';
       ctx.beginPath();
-      ctx.moveTo(-10, -player.h + 2);
-      ctx.lineTo(-14, -player.h - 7);
-      ctx.lineTo(-4, -player.h);
+      ctx.moveTo(-15, -player.h + 4);
+      ctx.lineTo(-22, -player.h - 11);
+      ctx.lineTo(-6, -player.h + 2);
       ctx.closePath();
       ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(10, -player.h + 2);
-      ctx.lineTo(14, -player.h - 7);
-      ctx.lineTo(4, -player.h);
+      ctx.moveTo(15, -player.h + 4);
+      ctx.lineTo(22, -player.h - 11);
+      ctx.lineTo(6, -player.h + 2);
       ctx.closePath();
       ctx.fill();
 
-      // Expressive eyes looking in facing direction
-      const eyeOff = player.facing * 3;
-      ctx.fillStyle = (t.player === '#111111' || t.player === '#0f172a' || t.player === '#020617' || t.player === '#120a14') ? '#ffffff' : '#111111';
-      ctx.fillRect(-7 + eyeOff, -player.h + 10, 5, 6);
-      ctx.fillRect(2 + eyeOff, -player.h + 10, 5, 6);
+      // Big expressive eyes
+      const eyeOff = player.facing * 4;
+      ctx.fillStyle = t.playerEye;
+      ctx.fillRect(-10 + eyeOff, -player.h + 15, 7, 9);
+      ctx.fillRect(3 + eyeOff, -player.h + 15, 7, 9);
       ctx.restore();
     }
 
@@ -1790,40 +1929,38 @@
       ctx.restore();
     }
 
-    // Recording indicator burned into canvas top-right while recording
+    // Recording indicator burned into canvas while recording
     if (isRecording) {
       const pulse = Math.sin(performance.now() * 0.01) > 0;
       ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
       ctx.beginPath();
-      ctx.roundRect(CANVAS_W - 110, 14, 96, 28, 14);
+      ctx.roundRect(CANVAS_W - 118, 14, 104, 30, 15);
       ctx.fill();
       if (pulse) {
         ctx.fillStyle = '#ef4444';
         ctx.beginPath();
-        ctx.arc(CANVAS_W - 92, 28, 6, 0, Math.PI * 2);
+        ctx.arc(CANVAS_W - 99, 29, 6, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = '#fff';
-      ctx.font = '700 13px Inter, sans-serif';
+      ctx.font = '700 14px Inter, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 80, 33);
+      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 86, 34);
       ctx.restore();
     }
 
-    // Respawn / win flash
     if (flashAlpha > 0) {
       ctx.fillStyle = `rgba(255,255,255,${flashAlpha})`;
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
 
-    // Win message
     if (state === 'win') {
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.48)';
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       ctx.fillStyle = '#facc15';
-      ctx.font = '800 42px Inter, system-ui, sans-serif';
+      ctx.font = '800 44px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`লেভেল ${currentLevel} ক্লিয়ার! 🎉`, CANVAS_W / 2, CANVAS_H / 2);
       ctx.restore();
@@ -1846,7 +1983,7 @@
   }
 
   // ---------- LEVEL SELECTOR MODAL ----------
-  let activeChunk = 0; // 0..9 -> 100 levels per chunk
+  let activeChunk = 0;
 
   function openLevelsModal() {
     ensureAudio();
@@ -1885,7 +2022,7 @@
       btn.className = 'lvl-tile';
       if (i === currentLevel) btn.classList.add('current');
       else if (saved.cleared[i]) btn.classList.add('cleared');
-      const twistMark = (i % 9 === 0) ? '↺' : ((i % 7 === 0) ? '☁' : ((i % 3 === 0) ? '🚪' : ''));
+      const twistMark = (i % 7 === 0) ? '☁' : ((i % 3 === 0) ? '🚪' : '');
       btn.innerHTML = `<span>${i}</span><span class="mini">${saved.cleared[i] ? '✓' : twistMark}</span>`;
       btn.addEventListener('click', () => {
         loadLevel(i);
@@ -2044,7 +2181,7 @@
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.jump = false;
   });
 
-  // Touch Controls
+  // Control Buttons (Below Canvas)
   function bindTouch(id, onDown, onUp) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -2072,12 +2209,7 @@
   bindTouch('btnRight', () => { keys.right = true; }, () => { keys.right = false; });
   bindTouch('btnJump', () => { if (!keys.jump) keys.jumpPressed = true; keys.jump = true; }, () => { keys.jump = false; });
 
-  // Resize crisp handling
-  function handleResize() {
-    // Canvas logical resolution stays 960x540 while CSS scales proportionally inside stageWrap
-    render();
-  }
-  window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', () => render());
 
   // ---------- INIT ----------
   window.onload = () => {
