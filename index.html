@@ -488,6 +488,26 @@
   .revive-banner-box img { width: 100%; height: auto; display: block; }
   .prank-overlay { background: rgba(127,29,29,0.94) !important; }
   .drawer-section-label { font-size: 11px; color: #94a3b8; font-weight: 800; padding: 6px 4px 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  /* Fix Mobile Portrait Layout: Unclipped Topbar, Compact Overlay, Lower Controls & Ad Banner */
+  .stage-wrap { position: relative; overflow: hidden; }
+  .overlay .card { max-height: calc(100% - 12px); overflow-y: auto; }
+  @media (orientation: portrait) and (max-width: 720px) {
+    .topbar { flex-wrap: wrap !important; row-gap: 5px; padding: 6px 8px; }
+    .topbar-left, .topbar-right { flex-wrap: wrap; gap: 4px; }
+    .pill { font-size: 10.5px; padding: 3px 6px; }
+    .pow-btn { font-size: 10.5px; padding: 3px 6px; }
+    .menu-btn { padding: 5px 9px; font-size: 14px; }
+    .icon-btn { padding: 5px 8px; font-size: 13px; }
+    .overlay { padding: 6px; }
+    .overlay .card { padding: 10px 12px; border-radius: 12px; width: 96%; max-width: 360px; }
+    .overlay .card h1 { font-size: 16px; margin-bottom: 4px; }
+    .overlay .card p { font-size: 10.5px; line-height: 1.35; margin-bottom: 6px; }
+    .controls-hint { display: none; }
+    .overlay .card button { padding: 7px 12px !important; font-size: 11.5px !important; }
+    .controls-bar { margin-top: 38px !important; margin-bottom: 8px !important; }
+    .ad-banner-section { margin-top: 8px !important; padding-top: 4px !important; border-top: none !important; padding-bottom: 28px; }
+  }
 </style>
 </head>
 <body>
@@ -1327,13 +1347,25 @@
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) { showToast('এই ব্রাউজারে স্ক্রিন রেকর্ডিং সাপোর্ট করে না'); return; }
     ensureAudio();
     try {
-      const videoStream = canvas.captureStream(30);
+      if (!window._hdRecCanvas) {
+        window._hdRecCanvas = document.createElement('canvas');
+        window._hdRecCanvas.width = 1280;
+        window._hdRecCanvas.height = 768;
+        window._hdRecCtx = window._hdRecCanvas.getContext('2d');
+      }
+      window._hdRecCtx.imageSmoothingEnabled = true;
+      window._hdRecCtx.imageSmoothingQuality = 'high';
+      window._hdRecCtx.drawImage(canvas, 0, 0, 1280, 768);
+      const videoStream = window._hdRecCanvas.captureStream(60);
       const tracks = [...videoStream.getVideoTracks()];
       if (recordAudioDest && recordAudioDest.stream) tracks.push(...recordAudioDest.stream.getAudioTracks());
       const combined = new MediaStream(tracks);
       const mimeType = pickSupportedMime();
       recordedChunks = [];
-      mediaRecorder = mimeType ? new MediaRecorder(combined, { mimeType }) : new MediaRecorder(combined);
+      const recOpts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 };
+      if (mimeType) recOpts.mimeType = mimeType;
+      try { mediaRecorder = new MediaRecorder(combined, recOpts); }
+      catch (_) { mediaRecorder = mimeType ? new MediaRecorder(combined, { mimeType }) : new MediaRecorder(combined); }
       mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
         const type = mediaRecorder.mimeType || 'video/webm';
@@ -1577,16 +1609,7 @@
       }
 
       if (i % 2 === 0) realCoins.push({ x: cx - Math.floor(w * 0.5), y: cy - 72, r: 12, collected: false });
-      // Hidden Secret Shortcut Route (2 per level) with rich +15 coin stash!
-      if (i === Math.floor(numSegments * 0.35) || i === Math.floor(numSegments * 0.72)) {
-        const secY = Math.max(118, cy - 135);
-        const secX = cx - Math.floor(w * 0.62);
-        platforms.push({ ...mkSolid(secX, secY, 138, 28), isSecret: true });
-        springs.push(mkSpring(secX - 42, cy));
-        realCoins.push({ x: secX + 30, y: secY - 34, r: 13, collected: false, isSecret: true });
-        realCoins.push({ x: secX + 69, y: secY - 46, r: 14, collected: false, isSecret: true });
-        realCoins.push({ x: secX + 108, y: secY - 34, r: 13, collected: false, isSecret: true });
-      }
+
       if (cy - 260 < minY) minY = cy - 260;
       if (cy + 260 > maxY) maxY = cy + 260;
     }
@@ -2156,10 +2179,8 @@
       if (!rc.collected) {
         const dx = pxCenter - rc.x, dy = pyCenter - rc.y;
         if (dx * dx + dy * dy < (rc.r + 22) * (rc.r + 22)) {
-          rc.collected = true; const val = rc.isSecret ? 15 : 5;
-          saved.coins += val; happyTimer = 0.55;
-          spawnParticles(rc.x, rc.y, rc.isSecret ? '#f472b6' : '#facc15', rc.isSecret ? 18 : 10, 190);
-          SFX.checkpoint(); if (rc.isSecret) showToast('★ সিক্রেট কয়েন! +15 🪙'); updateHUD();
+          rc.collected = true; saved.coins += 5; happyTimer = 0.45;
+          spawnParticles(rc.x, rc.y, '#facc15', 10, 160); SFX.checkpoint(); updateHUD();
         }
       }
     }
@@ -2233,11 +2254,7 @@
 
     ctx.save();
     ctx.beginPath(); ctx.rect(px, p.y, p.w, p.h); ctx.clip();
-    ctx.fillStyle = p.isSecret ? '#3b0764' : t.floor; ctx.fillRect(px, p.y, p.w, p.h);
-    if (p.isSecret) {
-      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
-      ctx.strokeRect(px + 2, p.y + 2, p.w - 4, p.h - 4); ctx.setLineDash([]);
-    }
+    ctx.fillStyle = t.floor; ctx.fillRect(px, p.y, p.w, p.h);
     ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 2;
     if (t.pattern === 'brick' || t.pattern === 'stone') {
       const bw = 42, bh = 22;
@@ -2503,10 +2520,10 @@
     for (const rc of levelData.realCoins) {
       if (rc.collected) continue;
       const bob = Math.sin(performance.now() * 0.008 + rc.x) * 4;
-      ctx.save(); ctx.fillStyle = rc.isSecret ? '#f472b6' : '#fde047'; ctx.strokeStyle = rc.isSecret ? '#fef08a' : '#ca8a04'; ctx.lineWidth = 2.5;
+      ctx.save(); ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(rc.x, rc.y + bob, rc.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = rc.isSecret ? '#fff' : '#92400e'; ctx.font = '900 12px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(rc.isSecret ? '★' : '+', rc.x, rc.y + bob + 4); ctx.restore();
+      ctx.fillStyle = '#92400e'; ctx.font = '900 12px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('+', rc.x, rc.y + bob + 4); ctx.restore();
     }
 
     // Boss Fireballs
@@ -2757,6 +2774,9 @@
     }
 
     ctx.restore();
+    if (isRecording && window._hdRecCtx) {
+      window._hdRecCtx.drawImage(canvas, 0, 0, 1280, 768);
+    }
   }
 
   let lastTime = 0, rafId = null;
