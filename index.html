@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>গরিবের লেভেল ডেভিল — ৯৯৯ গোলকধাঁধা ও বস এডিশন</title>
+<meta name="theme-color" content="#0b0d15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Level Devil">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
   :root {
     --bg-dark: #090a0f;
@@ -361,44 +366,193 @@
     .ctrl-label { display: none; }
     .ad-banner-section { margin-top: 44px; padding-inline: 8px; }
   }
+
+  /* Minimal Clean Topbar + Slide-Out Side Menu Drawer */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; gap: 8px; flex-wrap: nowrap;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .menu-btn {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; font-weight: 800; font-size: 16px;
+    padding: 6px 11px; border-radius: 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .menu-btn:hover { background: #374151; }
+  .icon-btn {
+    background: rgba(17,24,39,0.9);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #f8fafc; font-weight: 700; font-size: 14px;
+    padding: 6px 10px; border-radius: 10px; cursor: pointer;
+  }
+  .icon-btn:hover { background: #374151; }
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.58);
+    backdrop-filter: blur(4px); z-index: 90;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .side-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(295px, 84vw);
+    background: linear-gradient(180deg, #131624 0%, #0b0d15 100%);
+    border-right: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 12px 0 40px rgba(0,0,0,0.65);
+    z-index: 95; padding: 14px 12px 24px;
+    display: flex; flex-direction: column; gap: 8px;
+    overflow-y: auto;
+    transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .side-drawer.open { transform: translateX(0); }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 4px;
+  }
+  .drawer-head h3 { font-size: 15px; font-weight: 800; color: #facc15; margin: 0; }
+  .drawer-item {
+    width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 12px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09);
+    color: #f3f4f6; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .drawer-item:hover { background: rgba(255,255,255,0.13); transform: translateX(2px); }
+  .drawer-item.gold { background: rgba(250,204,21,0.14); border-color: rgba(250,204,21,0.38); color: #fef08a; }
+  .drawer-item.danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: #fecaca; }
+  .drawer-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+  }
+  .drawer-stat-box {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 7px 9px; font-size: 12px; color: #cbd5e1;
+  }
+  .drawer-stat-box strong { color: #f8fafc; display: block; font-size: 13px; margin-top: 2px; }
+  .app.pseudo-fullscreen .topbar, .app:fullscreen .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: linear-gradient(180deg, rgba(0,0,0,0.68), transparent);
+    border-bottom: none; padding: 6px 10px; pointer-events: none;
+  }
+  .app.pseudo-fullscreen .topbar-left, .app:fullscreen .topbar-left,
+  .app.pseudo-fullscreen .topbar-right, .app:fullscreen .topbar-right { pointer-events: auto; }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .topbar { padding: 4px 8px; }
+    .pill { font-size: 11px; padding: 3px 7px; }
+  }
+
+  /* Mega Update UI */
+  .lang-row, .ctrl-size-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lang-row button, .ctrl-size-row button { flex: 1; min-width: 72px; font-size: 11.5px; padding: 6px 8px; }
+  .quick-pow-bar { display: flex; gap: 5px; align-items: center; }
+  .pow-btn {
+    background: rgba(17,24,39,0.88); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 11.5px; font-weight: 800;
+    padding: 4px 8px; border-radius: 9px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .pow-btn.active { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.5); background: rgba(14,116,144,0.45); }
+  .pow-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .pet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin-top: 8px; }
+  .controls-bar.size-sm .ctrl-btn { min-width: 56px; height: 48px; font-size: 17px; }
+  .controls-bar.size-sm .ctrl-btn.jump { min-width: 88px; height: 48px; }
+  .controls-bar.size-lg .ctrl-btn { min-width: 82px; height: 68px; font-size: 24px; }
+  .controls-bar.size-lg .ctrl-btn.jump { min-width: 128px; height: 68px; }
+  .controls-bar.swapped { flex-direction: row-reverse; }
+  .spin-box {
+    text-align: center; padding: 14px;
+    background: radial-gradient(circle, rgba(250,204,21,0.16), rgba(15,23,42,0.85));
+    border: 1px solid rgba(250,204,21,0.35); border-radius: 16px;
+  }
+  .spin-wheel {
+    width: 184px; height: 184px; border-radius: 50%; margin: 12px auto;
+    border: 5px solid #facc15;
+    background: conic-gradient(#ef4444 0 60deg, #3b82f6 60deg 120deg, #22c55e 120deg 180deg, #a855f7 180deg 240deg, #f97316 240deg 300deg, #eab308 300deg 360deg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 28px rgba(250,204,21,0.3);
+    transition: transform 2.8s cubic-bezier(0.17, 0.89, 0.32, 1.08);
+    position: relative;
+  }
+  .spin-wheel::after {
+    content: '🎰'; font-size: 36px; background: #0f172a;
+    width: 62px; height: 62px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid #facc15;
+  }
+  .spin-pointer { font-size: 22px; margin-bottom: -14px; position: relative; z-index: 2; }
+  .star-row { font-size: 26px; letter-spacing: 6px; margin: 6px 0; }
+  .revive-banner-box {
+    max-width: 320px; margin: 10px auto; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(250,204,21,0.45); background: #0b0d15;
+  }
+  .revive-banner-box img { width: 100%; height: auto; display: block; }
+  .prank-overlay { background: rgba(127,29,29,0.94) !important; }
+  .drawer-section-label { font-size: 11px; color: #94a3b8; font-weight: 800; padding: 6px 4px 2px; text-transform: uppercase; letter-spacing: 0.4px; }
 </style>
 </head>
 <body>
 <div class="app" id="appRoot">
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">😈</div>
-      <div class="brand-title">গরিবের লেভেল ডেভিল</div>
-    </div>
-
-    <div class="stats">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuDrawerBtn" title="মেনু খুলুন">☰ <span style="font-size:12px;">মেনু</span></button>
+      <button class="icon-btn" id="pauseBtn" title="পজ / চালু (P)">⏸</button>
       <div class="pill" id="levelPill">লেভেল 1 / 999</div>
       <div class="pill boss" id="bossPill">👑 বস</div>
+    </div>
+
+    <div class="topbar-right">
       <div class="pill progress" id="progressPill">0%</div>
       <div class="pill coin" id="coinPill">🪙 0</div>
       <div class="pill" id="deathPill">💀 0</div>
-    </div>
-
-    <div class="actions">
-      <button class="btn gold" id="spyEyeBtn" title="৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ দেখুন (H)">👁 আই <span class="badge-count" id="eyeCount">3</span></button>
-      <button class="btn" id="shopBtn" title="স্কিন শপ, ব্যাজ ও ডেইলি চ্যালেঞ্জ">🛍 শপ ও ব্যাজ</button>
-      <button class="btn" id="levelsBtn" title="লেভেল বাছাই">📋 লেভেল</button>
-      <button class="btn" id="shareBtn" title="স্কোর শেয়ার করুন">📤 শেয়ার</button>
-      <button class="btn" id="restartBtn" title="আবার শুরু (R)">↻ রিস্টার্ট</button>
-      <button class="btn" id="soundBtn" title="সাউন্ড (M)">🔊 সাউন্ড</button>
-      <button class="btn" id="recordBtn" title="সাউন্ডসহ স্ক্রিন রেকর্ডিং">
-        <span class="rec-dot"></span> <span id="recLabel">রেকর্ড</span>
-      </button>
-      <button class="btn" id="galleryBtn" title="রেকর্ড করা ভিডিও সমূহ">
-        🎬 ভিডিও <span class="badge-count" id="recCount">0</span>
-      </button>
-      <button class="btn" id="fullscreenBtn" title="ফুল স্ক্রিন (F)">⤢ ফুল</button>
+      <button class="pow-btn" id="slowMoBtn" title="স্লো-মোশন (Q)">⏳ <span id="slowCount">1</span></button>
+      <button class="pow-btn" id="shieldPill" title="শিল্ড আছে">🛡️ <span id="shieldCount">1</span></button>
+      <button class="btn gold" id="spyEyeBtn" style="padding:5px 9px; font-size:12px;" title="৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ দেখুন (H)">👁 <span class="badge-count" id="eyeCount">3</span></button>
     </div>
   </header>
 
+  <!-- Slide-Out Side Menu Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="গেম মেনু">
+    <div class="drawer-head">
+      <h3 id="easterLogo" style="cursor:pointer; user-select:none;" title="😈">😈 গরিবের লেভেল ডেভিল</h3>
+      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-stats">
+      <div class="drawer-stat-box">ক্লিয়ার<strong id="drawerCleared">0 / 999</strong></div>
+      <div class="drawer-stat-box">র‍্যাংক<strong id="drawerRank">নবিশ</strong></div>
+    </div>
+    <button class="drawer-item" id="backHomeBtn"><span>🏠 হোম / ব্যাক</span><span>←</span></button>
+    <button class="drawer-item" id="drawerPauseBtn"><span>⏸ পজ / চালু করুন</span><span style="font-size:11px;opacity:.7;">P</span></button>
+    <button class="drawer-item" id="restartBtn"><span>↻ লেভেল রিস্টার্ট</span><span style="font-size:11px;opacity:.7;">R</span></button>
+    <button class="drawer-item gold" id="shopBtn"><span>🛍 শপ ও ব্যাজ (56 স্কিন)</span><span>›</span></button>
+    <button class="drawer-item" id="levelsBtn"><span>📋 লেভেল বাছাই (১–৯৯৯)</span><span>›</span></button>
+    <button class="drawer-item" id="shareBtn"><span>📤 স্কোর শেয়ার করুন</span><span>›</span></button>
+    <button class="drawer-item" id="hardcoreBtn"><span>☠️ হার্ডকোর মোড</span><span id="hardcoreState">বন্ধ</span></button>
+    <button class="drawer-item gold" id="spinBtn"><span>🎰 লাকি স্পিন হুইল</span><span id="spinBadge">ফ্রি!</span></button>
+    <button class="drawer-item" id="giftBtn"><span>🎁 মিস্ট্রি গিফট বক্স</span><span id="giftBadge">0</span></button>
+    <button class="drawer-item" id="musicBtn"><span>🎵 ব্যাকগ্রাউন্ড মিউজিক</span><span id="musicState">বন্ধ</span></button>
+    <button class="drawer-item" id="soundBtn"><span>🔊 সাউন্ড</span></button>
+    <div class="drawer-section-label">🌐 ভাষা (Language)</div>
+    <div class="lang-row">
+      <button class="btn" id="langBn">বাংলা</button>
+      <button class="btn" id="langEn">English</button>
+      <button class="btn" id="langBl">Banglish</button>
+    </div>
+    <div class="drawer-section-label">🎮 বাটন সাইজ ও লেআউট</div>
+    <div class="ctrl-size-row">
+      <button class="btn" id="ctrlSm">ছোট</button>
+      <button class="btn active" id="ctrlMd">সাধারণ</button>
+      <button class="btn" id="ctrlLg">বড়</button>
+    </div>
+    <button class="drawer-item" id="swapCtrlBtn"><span>⇄ বাটন বাম/ডান বদলান</span><span id="swapState">স্বাভাবিক</span></button>
+    <button class="drawer-item danger" id="recordBtn"><span><span class="rec-dot"></span> <span id="recLabel">স্ক্রিন রেকর্ড</span></span></button>
+    <button class="drawer-item" id="galleryBtn"><span>🎬 ভিডিও গ্যালারি</span><span class="badge-count" id="recCount">0</span></button>
+    <button class="drawer-item" id="fullscreenBtn"><span>⤢ ফুল স্ক্রিন</span><span style="font-size:11px;opacity:.7;">F</span></button>
+  </aside>
+
   <main class="main-content">
     <div class="stage-wrap" id="stageWrap">
-      <canvas id="gameCanvas" width="780" height="468"></canvas>
+      <canvas id="gameCanvas" width="640" height="384"></canvas>
 
       <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
@@ -419,10 +573,26 @@
         </div>
       </div>
 
+      <!-- Pause Overlay -->
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card">
+          <h1>⏸ গেম পজ আছে</h1>
+          <p>একটু দম নিন! চাইলে শপ থেকে স্কিন বদলে বা হোমে ফিরে যেতে পারেন।</p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn primary" id="resumeBtn" style="padding:10px 22px; font-size:14px;">▶ খেলা চালান</button>
+            <button class="btn" id="pauseRestartBtn" style="padding:10px 16px;">↻ রিস্টার্ট</button>
+            <button class="btn gold" id="pauseShopBtn" style="padding:10px 16px;">🛍 শপ</button>
+            <button class="btn" id="pauseBackBtn" style="padding:10px 16px;">🏠 হোম / ব্যাক</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Level Win Share Overlay -->
       <div class="overlay hidden" id="winOverlay">
         <div class="card">
           <h1 id="winTitle">লেভেল 1 ক্লিয়ার! 🎉</h1>
+          <div class="star-row" id="winStars">⭐⭐⭐</div>
+          <div id="winBestTime" style="font-size:12px;color:#7dd3fc;margin-bottom:4px;"></div>
           <p id="winSub">+20 কয়েন অর্জন করেছেন!</p>
           <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
             <button class="btn primary" id="nextLevelBtn" style="padding:10px 22px; font-size:14px;">➡ পরবর্তী লেভেল</button>
@@ -466,8 +636,9 @@
     <div class="modal-body">
       <div class="tab-bar">
         <button class="tab-btn active" id="tabSkins">🎭 স্কিন শপ</button>
+        <button class="tab-btn" id="tabPowers">⚡ পাওয়ার ও পেট</button>
         <button class="tab-btn" id="tabBadges">🏆 ব্যাজ ও র‍্যাংক</button>
-        <button class="tab-btn" id="tabDaily">🔥 ডেইলি চ্যালেঞ্জ</button>
+        <button class="tab-btn" id="tabDaily">🔥 ডেইলি</button>
       </div>
       <div id="shopPanelSkins">
         <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:10px 14px; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
@@ -475,7 +646,7 @@
             <strong style="color:#7dd3fc;">👁 ট্রাপ দেখার চোখ (Spy Eye)</strong>
             <div style="font-size:11px; color:#cbd5e1;">৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ হালকা লাল দেখাবে (আছে: <span id="shopEyeCount">3</span>টি)</div>
           </div>
-          <button class="btn gold" id="buyEyeBtn">কিনুন (🪙 150)</button>
+          <button class="btn gold" id="buyEyeBtn">কিনুন (🪙 60)</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
           <button class="btn active" id="skinFilterAll" style="font-size:11px; padding:5px 10px;">সব (56)</button>
@@ -483,6 +654,31 @@
           <button class="btn" id="skinFilterExpensive" style="font-size:11px; padding:5px 10px;">এলিট / দামি</button>
         </div>
         <div class="skin-grid" id="skinGrid"></div>
+      </div>
+      <div id="shopPanelPowers" style="display:none;">
+        <div class="drawer-section-label">⚡ পাওয়ার-আপ আইটেম</div>
+        <div class="pow-shop-grid">
+          <div class="skin-card">
+            <div class="skin-swatch" style="background:#0ea5e9;border:3px solid #e0f2fe;">🛡️</div>
+            <div class="skin-name">শিল্ড (১ ট্রাপ রক্ষা)</div>
+            <div class="skin-price">আছে: <span id="shopShieldCount">1</span>টি • 🪙 90</div>
+            <button class="btn primary" id="buyShieldBtn">কিনুন</button>
+          </div>
+          <div class="skin-card">
+            <div class="skin-swatch" style="background:#8b5cf6;border:3px solid #ede9fe;">⏳</div>
+            <div class="skin-name">স্লো-মো ঘড়ি (4s)</div>
+            <div class="skin-price">আছে: <span id="shopSlowCount">1</span>টি • 🪙 80</div>
+            <button class="btn primary" id="buySlowBtn">কিনুন</button>
+          </div>
+          <div class="skin-card">
+            <div class="skin-swatch" style="background:#22c55e;border:3px solid #dcfce7;">🥾</div>
+            <div class="skin-name">ডাবল জাম্প জুতা</div>
+            <div class="skin-price">আছে: <span id="shopDJumpCount">1</span>টি • 🪙 110</div>
+            <button class="btn primary" id="buyDJumpBtn">কিনুন</button>
+          </div>
+        </div>
+        <div class="drawer-section-label">🐾 পোষা সঙ্গী (ট্রাপ কাছে এলে লাল হয়ে সতর্ক করবে!)</div>
+        <div class="pet-grid" id="petGrid"></div>
       </div>
       <div id="shopPanelBadges" style="display:none;">
         <div style="text-align:center; margin-bottom:12px;">
@@ -499,6 +695,60 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Lucky Spin Wheel Modal -->
+<div class="modal-backdrop" id="spinModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <h2>🎰 ডেইলি লাকি স্পিন</h2>
+      <button class="btn" id="closeSpinBtn">✕ বন্ধ</button>
+    </div>
+    <div class="modal-body">
+      <div class="spin-box">
+        <div class="spin-pointer">▼</div>
+        <div class="spin-wheel" id="spinWheel"></div>
+        <div id="spinResult" style="min-height:24px; font-weight:800; color:#fef08a; margin:8px 0;">প্রতিদিন ১টি ফ্রি স্পিন!</div>
+        <button class="btn gold" id="doSpinBtn" style="padding:10px 26px; font-size:14px;">🎰 স্পিন করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mystery Gift Box Modal -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="modal" style="max-width:390px;">
+    <div class="modal-header">
+      <h2>🎁 মিস্ট্রি গিফট বক্স</h2>
+      <button class="btn" id="closeGiftBtn">✕ বন্ধ</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="font-size:68px; margin:8px 0;">🎁</div>
+      <div id="giftStatus" style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">প্রতি ৫টি লেভেল ক্লিয়ার করলে ১টি ফ্রি গিফট বক্স পাবেন!</div>
+      <button class="btn primary" id="openGiftBtn" style="padding:10px 24px;">🎁 বক্স খুলুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Last Chance Sponsor Revive Overlay (inside stage) -->
+<div class="overlay hidden" id="reviveOverlay">
+  <div class="card">
+    <h1 style="font-size:20px;">💀 লাস্ট চান্স রিভাইভ!</h1>
+    <p style="font-size:12.5px;">এই জায়গা থেকেই আবার উঠতে চান? (প্রতি লেভেলে ১ বার)</p>
+    <div class="revive-banner-box"><img id="reviveBannerImg" alt="Sponsor Banner" onerror="this.style.display='none'"></div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn gold" id="reviveNowBtn" style="padding:9px 18px;">▶ আবার উঠুন (<span id="reviveCountdown">3</span>s)</button>
+      <button class="btn" id="reviveSkipBtn">বাদ দিন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prank Fake Game Over Overlay -->
+<div class="overlay hidden prank-overlay" id="prankOverlay">
+  <div class="card">
+    <h1 style="color:#fecaca;">GAME OVER!</h1>
+    <p id="prankText" style="font-size:15px; font-weight:800; color:#fef08a;">ভুল দরজা! সব প্রগ্রেস ডিলিট...</p>
   </div>
 </div>
 
@@ -543,8 +793,8 @@
 (() => {
   'use strict';
 
-  const CANVAS_W = 780;
-  const CANVAS_H = 468;
+  const CANVAS_W = 640;
+  const CANVAS_H = 384;
   const TOTAL_LEVELS = 999;
   const STORAGE_KEY = 'goriber_level_devil_full_v6';
 
@@ -561,6 +811,20 @@
   const eyeCountEl = document.getElementById('eyeCount');
   const spyEyeBtn = document.getElementById('spyEyeBtn');
   const shopBtn = document.getElementById('shopBtn');
+  const menuDrawerBtn = document.getElementById('menuDrawerBtn');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const sideDrawer = document.getElementById('sideDrawer');
+  const drawerCleared = document.getElementById('drawerCleared');
+  const drawerRank = document.getElementById('drawerRank');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const drawerPauseBtn = document.getElementById('drawerPauseBtn');
+  const backHomeBtn = document.getElementById('backHomeBtn');
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const resumeBtn = document.getElementById('resumeBtn');
+  const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+  const pauseShopBtn = document.getElementById('pauseShopBtn');
+  const pauseBackBtn = document.getElementById('pauseBackBtn');
   const shareBtn = document.getElementById('shareBtn');
   const startOverlay = document.getElementById('startOverlay');
   const startPlayBtn = document.getElementById('startPlayBtn');
@@ -637,61 +901,61 @@
   // ---------- SKINS, ACHIEVEMENTS, ROASTS & DAILY CHALLENGE ----------
   const SKINS = [
     { id: 'classic', name: 'ক্লাসিক ডেভিল', price: 0, body: '#f8fafc', eye: '#090a0f', horn: '#ef4444', emoji: '😈', acc: 'none' },
-    { id: 'ghost', name: 'ভুতুড়ে আত্মা', price: 450, body: '#bae6fd', eye: '#0f172a', horn: '#38bdf8', emoji: '👻', acc: 'halo' },
-    { id: 'ninja', name: 'কালো নিনজা', price: 800, body: '#1f2937', eye: '#ef4444', horn: '#facc15', emoji: '🥷', acc: 'band' },
-    { id: 'cool', name: 'কুল সানগ্লাস', price: 1200, body: '#fef08a', eye: '#000000', horn: '#f97316', emoji: '😎', acc: 'visor' },
-    { id: 'gold', name: 'সোনালী রাজা', price: 2500, body: '#facc15', eye: '#713f12', horn: '#ffffff', emoji: '👑', acc: 'crown' },
-    { id: 'reaper', name: 'রক্তিম রিপার', price: 4000, body: '#991b1b', eye: '#fef08a', horn: '#000000', emoji: '💀', acc: 'aura' },
-    { id: 'sk_01', name: 'অগ্নি দানব', price: 600, body: '#ea580c', eye: '#fef08a', horn: '#7c2d12', emoji: '🔥', acc: 'aura' },
-    { id: 'sk_02', name: 'বরফ প্রিন্স', price: 650, body: '#e0f2fe', eye: '#0369a1', horn: '#38bdf8', emoji: '❄️', acc: 'crown' },
-    { id: 'sk_03', name: 'জঙ্গল হান্টার', price: 700, body: '#16a34a', eye: '#fef08a', horn: '#14532d', emoji: '🌿', acc: 'band' },
-    { id: 'sk_04', name: 'বিষাক্ত কোবরা', price: 750, body: '#84cc16', eye: '#000000', horn: '#365314', emoji: '🐍', acc: 'visor' },
-    { id: 'sk_05', name: 'নাইট শ্যাডো', price: 850, body: '#0f172a', eye: '#38bdf8', horn: '#6366f1', emoji: '🌑', acc: 'aura' },
-    { id: 'sk_06', name: 'ব্লাড মুন', price: 900, body: '#7f1d1d', eye: '#fca5a5', horn: '#ef4444', emoji: '🩸', acc: 'halo' },
-    { id: 'sk_07', name: 'ইলেকট্রিক শক', price: 950, body: '#06b6d4', eye: '#fef08a', horn: '#083344', emoji: '⚡', acc: 'aura' },
-    { id: 'sk_08', name: 'পিঙ্ক সাইকো', price: 1000, body: '#ec4899', eye: '#ffffff', horn: '#831843', emoji: '🎀', acc: 'band' },
-    { id: 'sk_09', name: 'ক্যাট বয়', price: 1100, body: '#f59e0b', eye: '#111827', horn: '#fef3c7', emoji: '🐱', acc: 'none' },
-    { id: 'sk_10', name: 'রক্তচক্ষু নেকড়ে', price: 1150, body: '#52525b', eye: '#ef4444', horn: '#18181b', emoji: '🐺', acc: 'aura' },
-    { id: 'sk_11', name: 'ড্রাগন স্লেয়ার', price: 1300, body: '#dc2626', eye: '#fde047', horn: '#facc15', emoji: '🐉', acc: 'crown' },
-    { id: 'sk_12', name: 'ভ্যাম্পায়ার লর্ড', price: 1400, body: '#4c1d95', eye: '#ef4444', horn: '#f43f5e', emoji: '🧛', acc: 'halo' },
-    { id: 'sk_13', name: 'সাইবার বট', price: 1500, body: '#64748b', eye: '#22d3ee', horn: '#0f172a', emoji: '🤖', acc: 'visor' },
-    { id: 'sk_14', name: 'জম্বি কিং', price: 1600, body: '#4d7c0f', eye: '#f87171', horn: '#3f6212', emoji: '🧟', acc: 'crown' },
-    { id: 'sk_15', name: 'সোনালী কচ্ছপ', price: 1700, body: '#15803d', eye: '#fef08a', horn: '#facc15', emoji: '🐢', acc: 'band' },
-    { id: 'sk_16', name: 'পান্ডা বস', price: 1800, body: '#ffffff', eye: '#000000', horn: '#111827', emoji: '🐼', acc: 'band' },
-    { id: 'sk_17', name: 'লাভা গোলেম', price: 1900, body: '#b91c1c', eye: '#fbbf24', horn: '#450a0a', emoji: '🌋', acc: 'aura' },
-    { id: 'sk_18', name: 'মহাশূন্য নাবিক', price: 2000, body: '#cbd5e1', eye: '#38bdf8', horn: '#1e293b', emoji: '🧑‍🚀', acc: 'visor' },
-    { id: 'sk_19', name: 'মরুভূমি যোদ্ধা', price: 2100, body: '#d97706', eye: '#fef3c7', horn: '#78350f', emoji: '🏜️', acc: 'band' },
-    { id: 'sk_20', name: 'নীল বজ্রপাত', price: 2200, body: '#2563eb', eye: '#e0f2fe', horn: '#facc15', emoji: '🌩️', acc: 'aura' },
-    { id: 'sk_21', name: 'বেগুনি উইজার্ড', price: 2400, body: '#7e22ce', eye: '#f0abfc', horn: '#facc15', emoji: '🧙', acc: 'halo' },
-    { id: 'sk_22', name: 'সমুদ্র ডাকাত', price: 2600, body: '#1e3a8a', eye: '#fbbf24', horn: '#ef4444', emoji: '🏴‍☠️', acc: 'band' },
-    { id: 'sk_23', name: 'টক্সিক মিউট্যান্ট', price: 2800, body: '#a3e635', eye: '#7e22ce', horn: '#1a2e05', emoji: '☢️', acc: 'aura' },
-    { id: 'sk_24', name: 'রয়্যাল সামুরাই', price: 3000, body: '#be123c', eye: '#fef08a', horn: '#facc15', emoji: '⚔️', acc: 'crown' },
-    { id: 'sk_25', name: 'ব্লাকহোল ভয়েড', price: 3200, body: '#020617', eye: '#a855f7', horn: '#c084fc', emoji: '🕳️', acc: 'halo' },
-    { id: 'sk_26', name: 'রেইনবো ট্রল', price: 3500, body: '#ec4899', eye: '#fef08a', horn: '#22d3ee', emoji: '🌈', acc: 'crown' },
-    { id: 'sk_27', name: 'ডায়মন্ড হিরো', price: 3800, body: '#67e8f9', eye: '#0f172a', horn: '#ffffff', emoji: '💎', acc: 'halo' },
-    { id: 'sk_28', name: 'রক্তপিপাসু শार्क', price: 4200, body: '#475569', eye: '#ef4444', horn: '#e2e8f0', emoji: '🦈', acc: 'visor' },
-    { id: 'sk_29', name: 'সিলভার নাইট', price: 4500, body: '#94a3b8', eye: '#38bdf8', horn: '#f8fafc', emoji: '🛡️', acc: 'crown' },
-    { id: 'sk_30', name: 'ফিনিক্স পাখি', price: 4800, body: '#f97316', eye: '#fef08a', horn: '#ef4444', emoji: '🦅', acc: 'aura' },
-    { id: 'sk_31', name: 'অক্টোপাস লর্ড', price: 5200, body: '#9333ea', eye: '#fde047', horn: '#c084fc', emoji: '🐙', acc: 'halo' },
-    { id: 'sk_32', name: 'হিরার মুকুট', price: 5600, body: '#38bdf8', eye: '#ffffff', horn: '#facc15', emoji: '💠', acc: 'crown' },
-    { id: 'sk_33', name: 'ফ্যান্টম গ্লাস', price: 6000, body: '#1e1b4b', eye: '#34d399', horn: '#818cf8', emoji: '🕶️', acc: 'visor' },
-    { id: 'sk_34', name: 'অন্ধকার জাদুকর', price: 6500, body: '#312e81', eye: '#f43f5e', horn: '#c084fc', emoji: '🔮', acc: 'aura' },
-    { id: 'sk_35', name: 'স্বর্ণ ফারাও', price: 7000, body: '#eab308', eye: '#0f172a', horn: '#0ea5e9', emoji: '🏺', acc: 'crown' },
-    { id: 'sk_36', name: 'গ্যালাক্সি দেবতা', price: 7500, body: '#4338ca', eye: '#f0abfc', horn: '#38bdf8', emoji: '🌌', acc: 'halo' },
-    { id: 'sk_37', name: 'মৃত্যুর দূত', price: 8000, body: '#18181b', eye: '#ef4444', horn: '#7f1d1d', emoji: '⚰️', acc: 'aura' },
-    { id: 'sk_38', name: 'নিওন স্নাইপার', price: 8500, body: '#0f172a', eye: '#22c55e', horn: '#84cc16', emoji: '🎯', acc: 'visor' },
-    { id: 'sk_39', name: 'কিং কং দানব', price: 9000, body: '#451a03', eye: '#facc15', horn: '#b45309', emoji: '🦍', acc: 'band' },
-    { id: 'sk_40', name: 'ভুল্কানো কিং', price: 9800, body: '#9a3412', eye: '#fef08a', horn: '#f97316', emoji: '☄️', acc: 'crown' },
-    { id: 'sk_41', name: 'আইস গার্ডিয়ান', price: 10500, body: '#0284c7', eye: '#f0f9ff', horn: '#7dd3fc', emoji: '🧊', acc: 'aura' },
-    { id: 'sk_42', name: 'কসমিক রিপার', price: 11500, body: '#581c87', eye: '#22d3ee', horn: '#f472b6', emoji: '🪐', acc: 'halo' },
-    { id: 'sk_43', name: 'হোলি অ্যাঞ্জেল', price: 12500, body: '#fefce8', eye: '#facc15', horn: '#fde047', emoji: '😇', acc: 'halo' },
-    { id: 'sk_44', name: 'টাইম ট্রাভেলার', price: 13500, body: '#0f766e', eye: '#fef08a', horn: '#2dd4bf', emoji: '⏳', acc: 'visor' },
-    { id: 'sk_45', name: 'রক্তিম সম্রাট', price: 15000, body: '#7f1d1d', eye: '#ffffff', horn: '#facc15', emoji: '🤴', acc: 'crown' },
-    { id: 'sk_46', name: 'আয়ন স্টর্ম', price: 16500, body: '#0369a1', eye: '#34d399', horn: '#38bdf8', emoji: '🌀', acc: 'aura' },
-    { id: 'sk_47', name: 'অমর লিচ', price: 18000, body: '#14532d', eye: '#f43f5e', horn: '#86efac', emoji: '☠️', acc: 'halo' },
-    { id: 'sk_48', name: 'মাস্টার অব শেড', price: 20000, body: '#09090b', eye: '#facc15', horn: '#ef4444', emoji: '🦇', acc: 'aura' },
-    { id: 'sk_49', name: 'অ্যালটিমেট টাইটান', price: 22500, body: '#f59e0b', eye: '#7f1d1d', horn: '#fef08a', emoji: '🏆', acc: 'crown' },
-    { id: 'sk_50', name: 'ডেভিল গড ৯৯৯', price: 25000, body: '#dc2626', eye: '#fde047', horn: '#ffffff', emoji: '🔱', acc: 'crown' }
+    { id: 'ghost', name: 'ভুতুড়ে আত্মা', price: 120, body: '#bae6fd', eye: '#0f172a', horn: '#38bdf8', emoji: '👻', acc: 'halo' },
+    { id: 'ninja', name: 'কালো নিনজা', price: 190, body: '#1f2937', eye: '#ef4444', horn: '#facc15', emoji: '🥷', acc: 'band' },
+    { id: 'cool', name: 'কুল সানগ্লাস', price: 290, body: '#fef08a', eye: '#000000', horn: '#f97316', emoji: '😎', acc: 'visor' },
+    { id: 'gold', name: 'সোনালী রাজা', price: 600, body: '#facc15', eye: '#713f12', horn: '#ffffff', emoji: '👑', acc: 'crown' },
+    { id: 'reaper', name: 'রক্তিম রিপার', price: 960, body: '#991b1b', eye: '#fef08a', horn: '#000000', emoji: '💀', acc: 'aura' },
+    { id: 'sk_01', name: 'অগ্নি দানব', price: 140, body: '#ea580c', eye: '#fef08a', horn: '#7c2d12', emoji: '🔥', acc: 'aura' },
+    { id: 'sk_02', name: 'বরফ প্রিন্স', price: 160, body: '#e0f2fe', eye: '#0369a1', horn: '#38bdf8', emoji: '❄️', acc: 'crown' },
+    { id: 'sk_03', name: 'জঙ্গল হান্টার', price: 170, body: '#16a34a', eye: '#fef08a', horn: '#14532d', emoji: '🌿', acc: 'band' },
+    { id: 'sk_04', name: 'বিষাক্ত কোবরা', price: 180, body: '#84cc16', eye: '#000000', horn: '#365314', emoji: '🐍', acc: 'visor' },
+    { id: 'sk_05', name: 'নাইট শ্যাডো', price: 200, body: '#0f172a', eye: '#38bdf8', horn: '#6366f1', emoji: '🌑', acc: 'aura' },
+    { id: 'sk_06', name: 'ব্লাড মুন', price: 220, body: '#7f1d1d', eye: '#fca5a5', horn: '#ef4444', emoji: '🩸', acc: 'halo' },
+    { id: 'sk_07', name: 'ইলেকট্রিক শক', price: 230, body: '#06b6d4', eye: '#fef08a', horn: '#083344', emoji: '⚡', acc: 'aura' },
+    { id: 'sk_08', name: 'পিঙ্ক সাইকো', price: 240, body: '#ec4899', eye: '#ffffff', horn: '#831843', emoji: '🎀', acc: 'band' },
+    { id: 'sk_09', name: 'ক্যাট বয়', price: 260, body: '#f59e0b', eye: '#111827', horn: '#fef3c7', emoji: '🐱', acc: 'none' },
+    { id: 'sk_10', name: 'রক্তচক্ষু নেকড়ে', price: 280, body: '#52525b', eye: '#ef4444', horn: '#18181b', emoji: '🐺', acc: 'aura' },
+    { id: 'sk_11', name: 'ড্রাগন স্লেয়ার', price: 310, body: '#dc2626', eye: '#fde047', horn: '#facc15', emoji: '🐉', acc: 'crown' },
+    { id: 'sk_12', name: 'ভ্যাম্পায়ার লর্ড', price: 340, body: '#4c1d95', eye: '#ef4444', horn: '#f43f5e', emoji: '🧛', acc: 'halo' },
+    { id: 'sk_13', name: 'সাইবার বট', price: 360, body: '#64748b', eye: '#22d3ee', horn: '#0f172a', emoji: '🤖', acc: 'visor' },
+    { id: 'sk_14', name: 'জম্বি কিং', price: 380, body: '#4d7c0f', eye: '#f87171', horn: '#3f6212', emoji: '🧟', acc: 'crown' },
+    { id: 'sk_15', name: 'সোনালী কচ্ছপ', price: 410, body: '#15803d', eye: '#fef08a', horn: '#facc15', emoji: '🐢', acc: 'band' },
+    { id: 'sk_16', name: 'পান্ডা বস', price: 430, body: '#ffffff', eye: '#000000', horn: '#111827', emoji: '🐼', acc: 'band' },
+    { id: 'sk_17', name: 'লাভা গোলেম', price: 460, body: '#b91c1c', eye: '#fbbf24', horn: '#450a0a', emoji: '🌋', acc: 'aura' },
+    { id: 'sk_18', name: 'মহাশূন্য নাবিক', price: 480, body: '#cbd5e1', eye: '#38bdf8', horn: '#1e293b', emoji: '🧑‍🚀', acc: 'visor' },
+    { id: 'sk_19', name: 'মরুভূমি যোদ্ধা', price: 500, body: '#d97706', eye: '#fef3c7', horn: '#78350f', emoji: '🏜️', acc: 'band' },
+    { id: 'sk_20', name: 'নীল বজ্রপাত', price: 530, body: '#2563eb', eye: '#e0f2fe', horn: '#facc15', emoji: '🌩️', acc: 'aura' },
+    { id: 'sk_21', name: 'বেগুনি উইজার্ড', price: 580, body: '#7e22ce', eye: '#f0abfc', horn: '#facc15', emoji: '🧙', acc: 'halo' },
+    { id: 'sk_22', name: 'সমুদ্র ডাকাত', price: 620, body: '#1e3a8a', eye: '#fbbf24', horn: '#ef4444', emoji: '🏴‍☠️', acc: 'band' },
+    { id: 'sk_23', name: 'টক্সিক মিউট্যান্ট', price: 670, body: '#a3e635', eye: '#7e22ce', horn: '#1a2e05', emoji: '☢️', acc: 'aura' },
+    { id: 'sk_24', name: 'রয়্যাল সামুরাই', price: 720, body: '#be123c', eye: '#fef08a', horn: '#facc15', emoji: '⚔️', acc: 'crown' },
+    { id: 'sk_25', name: 'ব্লাকহোল ভয়েড', price: 770, body: '#020617', eye: '#a855f7', horn: '#c084fc', emoji: '🕳️', acc: 'halo' },
+    { id: 'sk_26', name: 'রেইনবো ট্রল', price: 840, body: '#ec4899', eye: '#fef08a', horn: '#22d3ee', emoji: '🌈', acc: 'crown' },
+    { id: 'sk_27', name: 'ডায়মন্ড হিরো', price: 910, body: '#67e8f9', eye: '#0f172a', horn: '#ffffff', emoji: '💎', acc: 'halo' },
+    { id: 'sk_28', name: 'রক্তপিপাসু শार्क', price: 1010, body: '#475569', eye: '#ef4444', horn: '#e2e8f0', emoji: '🦈', acc: 'visor' },
+    { id: 'sk_29', name: 'সিলভার নাইট', price: 1080, body: '#94a3b8', eye: '#38bdf8', horn: '#f8fafc', emoji: '🛡️', acc: 'crown' },
+    { id: 'sk_30', name: 'ফিনিক্স পাখি', price: 1150, body: '#f97316', eye: '#fef08a', horn: '#ef4444', emoji: '🦅', acc: 'aura' },
+    { id: 'sk_31', name: 'অক্টোপাস লর্ড', price: 1250, body: '#9333ea', eye: '#fde047', horn: '#c084fc', emoji: '🐙', acc: 'halo' },
+    { id: 'sk_32', name: 'হিরার মুকুট', price: 1340, body: '#38bdf8', eye: '#ffffff', horn: '#facc15', emoji: '💠', acc: 'crown' },
+    { id: 'sk_33', name: 'ফ্যান্টম গ্লাস', price: 1440, body: '#1e1b4b', eye: '#34d399', horn: '#818cf8', emoji: '🕶️', acc: 'visor' },
+    { id: 'sk_34', name: 'অন্ধকার জাদুকর', price: 1560, body: '#312e81', eye: '#f43f5e', horn: '#c084fc', emoji: '🔮', acc: 'aura' },
+    { id: 'sk_35', name: 'স্বর্ণ ফারাও', price: 1680, body: '#eab308', eye: '#0f172a', horn: '#0ea5e9', emoji: '🏺', acc: 'crown' },
+    { id: 'sk_36', name: 'গ্যালাক্সি দেবতা', price: 1800, body: '#4338ca', eye: '#f0abfc', horn: '#38bdf8', emoji: '🌌', acc: 'halo' },
+    { id: 'sk_37', name: 'মৃত্যুর দূত', price: 1920, body: '#18181b', eye: '#ef4444', horn: '#7f1d1d', emoji: '⚰️', acc: 'aura' },
+    { id: 'sk_38', name: 'নিওন স্নাইপার', price: 2040, body: '#0f172a', eye: '#22c55e', horn: '#84cc16', emoji: '🎯', acc: 'visor' },
+    { id: 'sk_39', name: 'কিং কং দানব', price: 2160, body: '#451a03', eye: '#facc15', horn: '#b45309', emoji: '🦍', acc: 'band' },
+    { id: 'sk_40', name: 'ভুল্কানো কিং', price: 2350, body: '#9a3412', eye: '#fef08a', horn: '#f97316', emoji: '☄️', acc: 'crown' },
+    { id: 'sk_41', name: 'আইস গার্ডিয়ান', price: 2520, body: '#0284c7', eye: '#f0f9ff', horn: '#7dd3fc', emoji: '🧊', acc: 'aura' },
+    { id: 'sk_42', name: 'কসমিক রিপার', price: 2760, body: '#581c87', eye: '#22d3ee', horn: '#f472b6', emoji: '🪐', acc: 'halo' },
+    { id: 'sk_43', name: 'হোলি অ্যাঞ্জেল', price: 3000, body: '#fefce8', eye: '#facc15', horn: '#fde047', emoji: '😇', acc: 'halo' },
+    { id: 'sk_44', name: 'টাইম ট্রাভেলার', price: 3240, body: '#0f766e', eye: '#fef08a', horn: '#2dd4bf', emoji: '⏳', acc: 'visor' },
+    { id: 'sk_45', name: 'রক্তিম সম্রাট', price: 3600, body: '#7f1d1d', eye: '#ffffff', horn: '#facc15', emoji: '🤴', acc: 'crown' },
+    { id: 'sk_46', name: 'আয়ন স্টর্ম', price: 3960, body: '#0369a1', eye: '#34d399', horn: '#38bdf8', emoji: '🌀', acc: 'aura' },
+    { id: 'sk_47', name: 'অমর লিচ', price: 4320, body: '#14532d', eye: '#f43f5e', horn: '#86efac', emoji: '☠️', acc: 'halo' },
+    { id: 'sk_48', name: 'মাস্টার অব শেড', price: 4800, body: '#09090b', eye: '#facc15', horn: '#ef4444', emoji: '🦇', acc: 'aura' },
+    { id: 'sk_49', name: 'অ্যালটিমেট টাইটান', price: 5400, body: '#f59e0b', eye: '#7f1d1d', horn: '#fef08a', emoji: '🏆', acc: 'crown' },
+    { id: 'sk_50', name: 'ডেভিল গড ৯৯৯', price: 6000, body: '#dc2626', eye: '#fde047', horn: '#ffffff', emoji: '🔱', acc: 'crown' }
   ];
 
   const ACHIEVEMENTS = [
@@ -788,6 +1052,48 @@
     'ডেভিল কিং হবি নাকি মৃত্যু কিং? 💀'
   ];
 
+  const PETS = [
+    { id: 'none', name: 'কোনো পেট নেই', price: 0, emoji: '➖', color: '#94a3b8' },
+    { id: 'cat', name: 'কালো বিড়াল', price: 220, emoji: '🐱', color: '#f59e0b' },
+    { id: 'ghost', name: 'ছোট ভুত', price: 360, emoji: '👻', color: '#bae6fd' },
+    { id: 'star', name: 'ম্যাজিক তারা', price: 520, emoji: '⭐', color: '#facc15' },
+    { id: 'imp', name: 'আগুন ইম্প', price: 780, emoji: '🔥', color: '#f97316' },
+    { id: 'dragon', name: 'মিনি ড্রাগন', price: 1100, emoji: '🐉', color: '#22c55e' }
+  ];
+
+  const IDLE_TAUNTS = [
+    'ভয় পাইছস নাকি? সামনে যা! 😈',
+    'দাঁড়ায় থাকলে কি জিতে যাবি?',
+    'হ্যালো! ঘুমিয়ে পড়লি নাকি? 😴',
+    'ডেভিল ওয়েট করছে ভাই, চল!',
+    'এত ভাবলে তো আর হবে না! 😂'
+  ];
+
+  const I18N = {
+    bn: { menu: '☰ মেনু', play: '▶ সাহস থাকলে শুরু করুন', pause: '⏸ গেম পজ আছে', resume: '▶ খেলা চালান', home: '🏠 হোম / ব্যাক', shop: '🛍 শপ ও ব্যাজ' },
+    en: { menu: '☰ Menu', play: '▶ Start If You Dare', pause: '⏸ Game Paused', resume: '▶ Resume', home: '🏠 Home / Back', shop: '🛍 Shop & Badges' },
+    bl: { menu: '☰ Menu', play: '▶ Sahosh Thakle Shuru Koro', pause: '⏸ Game Pause Ache', resume: '▶ Khela Chalao', home: '🏠 Home / Back', shop: '🛍 Shop & Badge' }
+  };
+
+  let ambientTimer = null;
+  function startAmbientMusic() {
+    stopAmbientMusic();
+    if (!saved.musicOn || !soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    let step = 0;
+    const scale = [110, 123.47, 130.81, 146.83, 164.81, 98];
+    ambientTimer = setInterval(() => {
+      if (!saved.musicOn || !soundEnabled || !audioCtx || paused || !gameStarted) return;
+      const isBossNow = levelData && levelData.isBoss;
+      const freq = scale[(step++) % scale.length] * (isBossNow ? 1.15 : 0.72);
+      playTone(freq, freq * (isBossNow ? 0.96 : 0.99), isBossNow ? 0.28 : 0.55, isBossNow ? 'sawtooth' : 'sine', isBossNow ? 0.05 : 0.04, 0);
+    }, 520);
+  }
+  function stopAmbientMusic() {
+    if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
+  }
+
   function getTodayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -810,7 +1116,21 @@
     equippedSkin: 'classic',
     achievements: {},
     streak: 0,
-    lastDailyDone: ''
+    lastDailyDone: '',
+    shields: 1,
+    slowMos: 1,
+    doubleJumps: 1,
+    ownedPets: ['none'],
+    equippedPet: 'none',
+    bestTimes: {},
+    levelStars: {},
+    lastSpinDate: '',
+    giftsClaimed: 0,
+    lang: 'bn',
+    ctrlSize: 'md',
+    swapCtrl: false,
+    musicOn: false,
+    easterClaimed: false
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -891,18 +1211,34 @@
     'হিমশীতল গহ্বর', 'মহাকাশ আতঙ্ক', 'নীল অতল', 'লাল উপত্যকা', 'কালো বধ্যভূমি', 'শেষ সীমানা'
   ];
 
+  const BIOME_WORLDS = [
+    { name: '🌑 অন্ধকার গুহা', bg1: '#1a1f2e', bg2: '#090b10', floor: '#2b3345', floorTop: '#64748b', fog: 'rgba(148,163,184,0.14)', door: '#e2e8f0', pattern: 'brick', depth: 'cave' },
+    { name: '🌋 লাভা আগ্নেয়গিরি', bg1: '#3d100c', bg2: '#140404', floor: '#4a1d17', floorTop: '#f97316', fog: 'rgba(249,115,22,0.16)', door: '#fed7aa', pattern: 'hazard', depth: 'volcano' },
+    { name: '❄️ বরফের রাজ্য', bg1: '#0f2f47', bg2: '#071522', floor: '#1e4b68', floorTop: '#7dd3fc', fog: 'rgba(186,230,253,0.18)', door: '#f0f9ff', pattern: 'stone', depth: 'ice' },
+    { name: '🪦 ভৌতিক কবরস্থান', bg1: '#1f1930', bg2: '#0b0812', floor: '#2f2940', floorTop: '#a855f7', fog: 'rgba(192,132,252,0.15)', door: '#f3e8ff', pattern: 'brick', depth: 'grave' },
+    { name: '🤖 সাইবার ল্যাব', bg1: '#0a2633', bg2: '#030d14', floor: '#133c4d', floorTop: '#22d3ee', fog: 'rgba(34,211,238,0.14)', door: '#cffafe', pattern: 'stripes', depth: 'cyber' },
+    { name: '☣️ বিষাক্ত জঙ্গল', bg1: '#122b18', bg2: '#061209', floor: '#1d4026', floorTop: '#84cc16', fog: 'rgba(132,204,22,0.15)', door: '#ecfccb', pattern: 'stone', depth: 'jungle' },
+    { name: '🏜️ মরুভূমির পিরামিড', bg1: '#3e2912', bg2: '#180e05', floor: '#5c3f1d', floorTop: '#facc15', fog: 'rgba(250,204,21,0.14)', door: '#fef9c3', pattern: 'brick', depth: 'desert' },
+    { name: '☁️ মেঘের দুর্গ', bg1: '#1c2b4a', bg2: '#0c1426', floor: '#2e4369', floorTop: '#93c5fd', fog: 'rgba(219,234,254,0.18)', door: '#ffffff', pattern: 'stone', depth: 'sky' },
+    { name: '🩸 রক্তিম নরক', bg1: '#420912', bg2: '#140205', floor: '#54121d', floorTop: '#f43f5e', fog: 'rgba(244,63,94,0.16)', door: '#ffe4e6', pattern: 'hazard', depth: 'abyss' },
+    { name: '🏙️ ছায়া শহর', bg1: '#181829', bg2: '#080812', floor: '#272740', floorTop: '#818cf8', fog: 'rgba(129,140,248,0.14)', door: '#e0e7ff', pattern: 'stripes', depth: 'city' }
+  ];
+
   function buildTheme(lvl, rng, isBoss) {
-    const h = isBoss ? 0 : (lvl * 137.508 + Math.floor(rng() * 14)) % 360;
-    const sat = isBoss ? 68 : (32 + Math.floor(rng() * 34));
+    const worldIdx = Math.floor((lvl - 1) / 10) % BIOME_WORLDS.length;
+    const w = BIOME_WORLDS[worldIdx];
+    const worldNum = Math.floor((lvl - 1) / 10) + 1;
     return {
-      name: isBoss ? '👑 বস ডেভিলের দুর্গ' : BIOME_NAMES[(lvl - 1) % BIOME_NAMES.length],
-      bg1: isBoss ? '#3b0707' : `hsl(${h}, ${sat}%, ${15 + Math.floor(rng() * 7)}%)`,
-      bg2: isBoss ? '#0e0202' : `hsl(${(h + 24) % 360}, ${sat + 10}%, ${6 + Math.floor(rng() * 5)}%)`,
-      floor: isBoss ? '#451212' : `hsl(${(h + 185) % 360}, ${28 + Math.floor(rng() * 24)}%, 22%)`,
-      floorTop: isBoss ? '#ef4444' : `hsl(${(h + 36) % 360}, 74%, 46%)`,
-      door: `hsl(${(h + 50) % 360}, 85%, 88%)`,
-      pattern: FLOOR_PATTERNS[(lvl * 3 + Math.floor(rng() * 5)) % FLOOR_PATTERNS.length],
-      scenery: BG_SCENERY[(lvl + Math.floor(rng() * 4)) % BG_SCENERY.length]
+      name: isBoss ? `👑 বস দুর্গ • ${w.name}` : `ওয়ার্ল্ড ${worldNum}: ${w.name}`,
+      bg1: isBoss ? '#3b0707' : w.bg1,
+      bg2: isBoss ? '#0e0202' : w.bg2,
+      floor: isBoss ? '#451212' : w.floor,
+      floorTop: isBoss ? '#ef4444' : w.floorTop,
+      fog: isBoss ? 'rgba(239,68,68,0.18)' : w.fog,
+      door: isBoss ? '#fef08a' : w.door,
+      pattern: w.pattern,
+      depth: w.depth,
+      worldNum
     };
   }
 
@@ -1065,7 +1401,11 @@
 
     const platforms = [], spikes = [], saws = [], crushers = [], springs = [];
     const lasers = [], fallBlocks = [], boulders = [], darts = [], baits = [], fakeDoors = [], checkpoints = [];
-    const acidDrops = [], claws = [], pendulums = [], mines = [];
+    const acidDrops = [], claws = [], pendulums = [], mines = [], realCoins = [], bossFireballs = [];
+    const isDarkLevel = (!isBoss && lvl % 7 === 0);
+    const weatherTypes = ['none', 'rain', 'snow', 'embers', 'storm'];
+    const weather = weatherTypes[Math.floor(rng() * weatherTypes.length)];
+    const weatherParticles = Array.from({ length: 28 }, () => ({ x: rng() * CANVAS_W, y: rng() * CANVAS_H, sp: 40 + rng() * 90, sz: 1.5 + rng() * 2.5 }));
 
     const mkSolid = (x, y, w, h = 42) => ({ x, y, w, h, type: 'solid', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0, triggered: false, delay: 0.16, shake: 0, slideTargetX: x, slideTriggered: false, spent: false });
     const mkHiddenCollapse = (x, y, w) => ({ x, y, w, h: 42, type: 'collapse', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0, triggered: false, delay: Math.max(0.08, 0.17 - diff * 0.08), shake: 0, slideTargetX: x, slideTriggered: false, spent: false });
@@ -1103,32 +1443,26 @@
       ? Math.round(12 + diff * 6)
       : Math.round(14 + diff * 10);
 
-    // Progressive checkpoints: 3 early (1-50), 2 mid (51-250), 1 late (251-999)
-    const cpIndices = new Set();
-    if (lvl <= 50) {
-      cpIndices.add(Math.floor(numSegments * 0.25));
-      cpIndices.add(Math.floor(numSegments * 0.52));
-      cpIndices.add(Math.floor(numSegments * 0.76));
-    } else if (lvl <= 250) {
-      cpIndices.add(Math.floor(numSegments * 0.34));
-      cpIndices.add(Math.floor(numSegments * 0.68));
-    } else {
-      cpIndices.add(Math.floor(numSegments * 0.5));
-    }
+    // Always 3 evenly-spaced checkpoints in Normal mode (0 in Hardcore!)
+    const cpIndices = hardcoreMode ? new Set() : new Set([
+      Math.max(1, Math.floor(numSegments * 0.25)),
+      Math.max(2, Math.floor(numSegments * 0.50)),
+      Math.max(3, Math.floor(numSegments * 0.75))
+    ]);
 
     let lastKind = '';
 
     for (let i = 0; i < numSegments; i++) {
       if (cpIndices.has(i)) {
-        platforms.push(mkSolid(cx, cy, 150, 60));
-        checkpoints.push({ x: cx + 58, y: cy - 76, w: 32, h: 76, spawnX: cx + 44, spawnY: cy - 64, reached: false });
-        cx += 150;
+        platforms.push(mkSolid(cx, cy, 165, 60));
+        checkpoints.push({ x: cx + 66, y: cy - 76, w: 32, h: 76, spawnX: cx + 52, spawnY: cy - 64, reached: false });
+        cx += 165;
       }
 
       let kind = segPool[Math.floor(rng() * segPool.length)];
       if (kind === lastKind) kind = segPool[(segPool.indexOf(kind) + 1 + Math.floor(rng() * 6)) % segPool.length];
       lastKind = kind;
-      const w = 315 + Math.floor(rng() * 115);
+      const w = 430 + Math.floor(rng() * 130);
 
       if (kind === 'climb_tower') {
         const steps = 3, stepW = Math.floor(w / steps);
@@ -1167,11 +1501,11 @@
       } else if (kind === 'boulder_rush') {
         platforms.push(mkSolid(cx, cy, w, 48)); boulders.push(mkBoulder(cx + w - 35, cy, -1)); cx += w;
       } else if (kind === 'dart_ambush') {
-        platforms.push(mkSolid(cx, cy, w, 46)); darts.push(mkDart(cx + w - 20, cy - 34, -1)); spikes.push(mkSpike(cx + 115, cy, 1, 'up', 88)); cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); darts.push(mkDart(cx + w - 30, cy - 38, -1)); cx += w;
       } else if (kind === 'bait_coin_trap') {
         platforms.push(mkSolid(cx, cy, w, 46)); baits.push(mkBait(cx + Math.floor(w * 0.5), cy - 42)); crushers.push(mkCrusher(cx + Math.floor(w * 0.72), cy, 80)); cx += w;
       } else if (kind === 'spike_ambush') {
-        platforms.push(mkSolid(cx, cy, w, 46)); spikes.push(mkSpike(cx + 80, cy, 1, 'up', 88)); spikes.push(mkSpike(cx + 165, cy - 220, 2, 'down', 96)); spikes.push(mkSpike(cx + w - 95, cy, 1, 'up', 88)); cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); spikes.push(mkSpike(cx + 115, cy, 1, 'up', 86)); spikes.push(mkSpike(cx + w - 130, cy, 1, 'up', 86)); cx += w;
       } else if (kind === 'hidden_collapse') {
         const cw1 = 115;
         platforms.push(mkHiddenCollapse(cx, cy, cw1)); platforms.push(mkSolid(cx + cw1, cy, 95, 46)); platforms.push(mkHiddenCollapse(cx + cw1 + 95, cy, w - cw1 - 95)); cx += w;
@@ -1187,34 +1521,30 @@
         platforms.push(mkSolid(cx, cy, w, 46)); fallBlocks.push(mkBrick(cx + 80, cy)); fallBlocks.push(mkBrick(cx + 195, cy)); cx += w;
       } else if (kind === 'acid_corridor') {
         platforms.push(mkSolid(cx, cy, w, 46));
-        acidDrops.push(mkAcid(cx + 95, cy));
-        acidDrops.push(mkAcid(cx + w - 95, cy));
-        if (diff > 0.25) spikes.push(mkSpike(cx + Math.floor(w * 0.5), cy, 1, 'up', 86));
+        acidDrops.push(mkAcid(cx + 125, cy));
+        acidDrops.push(mkAcid(cx + w - 125, cy));
         cx += w;
       } else if (kind === 'claw_gauntlet') {
         platforms.push(mkSolid(cx, cy, w, 46));
-        claws.push(mkClaw(cx + 85, cy));
-        claws.push(mkClaw(cx + Math.floor(w * 0.52), cy));
-        if (diff > 0.35) darts.push(mkDart(cx + w - 20, cy - 36, -1));
+        claws.push(mkClaw(cx + 120, cy));
+        claws.push(mkClaw(cx + w - 130, cy));
         cx += w;
       } else if (kind === 'pendulum_hall') {
         platforms.push(mkSolid(cx, cy, w, 46));
-        pendulums.push(mkPendulum(cx + Math.floor(w * 0.45), cy));
-        if (diff > 0.3) pendulums.push(mkPendulum(cx + w - 95, cy));
+        pendulums.push(mkPendulum(cx + Math.floor(w * 0.48), cy));
         cx += w;
       } else if (kind === 'mine_field') {
         platforms.push(mkSolid(cx, cy, w, 46));
-        mines.push(mkMine(cx + 100, cy));
-        mines.push(mkMine(cx + w - 100, cy));
-        if (diff > 0.2) acidDrops.push(mkAcid(cx + Math.floor(w * 0.5), cy));
+        mines.push(mkMine(cx + 135, cy));
+        mines.push(mkMine(cx + w - 135, cy));
         cx += w;
       } else if (kind === 'multi_tier_maze') {
-        const upY = Math.max(170, cy - 118), lowY = Math.min(720, cy + 58);
-        platforms.push(mkSolid(cx, cy, 80, 42)); springs.push(mkSpring(cx + 14, cy));
-        platforms.push(mkSolid(cx + 96, upY, 120, 32)); pendulums.push(mkPendulum(cx + 156, upY));
-        platforms.push(mkSolid(cx + 240, upY + 38, w - 240, 32));
-        platforms.push(mkSolid(cx + 90, lowY, w - 90, 44));
-        baits.push(mkBait(cx + 190, lowY - 40)); mines.push(mkMine(cx + 245, lowY));
+        const upY = Math.max(170, cy - 112), lowY = Math.min(720, cy + 54);
+        platforms.push(mkSolid(cx, cy, 90, 42)); springs.push(mkSpring(cx + 18, cy));
+        platforms.push(mkSolid(cx + 110, upY, 165, 34));
+        platforms.push(mkSolid(cx + 295, upY + 34, w - 295, 34));
+        platforms.push(mkSolid(cx + 100, lowY, w - 100, 46));
+        baits.push(mkBait(cx + 225, lowY - 42));
         cy = lowY; cx += w;
       } else if (kind === 'zigzag_shaft') {
         const y1 = Math.max(200, cy - 64), y2 = Math.max(170, y1 - 64), y3 = Math.min(680, y2 + 52);
@@ -1246,6 +1576,17 @@
         platforms.push(mkSolid(cx + 265, cy, w - 265, 46)); cx += w;
       }
 
+      if (i % 2 === 0) realCoins.push({ x: cx - Math.floor(w * 0.5), y: cy - 72, r: 12, collected: false });
+      // Hidden Secret Shortcut Route (2 per level) with rich +15 coin stash!
+      if (i === Math.floor(numSegments * 0.35) || i === Math.floor(numSegments * 0.72)) {
+        const secY = Math.max(118, cy - 135);
+        const secX = cx - Math.floor(w * 0.62);
+        platforms.push({ ...mkSolid(secX, secY, 138, 28), isSecret: true });
+        springs.push(mkSpring(secX - 42, cy));
+        realCoins.push({ x: secX + 30, y: secY - 34, r: 13, collected: false, isSecret: true });
+        realCoins.push({ x: secX + 69, y: secY - 46, r: 14, collected: false, isSecret: true });
+        realCoins.push({ x: secX + 108, y: secY - 34, r: 13, collected: false, isSecret: true });
+      }
       if (cy - 260 < minY) minY = cy - 260;
       if (cy + 260 > maxY) maxY = cy + 260;
     }
@@ -1264,9 +1605,9 @@
 
     return {
       level: lvl, theme, worldW, minY, maxY, lowGravity, isBoss,
-      spawn: { x: 48, y: 396 },
-      bossWall: isBoss ? { x: -260, speed: 120 + diff * 72 } : null,
-      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, acidDrops, claws, pendulums, mines, door, props
+      spawn: { x: 48, y: 398 },
+      bossWall: isBoss ? { x: -260, speed: 88 + diff * 42 } : null,
+      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, acidDrops, claws, pendulums, mines, realCoins, bossFireballs, isDarkLevel, weather, weatherParticles, door, props
     };
   }
 
@@ -1276,6 +1617,7 @@
   let levelDeaths = 0;
   let levelData = null;
   let gameStarted = false;
+  let paused = false;
   let state = 'play';
   let stateTimer = 0;
   let shakeTime = 0, shakeMag = 0;
@@ -1287,8 +1629,23 @@
   let roastText = '', roastTimer = 0;
   let spyEyeTimer = 0;
   let playingDaily = false;
+  let hardcoreMode = false;
+  let hardcoreLives = 3;
+  let slowMoTimer = 0;
+  let shieldActive = false;
+  let doubleJumpAvail = false;
+  let deathMarks = [];
+  let petPos = { x: 20, y: 380, warn: false };
+  let idleTimer = 0;
+  let deathCamTimer = 0;
+  let bossShootTimer = 3.2;
+  let reviveUsedThisLevel = false;
+  let reviveTimerInt = null;
+  let easterClicks = 0;
+  let happyTimer = 0;
+  let prankDoneThisLevel = false;
 
-  const player = { x: 48, y: 396, w: 40, h: 54, vx: 0, vy: 0, onGround: false, facing: 1, scaleX: 1, scaleY: 1, runCycle: 0 };
+  const player = { x: 48, y: 398, w: 46, h: 62, vx: 0, vy: 0, onGround: false, facing: 1, scaleX: 1, scaleY: 1, runCycle: 0 };
   const keys = { left: false, right: false, jump: false, jumpPressed: false };
 
   function loadLevel(lvl, isDaily = false) {
@@ -1298,14 +1655,14 @@
     persistSave();
     levelData = generateLevel(currentLevel);
     activeSpawn = { ...levelData.spawn };
-    levelTime = 0; levelDeaths = 0; spyEyeTimer = 0;
+    levelTime = 0; levelDeaths = 0; spyEyeTimer = 0; deathMarks = []; reviveUsedThisLevel = false; prankDoneThisLevel = false; hardcoreLives = 3;
     winOverlay.classList.add('hidden');
     resetAttempt(false);
     updateHUD();
   }
 
   function resetAttempt(playSfx = true) {
-    if (!levelData) return;
+    if (!levelData || paused) return;
     levelData.platforms.forEach(p => {
       p.x = p.origX; p.y = p.origY; p.vx = 0; p.vy = 0;
       p.triggered = false; p.fallTimer = 0; p.shake = 0; p.slideTriggered = false; p.spent = false;
@@ -1323,6 +1680,10 @@
     levelData.claws.forEach(cl => { cl.rise = 0; cl.activeTimer = 0; cl.state = 'hidden'; });
     levelData.pendulums.forEach(pn => { pn.angle = -1.15; pn.activeTimer = 0; pn.state = 'hidden'; });
     levelData.mines.forEach(mn => { mn.blastR = 0; mn.activeTimer = 0; mn.state = 'hidden'; });
+    levelData.bossFireballs.length = 0;
+    slowMoTimer = 0; idleTimer = 0; deathCamTimer = 0; bossShootTimer = 3.0;
+    shieldActive = (saved.shields > 0);
+    doubleJumpAvail = (saved.doubleJumps > 0);
     levelData.springs.forEach(sp => { sp.bounce = 0; });
     levelData.door.x = levelData.door.origX; levelData.door.trolled = false; levelData.door.trollTargetX = levelData.door.origX;
     if (levelData.bossWall) levelData.bossWall.x = activeSpawn.x - 320;
@@ -1343,6 +1704,15 @@
     coinPill.textContent = `🪙 ${saved.coins}`;
     deathPill.textContent = `💀 ${deaths}`;
     eyeCountEl.textContent = String(saved.spyEyes);
+    const sc = document.getElementById('slowCount'); if (sc) sc.textContent = String(saved.slowMos || 0);
+    const shc = document.getElementById('shieldCount'); if (shc) shc.textContent = String(saved.shields || 0);
+    const gb = document.getElementById('giftBadge');
+    if (gb) {
+      const avail = Math.max(0, Math.floor(Object.keys(saved.cleared).length / 5) - (saved.giftsClaimed || 0));
+      gb.textContent = String(avail);
+    }
+    const spb = document.getElementById('spinBadge');
+    if (spb) spb.textContent = (saved.lastSpinDate === getTodayKey()) ? 'শেষ' : 'ফ্রি!';
     if (levelData) {
       const pct = Math.max(0, Math.min(100, Math.round((player.x / Math.max(1, levelData.door.origX)) * 100)));
       progressPill.textContent = `${pct}%`;
@@ -1352,6 +1722,10 @@
 
   function activateSpyEye() {
     if (state !== 'play' || !gameStarted) return;
+    if (deathCamTimer > 0) deathCamTimer = Math.max(0, deathCamTimer - dt);
+    if (happyTimer > 0) happyTimer = Math.max(0, happyTimer - dt);
+    if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - dt);
+    const trapDt = slowMoTimer > 0 ? dt * 0.45 : dt;
     if (spyEyeTimer > 0) { showToast('চোখ ইতিমধ্যে চালু আছে!'); return; }
     if (saved.spyEyes <= 0) { showToast('Spy Eye শেষ! শপ থেকে কয়েন দিয়ে কিনুন'); openShop('skins'); return; }
     saved.spyEyes -= 1;
@@ -1373,22 +1747,68 @@
 
   function killPlayer() {
     if (state !== 'play') return;
-    state = 'dead'; stateTimer = 0.95;
+    // Shield absorbs 1 hit!
+    if (shieldActive && saved.shields > 0) {
+      shieldActive = false; saved.shields -= 1; persistSave(); updateHUD();
+      player.vy = -420; player.x = Math.max(20, player.x - 36);
+      SFX.spring(); triggerShake(8, 0.2);
+      spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#38bdf8', 24, 280);
+      showToast('🛡️ শিল্ড আপনাকে বাঁচিয়ে দিয়েছে!');
+      return;
+    }
+    state = 'dead'; stateTimer = 1.25; deathCamTimer = 1.1;
     deaths++; levelDeaths++; saved.deaths = deaths;
+    deathMarks.push({ x: player.x + player.w / 2, y: player.y + player.h - 14 });
+    if (deathMarks.length > 20) deathMarks.shift();
     roastText = ROAST_MESSAGES[Math.floor(Math.random() * ROAST_MESSAGES.length)];
-    roastTimer = 0.95;
+    roastTimer = 1.25;
     if (deaths >= 1) unlockAch('first_die');
     if (deaths >= 10) unlockAch('die_10');
+    if (hardcoreMode) {
+      hardcoreLives--;
+      if (hardcoreLives <= 0) {
+        showToast('☠️ হার্ডকোর লাইফ শেষ! শুরু থেকে!');
+        activeSpawn = { ...levelData.spawn };
+        hardcoreLives = 3;
+      } else {
+        showToast(`☠️ হার্ডকোর লাইফ বাকি: ${hardcoreLives}`);
+      }
+    }
     persistSave(); updateHUD();
-    SFX.die(); triggerShake(14, 0.34); triggerJumpScare(0.62);
+    SFX.die(); triggerShake(14, 0.36); triggerJumpScare(0.65);
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, getCurrentSkin().body, 26, 340);
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 18, 280);
+    if (!reviveUsedThisLevel && !hardcoreMode && levelDeaths >= 2) {
+      setTimeout(() => { if (state === 'dead' && !reviveUsedThisLevel) offerSponsorRevive(); }, 450);
+    }
   }
 
   function winLevel() {
     if (state !== 'play') return;
+    // Rare hilarious prank fake Game Over before real win!
+    if (!levelData.isBoss && currentLevel % 9 === 0 && !prankDoneThisLevel) {
+      prankDoneThisLevel = true;
+      paused = true;
+      const po = document.getElementById('prankOverlay');
+      if (po) po.classList.remove('hidden');
+      SFX.troll();
+      setTimeout(() => {
+        if (po) po.classList.add('hidden');
+        paused = false;
+        showToast('😂 মজা করলাম! তুমি জিতেছো!');
+        winLevel();
+      }, 1300);
+      return;
+    }
     state = 'win';
     saved.cleared[currentLevel] = true;
+    const stars = levelDeaths === 0 ? 3 : (levelDeaths <= 3 ? 2 : 1);
+    if (!saved.levelStars[currentLevel] || stars > saved.levelStars[currentLevel]) saved.levelStars[currentLevel] = stars;
+    if (!saved.bestTimes[currentLevel] || levelTime < saved.bestTimes[currentLevel]) saved.bestTimes[currentLevel] = Number(levelTime.toFixed(1));
+    const ws = document.getElementById('winStars');
+    if (ws) ws.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    const wbt = document.getElementById('winBestTime');
+    if (wbt) wbt.textContent = `বেস্ট সময়: ${formatTime(saved.bestTimes[currentLevel])}`;
 
     let earned = 35 + Math.floor(currentLevel / 100) * 10;
     if (levelData.isBoss) { earned += 100; unlockAch('boss_kill'); }
@@ -1399,6 +1819,7 @@
       saved.streak += 1;
       saved.lastDailyDone = getTodayKey();
     }
+    if (hardcoreMode) earned *= 2;
     saved.coins += earned;
 
     const clearedCount = Object.keys(saved.cleared).length;
@@ -1491,8 +1912,14 @@
 
     const gravity = levelData.lowGravity ? 860 : 1550;
     const jumpVel = levelData.lowGravity ? -515 : -625;
+    if (keys.jumpPressed && !player.onGround && doubleJumpAvail && saved.doubleJumps > 0) {
+      doubleJumpAvail = false; saved.doubleJumps -= 1; persistSave(); updateHUD();
+      player.vy = -590; player.scaleX = 0.74; player.scaleY = 1.28; happyTimer = 0.6;
+      spawnParticles(player.x + player.w / 2, player.y + player.h, '#22c55e', 14, 180);
+      SFX.spring(); showToast('🥾 ডাবল জাম্প!'); keys.jumpPressed = false;
+    }
     if (keys.jumpPressed && player.onGround) {
-      player.vy = jumpVel; player.onGround = false; player.scaleX = 0.78; player.scaleY = 1.24; SFX.jump();
+      player.vy = jumpVel; player.onGround = false; player.scaleX = 0.76; player.scaleY = 1.26; spawnParticles(player.x + player.w / 2, player.y + player.h, 'rgba(255,255,255,0.6)', 8, 120); SFX.jump();
       spawnParticles(player.x + player.w / 2, player.y + player.h, levelData.theme.floorTop, 6, 120);
     }
     keys.jumpPressed = false;
@@ -1518,7 +1945,7 @@
       if (rectsOverlap(player, p)) {
         if (player.vy > 0) {
           player.y = p.y - player.h;
-          if (!wasOnGround && player.vy > 220) { player.scaleX = 1.22; player.scaleY = 0.8; SFX.land(); }
+          if (!wasOnGround && player.vy > 220) { player.scaleX = 1.24; player.scaleY = 0.78; spawnParticles(player.x + player.w / 2, player.y + player.h, 'rgba(255,255,255,0.55)', 10, 140); SFX.land(); triggerShake(2.5, 0.06); }
           player.vy = 0; player.onGround = true; standingPlat = p;
           if (p.type === 'collapse' && !p.triggered) {
             p.triggered = true; p.fallTimer = p.delay; SFX.ambush(); triggerShake(7, 0.16); triggerJumpScare(0.32);
@@ -1535,7 +1962,7 @@
     player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
     player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
 
-    const targetCamX = Math.max(0, Math.min(levelData.worldW - CANVAS_W, player.x - 240));
+    const targetCamX = Math.max(0, Math.min(levelData.worldW - CANVAS_W, player.x - CANVAS_W * 0.34 + player.facing * 52));
     const targetCamY = player.y - CANVAS_H * 0.56;
     cameraX += (targetCamX - cameraX) * Math.min(1, dt * 8.5);
     cameraY += (targetCamY - cameraY) * Math.min(1, dt * 6.5);
@@ -1724,6 +2151,68 @@
       }
     }
 
+    // Real Collectible Coins (+5 each)
+    for (const rc of levelData.realCoins) {
+      if (!rc.collected) {
+        const dx = pxCenter - rc.x, dy = pyCenter - rc.y;
+        if (dx * dx + dy * dy < (rc.r + 22) * (rc.r + 22)) {
+          rc.collected = true; const val = rc.isSecret ? 15 : 5;
+          saved.coins += val; happyTimer = 0.55;
+          spawnParticles(rc.x, rc.y, rc.isSecret ? '#f472b6' : '#facc15', rc.isSecret ? 18 : 10, 190);
+          SFX.checkpoint(); if (rc.isSecret) showToast('★ সিক্রেট কয়েন! +15 🪙'); updateHUD();
+        }
+      }
+    }
+
+    // Idle Devil Taunt
+    if (Math.abs(player.vx) < 12 && player.onGround && state === 'play') {
+      idleTimer += dt;
+      if (idleTimer > 4.2) {
+        idleTimer = 0;
+        roastText = IDLE_TAUNTS[Math.floor(Math.random() * IDLE_TAUNTS.length)];
+        roastTimer = 1.8;
+      }
+    } else idleTimer = 0;
+
+    // Pet smooth follow & nearby hidden trap detector
+    const eqPet = saved.equippedPet || 'none';
+    if (eqPet !== 'none') {
+      const targetPx = player.x - player.facing * 32;
+      const targetPy = player.y - 16 + Math.sin(performance.now() * 0.005) * 6;
+      petPos.x += (targetPx - petPos.x) * Math.min(1, dt * 6);
+      petPos.y += (targetPy - petPos.y) * Math.min(1, dt * 6);
+      let nearTrap = false;
+      for (const s of levelData.spikes) { if (s.state === 'hidden' && Math.abs(pxCenter - s.x) < 130) { nearTrap = true; break; } }
+      if (!nearTrap) for (const cl of levelData.claws) { if (cl.state === 'hidden' && Math.abs(pxCenter - cl.x) < 125) { nearTrap = true; break; } }
+      if (!nearTrap) for (const mn of levelData.mines) { if (mn.state === 'hidden' && Math.abs(pxCenter - mn.x) < 125) { nearTrap = true; break; } }
+      petPos.warn = nearTrap;
+    }
+
+    // Boss Devil Fireballs (dodgeable!)
+    if (levelData.bossWall && levelData.isBoss && currentLevel >= 20) {
+      bossShootTimer -= trapDt;
+      if (bossShootTimer <= 0) {
+        bossShootTimer = 3.2;
+        levelData.bossFireballs.push({ x: levelData.bossWall.x + 24, y: player.y + 18, vx: 215, r: 13, life: 3.2 });
+        SFX.dart();
+      }
+      for (let i = levelData.bossFireballs.length - 1; i >= 0; i--) {
+        const fb = levelData.bossFireballs[i];
+        fb.x += fb.vx * trapDt; fb.life -= trapDt;
+        const dx = pxCenter - fb.x, dy = pyCenter - fb.y;
+        if (dx * dx + dy * dy < (fb.r + 14) * (fb.r + 14)) { killPlayer(); return; }
+        if (fb.life <= 0) levelData.bossFireballs.splice(i, 1);
+      }
+    }
+
+    // Weather particles
+    for (const wp of levelData.weatherParticles) {
+      wp.y += wp.sp * dt;
+      if (levelData.weather === 'rain' || levelData.weather === 'storm') wp.x -= 28 * dt;
+      if (wp.y > CANVAS_H) { wp.y = -6; wp.x = Math.random() * CANVAS_W; }
+      if (wp.x < 0) wp.x = CANVAS_W;
+    }
+
     const d = levelData.door;
     if (!d.trolled && Math.abs(pxCenter - (d.x + d.w / 2)) < 90 && Math.abs(player.y - d.y) < 110) {
       d.trolled = true; d.trollTargetX = Math.min(levelData.worldW - d.w - 14, d.x + 42);
@@ -1744,7 +2233,11 @@
 
     ctx.save();
     ctx.beginPath(); ctx.rect(px, p.y, p.w, p.h); ctx.clip();
-    ctx.fillStyle = t.floor; ctx.fillRect(px, p.y, p.w, p.h);
+    ctx.fillStyle = p.isSecret ? '#3b0764' : t.floor; ctx.fillRect(px, p.y, p.w, p.h);
+    if (p.isSecret) {
+      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+      ctx.strokeRect(px + 2, p.y + 2, p.w - 4, p.h - 4); ctx.setLineDash([]);
+    }
     ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 2;
     if (t.pattern === 'brick' || t.pattern === 'stone') {
       const bw = 42, bh = 22;
@@ -1788,6 +2281,34 @@
     const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
     grad.addColorStop(0, t.bg1); grad.addColorStop(1, t.bg2);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // FAR PARALLAX BACKGROUND (0.16x depth)
+    ctx.save();
+    const farOff = -(cameraX * 0.16) % 240;
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    for (let x = farOff - 240; x < CANVAS_W + 240; x += 240) {
+      if (t.depth === 'desert') {
+        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.lineTo(x + 115, CANVAS_H - 185); ctx.lineTo(x + 230, CANVAS_H); ctx.closePath(); ctx.fill();
+      } else if (t.depth === 'city' || t.depth === 'cyber') {
+        ctx.fillRect(x + 14, CANVAS_H - 210, 62, 210);
+        ctx.fillRect(x + 92, CANVAS_H - 155, 48, 155);
+        ctx.fillRect(x + 156, CANVAS_H - 240, 70, 240);
+      } else if (t.depth === 'ice' || t.depth === 'volcano') {
+        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.lineTo(x + 70, CANVAS_H - 215); ctx.lineTo(x + 140, CANVAS_H - 95); ctx.lineTo(x + 195, CANVAS_H - 235); ctx.lineTo(x + 260, CANVAS_H); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.quadraticCurveTo(x + 120, CANVAS_H - 210, x + 240, CANVAS_H); ctx.closePath(); ctx.fill();
+      }
+    }
+    // MID PARALLAX PILLARS / ARCHES / CHAINS (0.42x depth)
+    const midOff = -(cameraX * 0.42) % 220;
+    ctx.fillStyle = 'rgba(255,255,255,0.045)';
+    for (let x = midOff - 220; x < CANVAS_W + 220; x += 220) {
+      ctx.fillRect(x + 40, 0, 26, CANVAS_H);
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.fillRect(x + 142, 0, 12, 175);
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+    }
+    ctx.restore();
 
     ctx.save();
     ctx.translate(-cameraX, -cameraY);
@@ -1972,6 +2493,43 @@
       ctx.restore();
     }
 
+    // Death Marks (map memory!)
+    for (const dm of deathMarks) {
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('💀', dm.x, dm.y); ctx.restore();
+    }
+
+    // Real Shimmering Coins
+    for (const rc of levelData.realCoins) {
+      if (rc.collected) continue;
+      const bob = Math.sin(performance.now() * 0.008 + rc.x) * 4;
+      ctx.save(); ctx.fillStyle = rc.isSecret ? '#f472b6' : '#fde047'; ctx.strokeStyle = rc.isSecret ? '#fef08a' : '#ca8a04'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(rc.x, rc.y + bob, rc.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = rc.isSecret ? '#fff' : '#92400e'; ctx.font = '900 12px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(rc.isSecret ? '★' : '+', rc.x, rc.y + bob + 4); ctx.restore();
+    }
+
+    // Boss Fireballs
+    for (const fb of levelData.bossFireballs) {
+      ctx.save(); ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(fb.x, fb.y, fb.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Floating Pet Companion
+    const activePet = PETS.find(p => p.id === (saved.equippedPet || 'none'));
+    if (activePet && activePet.id !== 'none') {
+      ctx.save();
+      if (petPos.warn) {
+        ctx.fillStyle = 'rgba(239,68,68,0.35)';
+        ctx.beginPath(); ctx.arc(petPos.x, petPos.y, 20, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.font = '700 22px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(activePet.emoji, petPos.x, petPos.y + 8);
+      if (petPos.warn) { ctx.fillStyle = '#ef4444'; ctx.font = '900 15px Inter, sans-serif'; ctx.fillText('!', petPos.x + 14, petPos.y - 8); }
+      ctx.restore();
+    }
+
     // Real Goal Door
     const d = levelData.door;
     ctx.save();
@@ -2000,37 +2558,88 @@
       ctx.fillText('😈', bx - 30, player.y + 34);
     }
 
-    // Player with Equipped Skin
+    // Player with Equipped Skin + Real-Life Ground Shadow & Rich Shading
     if (state !== 'dead') {
       ctx.save();
       ctx.translate(player.x + player.w / 2, player.y + player.h);
+      // Dynamic ground contact shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(0, 1, player.onGround ? player.w * 0.52 : player.w * 0.3, 5, 0, 0, Math.PI * 2); ctx.fill();
+
       ctx.scale(player.scaleX, player.scaleY);
-      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 7 : 0;
+      const bob = Math.abs(player.vx) > 20 && player.onGround ? Math.abs(Math.sin(player.runCycle * 2)) * -3 : 0;
+      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 8 : 0;
+      ctx.translate(0, bob);
+
+      // Skin Aura
+      if (skin.acc === 'aura') {
+        const auraR = 36 + Math.sin(performance.now() * 0.01) * 4;
+        const aGrad = ctx.createRadialGradient(0, -player.h / 2, 10, 0, -player.h / 2, auraR);
+        aGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        aGrad.addColorStop(1, skin.horn);
+        ctx.save(); ctx.globalAlpha = 0.42; ctx.fillStyle = aGrad;
+        ctx.beginPath(); ctx.arc(0, -player.h / 2, auraR, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+
+      // Legs
       ctx.fillStyle = skin.body;
-      ctx.fillRect(-13 + swing, -12, 9, 12); ctx.fillRect(4 - swing, -12, 9, 12);
-      ctx.beginPath(); ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 8, 9); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-15 + swing, -14, 11, 14, 3); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(4 - swing, -14, 11, 14, 3); ctx.fill();
+
+      // Main Body with Outline & Highlight
+      ctx.fillStyle = skin.body;
+      ctx.strokeStyle = skin.horn;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 10, 11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath(); ctx.roundRect(-player.w / 2 + 4, -player.h + 4, 8, player.h - 24, 4); ctx.fill();
+
+      // Horns
       ctx.fillStyle = skin.horn;
-      ctx.beginPath(); ctx.moveTo(-15, -player.h + 4); ctx.lineTo(-22, -player.h - 11); ctx.lineTo(-6, -player.h + 2); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(15, -player.h + 4); ctx.lineTo(22, -player.h - 11); ctx.lineTo(6, -player.h + 2); ctx.closePath(); ctx.fill();
-      const eyeOff = player.facing * 4;
+      ctx.beginPath(); ctx.moveTo(-17, -player.h + 4); ctx.lineTo(-25, -player.h - 13); ctx.lineTo(-7, -player.h + 2); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(17, -player.h + 4); ctx.lineTo(25, -player.h - 13); ctx.lineTo(7, -player.h + 2); ctx.closePath(); ctx.fill();
+
+      // Eyes with natural blink
+      const isBlinking = (Math.floor(performance.now() / 160) % 24 === 0);
+      const eyeOff = player.facing * 5;
       ctx.fillStyle = skin.eye;
       if (skin.id === 'cool' || skin.acc === 'visor') {
-        ctx.fillRect(-14 + eyeOff, -player.h + 15, 28, 9);
+        ctx.beginPath(); ctx.roundRect(-16 + eyeOff, -player.h + 15, 32, 11, 3); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillRect(-12 + eyeOff, -player.h + 17, 10, 3);
+      } else if (isBlinking) {
+        ctx.fillRect(-12 + eyeOff, -player.h + 21, 9, 3);
+        ctx.fillRect(3 + eyeOff, -player.h + 21, 9, 3);
       } else {
-        ctx.fillRect(-10 + eyeOff, -player.h + 15, 7, 9); ctx.fillRect(3 + eyeOff, -player.h + 15, 7, 9);
+        ctx.fillRect(-12 + eyeOff, -player.h + 16, 8, 11);
+        ctx.fillRect(4 + eyeOff, -player.h + 16, 8, 11);
       }
+
+      // Unique chest badge / skin emoji so every store purchase is unmistakably visible!
+      if (skin.id !== 'classic') {
+        ctx.font = '700 16px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(skin.emoji, 0, -20);
+      }
+
+      // Character Expressions (fear sweat when tense, smile when happy!)
+      if (tensionLevel > 0.65 && state === 'play') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.ellipse(16, -player.h + 12, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (happyTimer > 0) {
+        ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(eyeOff, -player.h + 30, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+      }
+      // Top Accessory
       if (skin.acc === 'crown') {
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.moveTo(-12, -player.h); ctx.lineTo(-10, -player.h - 14); ctx.lineTo(0, -player.h - 6); ctx.lineTo(10, -player.h - 14); ctx.lineTo(12, -player.h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(-14, -player.h); ctx.lineTo(-12, -player.h - 16); ctx.lineTo(0, -player.h - 8); ctx.lineTo(12, -player.h - 16); ctx.lineTo(14, -player.h); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (skin.acc === 'halo') {
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(0, -player.h - 13, 15, 5, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.ellipse(0, -player.h - 15, 17, 5.5, 0, 0, Math.PI * 2); ctx.stroke();
       } else if (skin.acc === 'band') {
         ctx.fillStyle = skin.horn;
-        ctx.fillRect(-player.w / 2, -player.h + 6, player.w, 6);
-      } else if (skin.acc === 'aura') {
-        ctx.strokeStyle = skin.horn; ctx.globalAlpha = 0.55; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(0, -player.h / 2, 31 + Math.sin(performance.now() * 0.01) * 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillRect(-player.w / 2, -player.h + 7, player.w, 6.5);
       }
       ctx.restore();
     }
@@ -2043,11 +2652,72 @@
 
     ctx.restore(); // End Camera Space
 
+    // FOREGROUND DEPTH LAYER (Drifting Mist + Fast Foreground Pillars 1.28x!)
+    ctx.save();
+    const mistShift = (performance.now() * 0.03) % CANVAS_W;
+    const fgFog = ctx.createLinearGradient(0, CANVAS_H - 92, 0, CANVAS_H);
+    fgFog.addColorStop(0, 'rgba(0,0,0,0)');
+    fgFog.addColorStop(1, t.fog || 'rgba(148,163,184,0.14)');
+    ctx.fillStyle = fgFog;
+    ctx.fillRect(0, CANVAS_H - 92, CANVAS_W, 92);
+    ctx.fillStyle = t.fog || 'rgba(255,255,255,0.08)';
+    for (let i = 0; i < 4; i++) {
+      const mx = ((i * 220 - mistShift) + CANVAS_W * 2) % (CANVAS_W + 220) - 110;
+      ctx.beginPath(); ctx.ellipse(mx, CANVAS_H - 18, 130, 28, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    const fgOff = -(cameraX * 1.28) % 520;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let x = fgOff - 520; x < CANVAS_W + 520; x += 520) {
+      ctx.fillRect(x, 0, 18, CANVAS_H);
+    }
+    ctx.restore();
+
     // Horror Vignette
     const vig = ctx.createRadialGradient(CANVAS_W / 2, CANVAS_H / 2, 130 - tensionLevel * 40, CANVAS_W / 2, CANVAS_H / 2, 520);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
     vig.addColorStop(1, `rgba(0,0,0,${0.48 + tensionLevel * 0.28})`);
     ctx.fillStyle = vig; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Dark Room Flashlight Horror Effect
+    if (levelData.isDarkLevel) {
+      const sx = player.x + player.w / 2 - cameraX;
+      const sy = player.y + player.h / 2 - cameraY;
+      const dark = ctx.createRadialGradient(sx, sy, 52, sx, sy, 185);
+      dark.addColorStop(0, 'rgba(0,0,0,0)');
+      dark.addColorStop(0.7, 'rgba(0,0,0,0.68)');
+      dark.addColorStop(1, 'rgba(0,0,0,0.92)');
+      ctx.fillStyle = dark; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+
+    // Weather Particles
+    if (levelData.weather && levelData.weather !== 'none') {
+      ctx.save();
+      for (const wp of levelData.weatherParticles) {
+        if (levelData.weather === 'rain' || levelData.weather === 'storm') {
+          ctx.fillStyle = 'rgba(147,197,253,0.45)'; ctx.fillRect(wp.x, wp.y, 2, 10);
+        } else if (levelData.weather === 'snow') {
+          ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(wp.x, wp.y, wp.sz, 0, Math.PI * 2); ctx.fill();
+        } else if (levelData.weather === 'embers') {
+          ctx.fillStyle = 'rgba(251,146,60,0.6)'; ctx.beginPath(); ctx.arc(wp.x, wp.y, wp.sz, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Slow-Mo visual tint
+    if (slowMoTimer > 0) {
+      ctx.fillStyle = 'rgba(56,189,248,0.12)'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+
+    // Recording Watermark (auto-promotes your game in shared videos!)
+    if (isRecording) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
+      ctx.beginPath(); ctx.roundRect(12, CANVAS_H - 34, 178, 24, 8); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('😈 গরিবের লেভেল ডেভিল', 20, CANVAS_H - 18);
+      ctx.restore();
+    }
 
     // Top Progress Bar
     const pct = Math.max(0, Math.min(1, player.x / Math.max(1, levelData.door.origX)));
@@ -2136,7 +2806,7 @@
     skinGrid.innerHTML = '';
     const list = SKINS.filter(sk => {
       if (skinFilter === 'owned') return saved.ownedSkins.includes(sk.id);
-      if (skinFilter === 'expensive') return sk.price >= 5000;
+      if (skinFilter === 'expensive') return sk.price >= 1500;
       return true;
     });
     list.forEach(sk => {
@@ -2262,16 +2932,264 @@
   tabBadges.addEventListener('click', () => switchShopTab('badges'));
   tabDaily.addEventListener('click', () => switchShopTab('daily'));
   buyEyeBtn.addEventListener('click', () => {
-    if (saved.coins >= 150) {
-      saved.coins -= 150; saved.spyEyes += 1; persistSave(); updateHUD();
+    if (saved.coins >= 60) {
+      saved.coins -= 60; saved.spyEyes += 1; persistSave(); updateHUD();
       shopCoins.textContent = String(saved.coins); shopEyeCount.textContent = String(saved.spyEyes);
       SFX.eye(); showToast('👁 ১টি Spy Eye কেনা হয়েছে!');
-    } else showToast('১৫০ কয়েন লাগবে!');
+    } else showToast('৬০ কয়েন লাগবে!');
   });
   playDailyBtn.addEventListener('click', () => {
     loadLevel(getDailyLevelNumber(), true); gameStarted = true; startOverlay.classList.add('hidden');
     shopModal.classList.remove('open'); SFX.click();
   });
+
+  function openDrawer() {
+    drawerCleared.textContent = `${Object.keys(saved.cleared).length} / ${TOTAL_LEVELS}`;
+    drawerRank.textContent = getRankTitle();
+    sideDrawer.classList.add('open');
+    drawerBackdrop.classList.add('open');
+  }
+  function closeDrawer() {
+    sideDrawer.classList.remove('open');
+    drawerBackdrop.classList.remove('open');
+  }
+  function setPaused(val) {
+    if (!gameStarted && val) return;
+    paused = val;
+    pauseOverlay.classList.toggle('hidden', !paused);
+    pauseBtn.textContent = paused ? '▶' : '⏸';
+    drawerPauseBtn.innerHTML = paused ? '<span>▶ খেলা চালান</span><span style="font-size:11px;opacity:.7;">P</span>' : '<span>⏸ পজ / চালু করুন</span><span style="font-size:11px;opacity:.7;">P</span>';
+    if (paused) { keys.left = false; keys.right = false; keys.jump = false; }
+  }
+  function goHome() {
+    setPaused(false); closeDrawer();
+    gameStarted = false;
+    winOverlay.classList.add('hidden');
+    startOverlay.classList.remove('hidden');
+    SFX.click();
+  }
+  menuDrawerBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); openDrawer(); });
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+  pauseBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); setPaused(!paused); });
+  drawerPauseBtn.addEventListener('click', () => { closeDrawer(); setPaused(!paused); });
+  resumeBtn.addEventListener('click', () => { SFX.click(); setPaused(false); });
+  pauseRestartBtn.addEventListener('click', () => { setPaused(false); resetAttempt(true); });
+  pauseShopBtn.addEventListener('click', () => { setPaused(false); openShop('skins'); });
+  pauseBackBtn.addEventListener('click', goHome);
+  backHomeBtn.addEventListener('click', goHome);
+  shopBtn.addEventListener('click', closeDrawer);
+  restartBtn.addEventListener('click', closeDrawer);
+  levelsBtn.addEventListener('click', closeDrawer);
+  shareBtn.addEventListener('click', closeDrawer);
+  galleryBtn.addEventListener('click', closeDrawer);
+  fullscreenBtn.addEventListener('click', closeDrawer);
+
+  // Mega Update Wiring: Power-ups, Pets, Spin Wheel, Gift Box, Hardcore, Language, Controls, Revive & Easter Egg
+  const tabPowers = document.getElementById('tabPowers');
+  const shopPanelPowers = document.getElementById('shopPanelPowers');
+  const petGrid = document.getElementById('petGrid');
+  const origSwitchShopTab = switchShopTab;
+  switchShopTab = function(tab) {
+    origSwitchShopTab(tab);
+    if (tabPowers) tabPowers.classList.toggle('active', tab === 'powers');
+    if (shopPanelPowers) shopPanelPowers.style.display = tab === 'powers' ? 'block' : 'none';
+    if (tab === 'powers') renderPetsAndPowers();
+  };
+  if (tabPowers) tabPowers.addEventListener('click', () => switchShopTab('powers'));
+
+  function renderPetsAndPowers() {
+    const s1 = document.getElementById('shopShieldCount'); if (s1) s1.textContent = String(saved.shields || 0);
+    const s2 = document.getElementById('shopSlowCount'); if (s2) s2.textContent = String(saved.slowMos || 0);
+    const s3 = document.getElementById('shopDJumpCount'); if (s3) s3.textContent = String(saved.doubleJumps || 0);
+    if (!petGrid) return;
+    petGrid.innerHTML = '';
+    PETS.forEach(p => {
+      const owned = (saved.ownedPets || ['none']).includes(p.id);
+      const eq = (saved.equippedPet || 'none') === p.id;
+      const card = document.createElement('div');
+      card.className = 'skin-card' + (eq ? ' equipped' : '');
+      card.innerHTML = `<div class="skin-swatch" style="background:#1e293b;border:3px solid ${p.color};">${p.emoji}</div><div class="skin-name">${p.name}</div><div class="skin-price">${eq ? 'সঙ্গী আছে' : (owned ? 'কেনা আছে' : '🪙 ' + p.price)}</div>`;
+      const btn = document.createElement('button');
+      btn.className = 'btn ' + (eq ? 'success' : (owned ? '' : 'primary'));
+      btn.textContent = eq ? '✓ সিলেক্টেড' : (owned ? 'ব্যবহার করুন' : 'কিনুন');
+      btn.addEventListener('click', () => {
+        if (eq) return;
+        if (owned) { saved.equippedPet = p.id; persistSave(); renderPetsAndPowers(); SFX.click(); showToast(`${p.name} এখন আপনার সঙ্গী!`); }
+        else if (saved.coins >= p.price) {
+          saved.coins -= p.price; saved.ownedPets.push(p.id); saved.equippedPet = p.id;
+          persistSave(); updateHUD(); shopCoins.textContent = String(saved.coins); renderPetsAndPowers(); SFX.win(); showToast(`${p.name} আনলক হয়েছে!`);
+        } else showToast('পর্যাপ্ত কয়েন নেই!');
+      });
+      card.appendChild(btn); petGrid.appendChild(card);
+    });
+  }
+
+  function buyPower(key, cost, label) {
+    if (saved.coins >= cost) {
+      saved.coins -= cost; saved[key] = (saved[key] || 0) + 1;
+      if (key === 'shields') shieldActive = true;
+      if (key === 'doubleJumps') doubleJumpAvail = true;
+      persistSave(); updateHUD(); shopCoins.textContent = String(saved.coins); renderPetsAndPowers(); SFX.win(); showToast(`${label} কেনা হয়েছে!`);
+    } else showToast(`${cost} কয়েন লাগবে!`);
+  }
+  document.getElementById('buyShieldBtn').addEventListener('click', () => buyPower('shields', 90, '🛡️ শিল্ড'));
+  document.getElementById('buySlowBtn').addEventListener('click', () => buyPower('slowMos', 80, '⏳ স্লো-মো ঘড়ি'));
+  document.getElementById('buyDJumpBtn').addEventListener('click', () => buyPower('doubleJumps', 110, '🥾 ডাবল জাম্প জুতা'));
+
+  function activateSlowMo() {
+    if (state !== 'play' || !gameStarted) return;
+    if ((saved.slowMos || 0) <= 0) { showToast('স্লো-মো শেষ! শপ থেকে কিনুন'); return; }
+    saved.slowMos -= 1; slowMoTimer = 4.0; persistSave(); updateHUD(); SFX.eye(); showToast('⏳ ৪ সেকেন্ডের জন্য সব ট্রাপ স্লো!');
+  }
+  document.getElementById('slowMoBtn').addEventListener('click', activateSlowMo);
+  document.getElementById('shieldPill').addEventListener('click', () => {
+    if ((saved.shields || 0) > 0) {
+      shieldActive = !shieldActive;
+      showToast(shieldActive ? '🛡️ শিল্ড সক্রিয়! (১টি ট্রাপ থেকে রক্ষা করবে)' : '🛡️ শিল্ড বন্ধ রাখা হলো');
+    } else { openShop('powers'); showToast('শিল্ড নেই! শপ থেকে কিনুন'); }
+  });
+
+  // Hardcore & Music toggles
+  const hardcoreBtn = document.getElementById('hardcoreBtn');
+  const hardcoreState = document.getElementById('hardcoreState');
+  hardcoreBtn.addEventListener('click', () => {
+    hardcoreMode = !hardcoreMode;
+    hardcoreState.textContent = hardcoreMode ? 'চালু' : 'বন্ধ';
+    closeDrawer(); loadLevel(currentLevel, playingDaily);
+    showToast(hardcoreMode ? '☠️ হার্ডকোর মোড চালু! (০ চেকপয়েন্ট, ৩ লাইফ, ২× কয়েন)' : 'স্বাভাবিক মোড চালু!');
+  });
+  const musicBtn = document.getElementById('musicBtn');
+  const musicState = document.getElementById('musicState');
+  musicState.textContent = saved.musicOn ? 'চালু' : 'বন্ধ';
+  musicBtn.addEventListener('click', () => {
+    saved.musicOn = !saved.musicOn; persistSave();
+    musicState.textContent = saved.musicOn ? 'চালু' : 'বন্ধ';
+    if (saved.musicOn) startAmbientMusic(); else stopAmbientMusic();
+    showToast(saved.musicOn ? '🎵 ব্যাকগ্রাউন্ড মিউজিক চালু' : '🔇 মিউজিক বন্ধ');
+  });
+
+  // Language Switcher
+  function applyLang(l) {
+    saved.lang = l; persistSave();
+    const t = I18N[l] || I18N.bn;
+    if (menuDrawerBtn) menuDrawerBtn.innerHTML = `${t.menu}`;
+    const spb2 = document.getElementById('startPlayBtn'); if (spb2) spb2.textContent = t.play;
+    const rsb = document.getElementById('resumeBtn'); if (rsb) rsb.textContent = t.resume;
+    document.getElementById('langBn').classList.toggle('active', l === 'bn');
+    document.getElementById('langEn').classList.toggle('active', l === 'en');
+    document.getElementById('langBl').classList.toggle('active', l === 'bl');
+  }
+  document.getElementById('langBn').addEventListener('click', () => applyLang('bn'));
+  document.getElementById('langEn').addEventListener('click', () => applyLang('en'));
+  document.getElementById('langBl').addEventListener('click', () => applyLang('bl'));
+  applyLang(saved.lang || 'bn');
+
+  // Control Size & Swap Left/Right
+  const touchCtrlBar = document.getElementById('touchControls');
+  function applyCtrlPrefs() {
+    if (!touchCtrlBar) return;
+    touchCtrlBar.classList.toggle('size-sm', saved.ctrlSize === 'sm');
+    touchCtrlBar.classList.toggle('size-lg', saved.ctrlSize === 'lg');
+    touchCtrlBar.classList.toggle('swapped', !!saved.swapCtrl);
+    document.getElementById('ctrlSm').classList.toggle('active', saved.ctrlSize === 'sm');
+    document.getElementById('ctrlMd').classList.toggle('active', (saved.ctrlSize || 'md') === 'md');
+    document.getElementById('ctrlLg').classList.toggle('active', saved.ctrlSize === 'lg');
+    document.getElementById('swapState').textContent = saved.swapCtrl ? 'উল্টো' : 'স্বাভাবিক';
+  }
+  document.getElementById('ctrlSm').addEventListener('click', () => { saved.ctrlSize = 'sm'; persistSave(); applyCtrlPrefs(); });
+  document.getElementById('ctrlMd').addEventListener('click', () => { saved.ctrlSize = 'md'; persistSave(); applyCtrlPrefs(); });
+  document.getElementById('ctrlLg').addEventListener('click', () => { saved.ctrlSize = 'lg'; persistSave(); applyCtrlPrefs(); });
+  document.getElementById('swapCtrlBtn').addEventListener('click', () => { saved.swapCtrl = !saved.swapCtrl; persistSave(); applyCtrlPrefs(); });
+  applyCtrlPrefs();
+
+  // Lucky Spin Wheel
+  const spinModal = document.getElementById('spinModal');
+  const spinWheel = document.getElementById('spinWheel');
+  const spinResult = document.getElementById('spinResult');
+  let spinning = false;
+  document.getElementById('spinBtn').addEventListener('click', () => { closeDrawer(); spinModal.classList.add('open'); SFX.click(); });
+  document.getElementById('closeSpinBtn').addEventListener('click', () => spinModal.classList.remove('open'));
+  document.getElementById('doSpinBtn').addEventListener('click', () => {
+    if (spinning) return;
+    if (saved.lastSpinDate === getTodayKey()) { spinResult.textContent = 'আজকের স্পিন শেষ! কাল আবার আসুন।'; return; }
+    spinning = true;
+    const deg = 1440 + Math.floor(Math.random() * 360);
+    spinWheel.style.transform = `rotate(${deg}deg)`;
+    setTimeout(() => {
+      spinning = false; saved.lastSpinDate = getTodayKey();
+      const rewards = [
+        () => { saved.coins += 80; return '🪙 +80 কয়েন জিতেছেন!'; },
+        () => { saved.coins += 150; return '🪙 +150 কয়েন জিতেছেন!'; },
+        () => { saved.spyEyes += 1; return '👁 +1 Spy Eye জিতেছেন!'; },
+        () => { saved.shields = (saved.shields || 0) + 1; return '🛡️ +1 শিল্ড জিতেছেন!'; },
+        () => { saved.slowMos = (saved.slowMos || 0) + 1; return '⏳ +1 স্লো-মো ঘড়ি জিতেছেন!'; },
+        () => { saved.coins += 220; return '🎉 জ্যাকপট! +220 কয়েন!'; }
+      ];
+      spinResult.textContent = rewards[Math.floor(Math.random() * rewards.length)]();
+      persistSave(); updateHUD(); SFX.win();
+    }, 2850);
+  });
+
+  // Mystery Gift Box
+  const giftModal = document.getElementById('giftModal');
+  const giftStatus = document.getElementById('giftStatus');
+  document.getElementById('giftBtn').addEventListener('click', () => {
+    closeDrawer();
+    const avail = Math.max(0, Math.floor(Object.keys(saved.cleared).length / 5) - (saved.giftsClaimed || 0));
+    giftStatus.textContent = avail > 0 ? `আপনার ${avail}টি ফ্রি গিফট বক্স খোলা বাকি আছে!` : 'প্রতি ৫টি লেভেল ক্লিয়ার করলে ১টি ফ্রি গিফট বক্স পাবেন!';
+    giftModal.classList.add('open'); SFX.click();
+  });
+  document.getElementById('closeGiftBtn').addEventListener('click', () => giftModal.classList.remove('open'));
+  document.getElementById('openGiftBtn').addEventListener('click', () => {
+    const avail = Math.max(0, Math.floor(Object.keys(saved.cleared).length / 5) - (saved.giftsClaimed || 0));
+    if (avail <= 0) { showToast('এখন কোনো গিফট বক্স নেই! আরও লেভেল ক্লিয়ার করুন'); return; }
+    saved.giftsClaimed = (saved.giftsClaimed || 0) + 1;
+    saved.coins += 120; saved.spyEyes += 1; saved.shields = (saved.shields || 0) + 1;
+    persistSave(); updateHUD(); SFX.win();
+    giftStatus.textContent = '🎉 পেয়েছেন: 🪙 +120 কয়েন, 👁 +1 Spy Eye, 🛡️ +1 শিল্ড!';
+    showToast('🎁 গিফট বক্স খোলা হয়েছে!');
+  });
+
+  // Sponsor Last-Chance Revive
+  const reviveOverlay = document.getElementById('reviveOverlay');
+  const reviveBannerImg = document.getElementById('reviveBannerImg');
+  const reviveCountdown = document.getElementById('reviveCountdown');
+  const reviveNowBtn = document.getElementById('reviveNowBtn');
+  function offerSponsorRevive() {
+    reviveUsedThisLevel = true; paused = true;
+    reviveBannerImg.src = 'banner.png?v=' + Date.now();
+    reviveOverlay.classList.remove('hidden');
+    let sec = 3; reviveCountdown.textContent = String(sec); reviveNowBtn.disabled = true;
+    if (reviveTimerInt) clearInterval(reviveTimerInt);
+    reviveTimerInt = setInterval(() => {
+      sec--; reviveCountdown.textContent = String(Math.max(0, sec));
+      if (sec <= 0) { clearInterval(reviveTimerInt); reviveNowBtn.disabled = false; reviveCountdown.textContent = 'রেডি'; }
+    }, 1000);
+  }
+  reviveNowBtn.addEventListener('click', () => {
+    if (reviveNowBtn.disabled) return;
+    reviveOverlay.classList.add('hidden'); paused = false; state = 'play';
+    player.y = Math.max(120, player.y - 60); player.vy = -260; shieldActive = true;
+    SFX.spring(); showToast('✨ রিভাইভ সফল!');
+  });
+  document.getElementById('reviveSkipBtn').addEventListener('click', () => {
+    if (reviveTimerInt) clearInterval(reviveTimerInt);
+    reviveOverlay.classList.add('hidden'); paused = false; resetAttempt(false);
+  });
+
+  // Secret Easter Egg (tap 😈 in drawer 7 times!)
+  document.getElementById('easterLogo').addEventListener('click', () => {
+    if (saved.easterClaimed) return;
+    easterClicks++;
+    if (easterClicks >= 7) {
+      saved.easterClaimed = true; saved.coins += 500; persistSave(); updateHUD();
+      SFX.win(); showToast('🕵️ গোপন ইস্টার এগ! 🪙 +500 বোনাস কয়েন!');
+    }
+  });
+
+  // Q key for Slow-Mo
+  window.addEventListener('keydown', (e) => { if (e.key === 'q' || e.key === 'Q') activateSlowMo(); });
 
   levelsBtn.addEventListener('click', openLevelsModal);
   closeLevelsBtn.addEventListener('click', () => levelsModal.classList.remove('open'));
@@ -2317,6 +3235,7 @@
       keys.jump = true;
     }
     if (e.key === 'h' || e.key === 'H') activateSpyEye();
+    if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (sideDrawer.classList.contains('open')) { closeDrawer(); return; } if (gameStarted) { setPaused(!paused); return; } }
     if (e.key === 'r' || e.key === 'R') resetAttempt(true);
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
     if (e.key === 'm' || e.key === 'M') soundBtn.click();
