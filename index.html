@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>গরিবের লেভেল ডেভিল — ৯৯৯ গোলকধাঁধা লেভেল</title>
+<title>গরিবের লেভেল ডেভিল — ৯৯৯ গোলকধাঁধা ও বস এডিশন</title>
 <style>
   :root {
     --bg-dark: #090a0f;
@@ -16,6 +16,7 @@
     --green: #22c55e;
     --red: #ef4444;
     --yellow: #facc15;
+    --cyan: #38bdf8;
   }
 
   * {
@@ -48,8 +49,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: 6px;
+    padding: 7px 10px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
@@ -61,40 +62,44 @@
   }
   .topbar::-webkit-scrollbar { display: none; }
 
-  .brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 7px; white-space: nowrap; flex-shrink: 0; }
   .brand-badge {
-    width: 30px; height: 30px; border-radius: 8px;
+    width: 28px; height: 28px; border-radius: 7px;
     background: linear-gradient(135deg, #dc2626, #7f1d1d);
-    display: grid; place-items: center; font-weight: 800; font-size: 16px;
-    box-shadow: 0 2px 12px rgba(220, 38, 38, 0.5);
+    display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.5);
   }
-  .brand-title { font-size: 14px; font-weight: 700; }
+  .brand-title { font-size: 13px; font-weight: 700; }
 
-  .stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .stats { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px;
     background: rgba(255,255,255,0.08); border: 1px solid var(--border);
-    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .pill.progress { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-  .pill.twist {
-    background: rgba(250,204,21,0.14); border-color: rgba(250,204,21,0.4);
-    color: var(--yellow); display: none;
-  }
-  .pill.twist.visible { display: inline-flex; }
+  .pill.coin { background: rgba(250,204,21,0.14); border-color: rgba(250,204,21,0.4); color: var(--yellow); }
+  .pill.boss { background: rgba(220,38,38,0.28); border-color: #ef4444; color: #fecaca; display: none; }
+  .pill.boss.visible { display: inline-flex; animation: pulseRec 1.2s infinite; }
 
-  .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
   button.btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     background: rgba(255,255,255,0.09); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 600;
     cursor: pointer; white-space: nowrap; transition: background 0.15s, transform 0.1s;
   }
   button.btn:hover { background: rgba(255,255,255,0.18); }
   button.btn:active { transform: scale(0.95); }
   button.btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
   button.btn.primary:hover { background: var(--accent-hover); }
+  button.btn.gold { background: rgba(250,204,21,0.2); border-color: rgba(250,204,21,0.55); color: #fef08a; }
+  button.btn.eye-active { background: rgba(56,189,248,0.28); border-color: var(--cyan); color: #e0f2fe; animation: pulseEye 0.8s infinite; }
+  @keyframes pulseEye {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(56,189,248,0); }
+  }
   button.btn.recording {
     background: rgba(239,68,68,0.25); border-color: var(--red); color: #fecaca;
     animation: pulseRec 1.1s infinite;
@@ -103,8 +108,8 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
     50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
   }
-  .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; }
-  .badge-count { background: var(--accent); color: #fff; border-radius: 999px; font-size: 10px; padding: 1px 6px; font-weight: 700; }
+  .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .badge-count { background: var(--accent); color: #fff; border-radius: 999px; font-size: 10px; padding: 0 5px; font-weight: 700; }
 
   .main-content {
     flex: 1; display: flex; flex-direction: column; align-items: center;
@@ -127,7 +132,7 @@
 
   .card {
     background: #17121b; border: 1px solid rgba(239,68,68,0.35); border-radius: 18px;
-    padding: 20px 24px; max-width: 490px; width: 100%; text-align: center;
+    padding: 20px 24px; max-width: 500px; width: 100%; text-align: center;
     box-shadow: 0 24px 60px rgba(0,0,0,0.8);
   }
   .card h1 {
@@ -137,7 +142,7 @@
   }
   .card h1 .emoji-plain { background: none; -webkit-text-fill-color: initial; color: #fff; }
   .card p { font-size: 13px; color: #d1d5db; line-height: 1.55; margin-bottom: 12px; }
-  .controls-hint { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; color: #d1d5db; }
+  .controls-hint { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font-size: 12px; color: #d1d5db; }
   .kbd {
     background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
     border-radius: 6px; padding: 2px 7px; font-family: ui-monospace, monospace; font-size: 11px;
@@ -148,22 +153,22 @@
     gap: 14px; padding: 10px 12px; background: rgba(20,18,28,0.94);
     border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 25;
   }
-  .ctrl-group { display: flex; align-items: center; gap: 12px; }
+  .ctrl-group { display: flex; align-items: center; gap: 10px; }
   .ctrl-btn {
-    min-width: 80px; height: 62px; padding: 0 18px; border-radius: 14px;
+    min-width: 78px; height: 60px; padding: 0 16px; border-radius: 14px;
     background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.28);
     color: #fff; font-size: 22px; font-weight: 800; display: inline-flex;
     align-items: center; justify-content: center; gap: 6px; cursor: pointer; touch-action: none;
     transition: transform 0.08s, background 0.12s;
   }
   .ctrl-btn.jump {
-    min-width: 122px; height: 62px;
+    min-width: 118px; height: 60px;
     background: linear-gradient(180deg, #ef4444, #b91c1c);
     border-color: rgba(255,205,205,0.6); box-shadow: 0 6px 18px rgba(239,68,68,0.4);
   }
   .ctrl-btn:active, .ctrl-btn.active { transform: scale(0.93); background: rgba(255,255,255,0.32); }
   .ctrl-btn.jump:active, .ctrl-btn.jump.active { background: #dc2626; }
-  .ctrl-label { font-size: 14px; font-weight: 700; }
+  .ctrl-label { font-size: 13px; font-weight: 700; }
 
   .ad-banner-section {
     width: 100%; max-width: 600px; margin: 48px auto 12px; padding-top: 16px;
@@ -198,7 +203,7 @@
   }
   .app.pseudo-fullscreen .ad-banner-section, .app:fullscreen .ad-banner-section { display: none !important; }
   .app.pseudo-fullscreen .main-content, .app:fullscreen .main-content {
-    max-width: none; padding: 0; gap: 0; height: calc(100dvh - 46px); justify-content: center; background: #000;
+    max-width: none; padding: 0; gap: 0; height: calc(100dvh - 44px); justify-content: center; background: #000;
   }
   .app.pseudo-fullscreen .stage-wrap, .app:fullscreen .stage-wrap { width: 100%; height: 100%; }
   .app.pseudo-fullscreen canvas#gameCanvas, .app:fullscreen canvas#gameCanvas {
@@ -224,8 +229,8 @@
     .topbar { padding: 4px 10px; background: rgba(10,10,16,0.88); position: relative; z-index: 35; }
     .brand-title { font-size: 12px; }
     .brand-badge { width: 24px; height: 24px; font-size: 13px; }
-    .pill { padding: 3px 8px; font-size: 11px; }
-    button.btn { padding: 4px 8px; font-size: 11px; }
+    .pill { padding: 2px 7px; font-size: 10px; }
+    button.btn { padding: 4px 7px; font-size: 10px; }
     .main-content { max-width: none; width: 100vw; height: calc(100dvh - 38px); padding: 0; gap: 0; justify-content: center; overflow: hidden; }
     .stage-wrap { width: 100%; height: 100%; }
     canvas#gameCanvas { max-width: 100vw; max-height: 100%; width: auto; height: 100%; border-radius: 0; box-shadow: none; }
@@ -260,6 +265,53 @@
   .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--border); }
   .modal-header h2 { font-size: 15px; font-weight: 700; }
   .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+
+  .tab-bar { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab-btn {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Shop Skins Grid */
+  .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .skin-card {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .skin-card.equipped { border-color: var(--green); background: rgba(34,197,94,0.12); }
+  .skin-swatch {
+    width: 48px; height: 58px; border-radius: 10px; position: relative;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+  }
+  .skin-name { font-size: 13px; font-weight: 700; }
+  .skin-price { font-size: 11px; color: var(--yellow); font-weight: 700; }
+
+  /* Achievements Grid */
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .ach-card {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; display: flex; align-items: center; gap: 10px; opacity: 0.55;
+  }
+  .ach-card.unlocked { opacity: 1; border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.1); }
+  .ach-icon { font-size: 26px; flex-shrink: 0; }
+  .ach-info h4 { font-size: 13px; font-weight: 700; }
+  .ach-info p { font-size: 11px; color: var(--muted); }
+
+  /* Daily Box */
+  .daily-box {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(250,204,21,0.4);
+    border-radius: 14px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;
+  }
+  .daily-box h3 { font-size: 18px; color: var(--yellow); }
+  .rank-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 auto;
+    padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5); color: #fecaca;
+  }
+
+  /* Level Grid */
   .level-jump-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
   .level-jump-row input {
     width: 110px; background: rgba(255,255,255,0.08); border: 1px solid var(--border);
@@ -277,9 +329,10 @@
     border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 14px;
     cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   }
+  .lvl-tile.boss { border-color: rgba(239,68,68,0.65); background: rgba(239,68,68,0.14); }
   .lvl-tile.current { border-color: var(--yellow); background: rgba(250,204,21,0.18); color: var(--yellow); }
   .lvl-tile.cleared { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.15); color: #86efac; }
-  .lvl-tile span.mini { font-size: 10px; font-weight: 500; opacity: 0.78; }
+  .lvl-tile span.mini { font-size: 10px; font-weight: 500; opacity: 0.85; }
 
   .rec-empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 13px; }
   .rec-item {
@@ -294,7 +347,7 @@
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #1f1724; border: 1px solid rgba(239,68,68,0.4); color: #fff;
+    background: #1f1724; border: 1px solid rgba(250,204,21,0.45); color: #fff;
     padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
     opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 100; white-space: nowrap;
   }
@@ -303,8 +356,8 @@
   @media (max-width: 560px) {
     .main-content { padding: 6px 2px 32px; }
     canvas#gameCanvas { border-radius: 6px; }
-    .ctrl-btn { min-width: 68px; height: 58px; padding: 0 12px; font-size: 20px; }
-    .ctrl-btn.jump { min-width: 108px; height: 58px; }
+    .ctrl-btn { min-width: 66px; height: 56px; padding: 0 12px; font-size: 20px; }
+    .ctrl-btn.jump { min-width: 106px; height: 56px; }
     .ctrl-label { display: none; }
     .ad-banner-section { margin-top: 44px; padding-inline: 8px; }
   }
@@ -320,14 +373,17 @@
 
     <div class="stats">
       <div class="pill" id="levelPill">লেভেল 1 / 999</div>
+      <div class="pill boss" id="bossPill">👑 বস</div>
       <div class="pill progress" id="progressPill">0%</div>
-      <div class="pill" id="timerPill">00:00</div>
+      <div class="pill coin" id="coinPill">🪙 0</div>
       <div class="pill" id="deathPill">💀 0</div>
-      <div class="pill twist" id="twistPill">⚠️</div>
     </div>
 
     <div class="actions">
+      <button class="btn gold" id="spyEyeBtn" title="৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ দেখুন (H)">👁 আই <span class="badge-count" id="eyeCount">3</span></button>
+      <button class="btn" id="shopBtn" title="স্কিন শপ, ব্যাজ ও ডেইলি চ্যালেঞ্জ">🛍 শপ ও ব্যাজ</button>
       <button class="btn" id="levelsBtn" title="লেভেল বাছাই">📋 লেভেল</button>
+      <button class="btn" id="shareBtn" title="স্কোর শেয়ার করুন">📤 শেয়ার</button>
       <button class="btn" id="restartBtn" title="আবার শুরু (R)">↻ রিস্টার্ট</button>
       <button class="btn" id="soundBtn" title="সাউন্ড (M)">🔊 সাউন্ড</button>
       <button class="btn" id="recordBtn" title="সাউন্ডসহ স্ক্রিন রেকর্ডিং">
@@ -336,7 +392,7 @@
       <button class="btn" id="galleryBtn" title="রেকর্ড করা ভিডিও সমূহ">
         🎬 ভিডিও <span class="badge-count" id="recCount">0</span>
       </button>
-      <button class="btn" id="fullscreenBtn" title="ফুল স্ক্রিন (F)">⤢ ফুল স্ক্রিন</button>
+      <button class="btn" id="fullscreenBtn" title="ফুল স্ক্রিন (F)">⤢ ফুল</button>
     </div>
   </header>
 
@@ -344,19 +400,33 @@
     <div class="stage-wrap" id="stageWrap">
       <canvas id="gameCanvas" width="780" height="468"></canvas>
 
+      <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
         <div class="card">
           <h1>গরিবের লেভেল ডেভিল <span class="emoji-plain">😈</span></h1>
-          <p><strong>গোলকধাঁধা ও ১-বার অ্যাটাক এডিশন!</strong> পথ আঁকাবাঁকা, উঁচু-নিচু ও শাখাবিশিষ্ট। প্রতিটি অদৃশ্য ট্রাপ <strong>মাত্র ১ বার</strong> অ্যাটাক করবে—এড়িয়ে যেতে পারলেই নিরাপদ! ১৩+ ধরনের ভয়ংকর ফাঁদ, হার্টবিট সাউন্ড ও চেকপয়েন্ট সহ খেলুন।</p>
+          <p><strong>গোলকধাঁধা + বস + হরর এডিশন!</strong> প্রতিটি অদৃশ্য ট্রাপ মাত্র ১ বার অ্যাটাক করবে। প্রতি ১০ম লেভেলে আছে <strong>👑 বস চেজ</strong>, আর সাথে কয়েন, স্কিন শপ, ডেইলি চ্যালেঞ্জ, Spy Eye ও মজার বাংলা রোস্ট!</p>
           <div class="controls-hint">
             <span><span class="kbd">A/D</span> বা <span class="kbd">←/→</span> হাঁটা</span>
-            <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> লাফ</span>
-            <span><span class="kbd">R</span> রিস্টার্ট</span>
+            <span><span class="kbd">Space</span> লাফ</span>
+            <span><span class="kbd">H</span> ট্রাপ চোখ</span>
             <span><span class="kbd">F</span> ফুল স্ক্রিন</span>
           </div>
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn primary" id="startPlayBtn" style="padding:11px 26px; font-size:16px;">▶ সাহস থাকলে শুরু করুন</button>
-            <button class="btn" id="startLevelsBtn" style="padding:11px 20px; font-size:14px;">লেভেল বাছাই (১-৯৯৯)</button>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn primary" id="startPlayBtn" style="padding:10px 22px; font-size:15px;">▶ সাহস থাকলে শুরু করুন</button>
+            <button class="btn gold" id="startDailyBtn" style="padding:10px 16px; font-size:13px;">🔥 ডেইলি চ্যালেঞ্জ</button>
+            <button class="btn" id="startLevelsBtn" style="padding:10px 16px; font-size:13px;">📋 লেভেল</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Win Share Overlay -->
+      <div class="overlay hidden" id="winOverlay">
+        <div class="card">
+          <h1 id="winTitle">লেভেল 1 ক্লিয়ার! 🎉</h1>
+          <p id="winSub">+20 কয়েন অর্জন করেছেন!</p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn primary" id="nextLevelBtn" style="padding:10px 22px; font-size:14px;">➡ পরবর্তী লেভেল</button>
+            <button class="btn gold" id="winShareBtn" style="padding:10px 18px; font-size:14px;">📤 স্কোর শেয়ার</button>
           </div>
         </div>
       </div>
@@ -384,6 +454,52 @@
       <div class="ad-tag">স্পনসরড ব্যানার • banner.png (600×300)</div>
     </section>
   </main>
+</div>
+
+<!-- Shop, Achievements & Daily Challenge Modal -->
+<div class="modal-backdrop" id="shopModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🛍 শপ, ব্যাজ ও ডেইলি • <span style="color:#facc15;">🪙 <span id="shopCoins">0</span></span></h2>
+      <button class="btn" id="closeShopBtn">✕ বন্ধ</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabSkins">🎭 স্কিন শপ</button>
+        <button class="tab-btn" id="tabBadges">🏆 ব্যাজ ও র‍্যাংক</button>
+        <button class="tab-btn" id="tabDaily">🔥 ডেইলি চ্যালেঞ্জ</button>
+      </div>
+      <div id="shopPanelSkins">
+        <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:10px 14px; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:#7dd3fc;">👁 ট্রাপ দেখার চোখ (Spy Eye)</strong>
+            <div style="font-size:11px; color:#cbd5e1;">৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ হালকা লাল দেখাবে (আছে: <span id="shopEyeCount">3</span>টি)</div>
+          </div>
+          <button class="btn gold" id="buyEyeBtn">কিনুন (🪙 150)</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn active" id="skinFilterAll" style="font-size:11px; padding:5px 10px;">সব (56)</button>
+          <button class="btn" id="skinFilterOwned" style="font-size:11px; padding:5px 10px;">কেনা আছে</button>
+          <button class="btn" id="skinFilterExpensive" style="font-size:11px; padding:5px 10px;">এলিট / দামি</button>
+        </div>
+        <div class="skin-grid" id="skinGrid"></div>
+      </div>
+      <div id="shopPanelBadges" style="display:none;">
+        <div style="text-align:center; margin-bottom:12px;">
+          <div class="rank-badge" id="playerRankBadge">র‍্যাংক: নবিশ</div>
+        </div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+      <div id="shopPanelDaily" style="display:none;">
+        <div class="daily-box">
+          <h3 id="dailyTitle">🔥 আজকের ডেইলি চ্যালেঞ্জ</h3>
+          <div id="dailyDesc" style="font-size:13px; color:#e5e7eb;">আজকের বিশেষ কঠিন লেভেল পার করে পান 🪙 +120 কয়েন ও ১টি Spy Eye!</div>
+          <div class="pill coin" style="margin:0 auto;" id="dailyStreakPill">🔥 স্ট্রিক: 0 দিন</div>
+          <button class="btn primary" id="playDailyBtn" style="margin:4px auto 0; padding:10px 24px; font-size:14px;">▶ আজকের লেভেল খেলুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Level Select Modal -->
@@ -427,24 +543,35 @@
 (() => {
   'use strict';
 
-  // ---------- CONSTANTS & DOM ----------
   const CANVAS_W = 780;
   const CANVAS_H = 468;
   const TOTAL_LEVELS = 999;
-  const STORAGE_KEY = 'goriber_level_devil_maze_v5';
+  const STORAGE_KEY = 'goriber_level_devil_full_v6';
 
+  // DOM
   const appRoot = document.getElementById('appRoot');
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
 
   const levelPill = document.getElementById('levelPill');
+  const bossPill = document.getElementById('bossPill');
   const progressPill = document.getElementById('progressPill');
-  const timerPill = document.getElementById('timerPill');
+  const coinPill = document.getElementById('coinPill');
   const deathPill = document.getElementById('deathPill');
-  const twistPill = document.getElementById('twistPill');
+  const eyeCountEl = document.getElementById('eyeCount');
+  const spyEyeBtn = document.getElementById('spyEyeBtn');
+  const shopBtn = document.getElementById('shopBtn');
+  const shareBtn = document.getElementById('shareBtn');
   const startOverlay = document.getElementById('startOverlay');
   const startPlayBtn = document.getElementById('startPlayBtn');
+  const startDailyBtn = document.getElementById('startDailyBtn');
   const startLevelsBtn = document.getElementById('startLevelsBtn');
+  const winOverlay = document.getElementById('winOverlay');
+  const winTitle = document.getElementById('winTitle');
+  const winSub = document.getElementById('winSub');
+  const nextLevelBtn = document.getElementById('nextLevelBtn');
+  const winShareBtn = document.getElementById('winShareBtn');
+
   const levelsBtn = document.getElementById('levelsBtn');
   const restartBtn = document.getElementById('restartBtn');
   const soundBtn = document.getElementById('soundBtn');
@@ -453,6 +580,25 @@
   const galleryBtn = document.getElementById('galleryBtn');
   const recCountEl = document.getElementById('recCount');
   const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+  const shopModal = document.getElementById('shopModal');
+  const closeShopBtn = document.getElementById('closeShopBtn');
+  const shopCoins = document.getElementById('shopCoins');
+  const shopEyeCount = document.getElementById('shopEyeCount');
+  const buyEyeBtn = document.getElementById('buyEyeBtn');
+  const tabSkins = document.getElementById('tabSkins');
+  const tabBadges = document.getElementById('tabBadges');
+  const tabDaily = document.getElementById('tabDaily');
+  const shopPanelSkins = document.getElementById('shopPanelSkins');
+  const shopPanelBadges = document.getElementById('shopPanelBadges');
+  const shopPanelDaily = document.getElementById('shopPanelDaily');
+  const skinGrid = document.getElementById('skinGrid');
+  const achGrid = document.getElementById('achGrid');
+  const playerRankBadge = document.getElementById('playerRankBadge');
+  const dailyTitle = document.getElementById('dailyTitle');
+  const dailyDesc = document.getElementById('dailyDesc');
+  const dailyStreakPill = document.getElementById('dailyStreakPill');
+  const playDailyBtn = document.getElementById('playDailyBtn');
 
   const levelsModal = document.getElementById('levelsModal');
   const closeLevelsBtn = document.getElementById('closeLevelsBtn');
@@ -485,11 +631,187 @@
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  // ---------- LOCAL STORAGE ----------
-  let saved = { currentLevel: 1, deaths: 0, cleared: {} };
+  // ---------- SKINS, ACHIEVEMENTS, ROASTS & DAILY CHALLENGE ----------
+  const SKINS = [
+    { id: 'classic', name: 'ক্লাসিক ডেভিল', price: 0, body: '#f8fafc', eye: '#090a0f', horn: '#ef4444', emoji: '😈', acc: 'none' },
+    { id: 'ghost', name: 'ভুতুড়ে আত্মা', price: 450, body: '#bae6fd', eye: '#0f172a', horn: '#38bdf8', emoji: '👻', acc: 'halo' },
+    { id: 'ninja', name: 'কালো নিনজা', price: 800, body: '#1f2937', eye: '#ef4444', horn: '#facc15', emoji: '🥷', acc: 'band' },
+    { id: 'cool', name: 'কুল সানগ্লাস', price: 1200, body: '#fef08a', eye: '#000000', horn: '#f97316', emoji: '😎', acc: 'visor' },
+    { id: 'gold', name: 'সোনালী রাজা', price: 2500, body: '#facc15', eye: '#713f12', horn: '#ffffff', emoji: '👑', acc: 'crown' },
+    { id: 'reaper', name: 'রক্তিম রিপার', price: 4000, body: '#991b1b', eye: '#fef08a', horn: '#000000', emoji: '💀', acc: 'aura' },
+    { id: 'sk_01', name: 'অগ্নি দানব', price: 600, body: '#ea580c', eye: '#fef08a', horn: '#7c2d12', emoji: '🔥', acc: 'aura' },
+    { id: 'sk_02', name: 'বরফ প্রিন্স', price: 650, body: '#e0f2fe', eye: '#0369a1', horn: '#38bdf8', emoji: '❄️', acc: 'crown' },
+    { id: 'sk_03', name: 'জঙ্গল হান্টার', price: 700, body: '#16a34a', eye: '#fef08a', horn: '#14532d', emoji: '🌿', acc: 'band' },
+    { id: 'sk_04', name: 'বিষাক্ত কোবরা', price: 750, body: '#84cc16', eye: '#000000', horn: '#365314', emoji: '🐍', acc: 'visor' },
+    { id: 'sk_05', name: 'নাইট শ্যাডো', price: 850, body: '#0f172a', eye: '#38bdf8', horn: '#6366f1', emoji: '🌑', acc: 'aura' },
+    { id: 'sk_06', name: 'ব্লাড মুন', price: 900, body: '#7f1d1d', eye: '#fca5a5', horn: '#ef4444', emoji: '🩸', acc: 'halo' },
+    { id: 'sk_07', name: 'ইলেকট্রিক শক', price: 950, body: '#06b6d4', eye: '#fef08a', horn: '#083344', emoji: '⚡', acc: 'aura' },
+    { id: 'sk_08', name: 'পিঙ্ক সাইকো', price: 1000, body: '#ec4899', eye: '#ffffff', horn: '#831843', emoji: '🎀', acc: 'band' },
+    { id: 'sk_09', name: 'ক্যাট বয়', price: 1100, body: '#f59e0b', eye: '#111827', horn: '#fef3c7', emoji: '🐱', acc: 'none' },
+    { id: 'sk_10', name: 'রক্তচক্ষু নেকড়ে', price: 1150, body: '#52525b', eye: '#ef4444', horn: '#18181b', emoji: '🐺', acc: 'aura' },
+    { id: 'sk_11', name: 'ড্রাগন স্লেয়ার', price: 1300, body: '#dc2626', eye: '#fde047', horn: '#facc15', emoji: '🐉', acc: 'crown' },
+    { id: 'sk_12', name: 'ভ্যাম্পায়ার লর্ড', price: 1400, body: '#4c1d95', eye: '#ef4444', horn: '#f43f5e', emoji: '🧛', acc: 'halo' },
+    { id: 'sk_13', name: 'সাইবার বট', price: 1500, body: '#64748b', eye: '#22d3ee', horn: '#0f172a', emoji: '🤖', acc: 'visor' },
+    { id: 'sk_14', name: 'জম্বি কিং', price: 1600, body: '#4d7c0f', eye: '#f87171', horn: '#3f6212', emoji: '🧟', acc: 'crown' },
+    { id: 'sk_15', name: 'সোনালী কচ্ছপ', price: 1700, body: '#15803d', eye: '#fef08a', horn: '#facc15', emoji: '🐢', acc: 'band' },
+    { id: 'sk_16', name: 'পান্ডা বস', price: 1800, body: '#ffffff', eye: '#000000', horn: '#111827', emoji: '🐼', acc: 'band' },
+    { id: 'sk_17', name: 'লাভা গোলেম', price: 1900, body: '#b91c1c', eye: '#fbbf24', horn: '#450a0a', emoji: '🌋', acc: 'aura' },
+    { id: 'sk_18', name: 'মহাশূন্য নাবিক', price: 2000, body: '#cbd5e1', eye: '#38bdf8', horn: '#1e293b', emoji: '🧑‍🚀', acc: 'visor' },
+    { id: 'sk_19', name: 'মরুভূমি যোদ্ধা', price: 2100, body: '#d97706', eye: '#fef3c7', horn: '#78350f', emoji: '🏜️', acc: 'band' },
+    { id: 'sk_20', name: 'নীল বজ্রপাত', price: 2200, body: '#2563eb', eye: '#e0f2fe', horn: '#facc15', emoji: '🌩️', acc: 'aura' },
+    { id: 'sk_21', name: 'বেগুনি উইজার্ড', price: 2400, body: '#7e22ce', eye: '#f0abfc', horn: '#facc15', emoji: '🧙', acc: 'halo' },
+    { id: 'sk_22', name: 'সমুদ্র ডাকাত', price: 2600, body: '#1e3a8a', eye: '#fbbf24', horn: '#ef4444', emoji: '🏴‍☠️', acc: 'band' },
+    { id: 'sk_23', name: 'টক্সিক মিউট্যান্ট', price: 2800, body: '#a3e635', eye: '#7e22ce', horn: '#1a2e05', emoji: '☢️', acc: 'aura' },
+    { id: 'sk_24', name: 'রয়্যাল সামুরাই', price: 3000, body: '#be123c', eye: '#fef08a', horn: '#facc15', emoji: '⚔️', acc: 'crown' },
+    { id: 'sk_25', name: 'ব্লাকহোল ভয়েড', price: 3200, body: '#020617', eye: '#a855f7', horn: '#c084fc', emoji: '🕳️', acc: 'halo' },
+    { id: 'sk_26', name: 'রেইনবো ট্রল', price: 3500, body: '#ec4899', eye: '#fef08a', horn: '#22d3ee', emoji: '🌈', acc: 'crown' },
+    { id: 'sk_27', name: 'ডায়মন্ড হিরো', price: 3800, body: '#67e8f9', eye: '#0f172a', horn: '#ffffff', emoji: '💎', acc: 'halo' },
+    { id: 'sk_28', name: 'রক্তপিপাসু শार्क', price: 4200, body: '#475569', eye: '#ef4444', horn: '#e2e8f0', emoji: '🦈', acc: 'visor' },
+    { id: 'sk_29', name: 'সিলভার নাইট', price: 4500, body: '#94a3b8', eye: '#38bdf8', horn: '#f8fafc', emoji: '🛡️', acc: 'crown' },
+    { id: 'sk_30', name: 'ফিনিক্স পাখি', price: 4800, body: '#f97316', eye: '#fef08a', horn: '#ef4444', emoji: '🦅', acc: 'aura' },
+    { id: 'sk_31', name: 'অক্টোপাস লর্ড', price: 5200, body: '#9333ea', eye: '#fde047', horn: '#c084fc', emoji: '🐙', acc: 'halo' },
+    { id: 'sk_32', name: 'হিরার মুকুট', price: 5600, body: '#38bdf8', eye: '#ffffff', horn: '#facc15', emoji: '💠', acc: 'crown' },
+    { id: 'sk_33', name: 'ফ্যান্টম গ্লাস', price: 6000, body: '#1e1b4b', eye: '#34d399', horn: '#818cf8', emoji: '🕶️', acc: 'visor' },
+    { id: 'sk_34', name: 'অন্ধকার জাদুকর', price: 6500, body: '#312e81', eye: '#f43f5e', horn: '#c084fc', emoji: '🔮', acc: 'aura' },
+    { id: 'sk_35', name: 'স্বর্ণ ফারাও', price: 7000, body: '#eab308', eye: '#0f172a', horn: '#0ea5e9', emoji: '🏺', acc: 'crown' },
+    { id: 'sk_36', name: 'গ্যালাক্সি দেবতা', price: 7500, body: '#4338ca', eye: '#f0abfc', horn: '#38bdf8', emoji: '🌌', acc: 'halo' },
+    { id: 'sk_37', name: 'মৃত্যুর দূত', price: 8000, body: '#18181b', eye: '#ef4444', horn: '#7f1d1d', emoji: '⚰️', acc: 'aura' },
+    { id: 'sk_38', name: 'নিওন স্নাইপার', price: 8500, body: '#0f172a', eye: '#22c55e', horn: '#84cc16', emoji: '🎯', acc: 'visor' },
+    { id: 'sk_39', name: 'কিং কং দানব', price: 9000, body: '#451a03', eye: '#facc15', horn: '#b45309', emoji: '🦍', acc: 'band' },
+    { id: 'sk_40', name: 'ভুল্কানো কিং', price: 9800, body: '#9a3412', eye: '#fef08a', horn: '#f97316', emoji: '☄️', acc: 'crown' },
+    { id: 'sk_41', name: 'আইস গার্ডিয়ান', price: 10500, body: '#0284c7', eye: '#f0f9ff', horn: '#7dd3fc', emoji: '🧊', acc: 'aura' },
+    { id: 'sk_42', name: 'কসমিক রিপার', price: 11500, body: '#581c87', eye: '#22d3ee', horn: '#f472b6', emoji: '🪐', acc: 'halo' },
+    { id: 'sk_43', name: 'হোলি অ্যাঞ্জেল', price: 12500, body: '#fefce8', eye: '#facc15', horn: '#fde047', emoji: '😇', acc: 'halo' },
+    { id: 'sk_44', name: 'টাইম ট্রাভেলার', price: 13500, body: '#0f766e', eye: '#fef08a', horn: '#2dd4bf', emoji: '⏳', acc: 'visor' },
+    { id: 'sk_45', name: 'রক্তিম সম্রাট', price: 15000, body: '#7f1d1d', eye: '#ffffff', horn: '#facc15', emoji: '🤴', acc: 'crown' },
+    { id: 'sk_46', name: 'আয়ন স্টর্ম', price: 16500, body: '#0369a1', eye: '#34d399', horn: '#38bdf8', emoji: '🌀', acc: 'aura' },
+    { id: 'sk_47', name: 'অমর লিচ', price: 18000, body: '#14532d', eye: '#f43f5e', horn: '#86efac', emoji: '☠️', acc: 'halo' },
+    { id: 'sk_48', name: 'মাস্টার অব শেড', price: 20000, body: '#09090b', eye: '#facc15', horn: '#ef4444', emoji: '🦇', acc: 'aura' },
+    { id: 'sk_49', name: 'অ্যালটিমেট টাইটান', price: 22500, body: '#f59e0b', eye: '#7f1d1d', horn: '#fef08a', emoji: '🏆', acc: 'crown' },
+    { id: 'sk_50', name: 'ডেভিল গড ৯৯৯', price: 25000, body: '#dc2626', eye: '#fde047', horn: '#ffffff', emoji: '🔱', acc: 'crown' }
+  ];
+
+  const ACHIEVEMENTS = [
+    { id: 'first_die', icon: '💀', name: 'প্রথম মৃত্যু', desc: 'প্রথমবার ট্রাপে আউট হওয়া' },
+    { id: 'die_10', icon: '🔥', name: 'হাল ছাড়ি না', desc: '১০ বার মরেও খেলা চালিয়ে যাওয়া' },
+    { id: 'win_1', icon: '🎉', name: 'প্রথম বিজয়', desc: '১টি লেভেল ক্লিয়ার করা' },
+    { id: 'flawless', icon: '⚡', name: 'নিখুঁত খিলাড়ি', desc: '১ বারও না মরে লেভেল ক্লিয়ার' },
+    { id: 'win_5', icon: '🏅', name: '৫ লেভেল জয়', desc: 'মোট ৫টি লেভেল পার করা' },
+    { id: 'boss_kill', icon: '👑', name: 'বস হান্টার', desc: 'একটি বস লেভেল ক্লিয়ার করা' },
+    { id: 'coins_100', icon: '🪙', name: 'কয়েন সংগ্রাহক', desc: '১০০+ কয়েন জমানো' },
+    { id: 'skin_buy', icon: '🎭', name: 'স্কিন প্রেমী', desc: 'নতুন স্কিন আনলক করা' }
+  ];
+
+  const ROAST_MESSAGES = [
+    'ভাই, চোখ খুলে খেল! 👀',
+    'হাত কাঁপছে নাকি? 😂',
+    'এটা তো সবে শুরু! 😈',
+    'আবারও গেলি ব্রো? 💀',
+    'ট্রাপটা দেখেই ভয় পেলি? 🤣',
+    'একটু ধীরে ভাই, এত তাড়া কিসের!',
+    'ওরে বাবা, কি অবস্থা! 😵',
+    'ফোনের দোষ দিবি নাকি এখন? 😅',
+    'চেকপয়েন্ট বাঁচায় দিল, নাকি আবার মবি?',
+    'এইবার হবে তো? নাকি আবার...?',
+    'ভাই তোর আঙুল কি স্লো মোশনে চলে? 🐌',
+    'পাশের বাসার পিচ্চিটা তোর চেয়ে ভালো খেলবে!',
+    'এটা গেম, তোর এক্সের মন না যে বারবার হারবি! 💔',
+    'উফ! আরেকটু হলেই... আসলে কিছুই হতো না! 😂',
+    'নেট স্লো বলিস না ভাই, এটা অফলাইন গেম!',
+    'স্ক্রিন ভেঙে ফেলিস না যেন ভাই! 📱',
+    'ডেভিলও তোর মৃত্যু দেখে হাসছে! 😈',
+    'তুই কি এই লেভেলেই বুড়ো হবি?',
+    'বাবা রে বাবা! লাফ দেওয়ার আগেই আউট!',
+    'ট্রাপেরও তো দয়া মায়া আছে, তোর প্রতি নাই!',
+    'একটা কয়েন দেখে লাফ দিলি, গেলি তো! 🪙',
+    'নকল দরজা দেখে এত খুশি হওয়ার কি আছে? 🚪',
+    'ভাই একটু পানি খা, মাথা গরম হয়ে গেছে! 💧',
+    'গেম ডিলিট করে দিবি নাকি এখন? 🤣',
+    'চাপ নিস না ভাই, পরের বারও মরবি!',
+    'ব্রেইন হ্যাং করলো নাকি? 🤯',
+    'লেভেল ডেভিল তোর কাছে হাতজোড় করে বলছে—বাড়ি যা!',
+    'এতবার মরেও তোর লজ্জা লাগে না? 😭',
+    'দৌড়া রে ভাই, পেছনে ভুত না, তোর ভাগ্য তাড়া করছে!',
+    'আবার শুরু! পপকর্ন নিয়ে বসলাম তোর খেলা দেখতে! 🍿',
+    'কি ভাই, চোখে চশমা লাগবে নাকি? 👓',
+    'এত সোজা ফাঁদেও পা দিলি? বাহ!',
+    'তোকে দিয়ে আর হবে না রে পাগলা!',
+    'আকাশ থেকে ইট পড়লো, আর তুই দাঁড়িয়ে দেখলি!',
+    'মনে হয় তোর ভাগ্যে আজকে জয় নাই!',
+    'এই মৃত্যুটা কিন্তু অস্কার পাওয়ার মতো! 🏆',
+    'রিপ্লে দেখলে তুই নিজেই হাসবি! 🎬',
+    'ট্রাপটা তো শুধু একবারই অ্যাটাক করলো, তবুও খেলি!',
+    'যাক, অন্তত রেকর্ড করার মতো কন্টেন্ট পেলি!',
+    'ভাই তুই কি রেকর্ড করতে ভুলে গেছিস? 😂',
+    'মাথা ঠান্ডা রাখ ভাই, গালি দিস না!',
+    'কী দারুণ টাইমিং—ঠিক ফাঁদের ওপর গিয়ে পড়লি!',
+    'ফোনের ব্যাটারি বাঁচা ভাই, আজ আর হবে না!',
+    'ভয়ের চোটে লাফ দিতেই ভুলে গেলি নাকি?',
+    'সত্যি বল, ঘুমিয়ে গেছিলি তো? 😴',
+    'পাশে কেউ থাকলে লুকিয়ে খেল ভাই!',
+    'হাতে ঘাম জমে গেছে নাকি? মুছে নে!',
+    'দুই মিনিটের রাস্তা তুই দুই ঘণ্টায় যাবি!',
+    'বস দেখলে তো প্যান্ট ভিজবে ভাই! 👑',
+    'ওটা সোনা ছিল না, তোর মরণ ফাঁদ ছিল!',
+    'যেখানে পা দিবি সেখানেই গর্ত—ভাগ্যটাই খারাপ!',
+    'ইশ! আর এক মিলিমিটার! (মিথ্যা বললাম) 😜',
+    'ডেভিলের ঘরে এসে ডেভিলকে হারাবি? স্বপ্ন দেখ!',
+    'তোর চেয়ে আমার দাদীও ফাস্ট লাফ দেবে!',
+    'Spy Eye ব্যবহার কর ভাই, কিপটামি করিস না! 👁',
+    'গেমের সাথে ঝগড়া করিস না, লাভ নাই!',
+    'আরো কতবার মরবি ভাই? কাউন্টারও ক্লান্ত হয়ে গেছে!',
+    'একজন প্রো প্লেয়ার হিসেবে বলছি—ছেড়ে দে! 😂',
+    'হুশ! অ্যাসিডের ফোঁটা মাথায় পড়লো নাকি?',
+    'মাটির নিচ থেকে থাবা! ভয় পাইছস তো? 🖐️',
+    'পেন্ডুলাম কুঠার দেখে পালানোর জায়গা পেলি না!',
+    'শক মাইনে পা দিলি, কারেন্টের শক কেমন লাগলো? ⚡',
+    'তোর স্কিন যত সুন্দর, খেলাটা ততই ভয়ংকর!',
+    'কয়েন জমানোর চেয়ে আগে বাঁচতে শেখ!',
+    'চেকপয়েন্ট তো দিছি, তাও পারিস না?',
+    'বন্ধুকে শেয়ার করে দেখ, ও পারে নাকি!',
+    'এত তাড়াহুড়ো করে কোথায় যাবি ভাই? শ্বশুরবাড়ি?',
+    'আজকের ডেইলি চ্যালেঞ্জ তোর জন্য কঠিন হয়ে গেল!',
+    'ওরে বাবা! এই স্ক্রিনশটটা ভাইরাল কর!',
+    'আরামসে ভাই, হার্ট অ্যাটাক করিস না যেন! 💓',
+    'প্ল্যাটফর্ম সরে গেল, তুই হাওয়ায় ঝুললি!',
+    'লেজার দেখে কি ফটোশুট করতে দাঁড়ালি? 🔴',
+    'পাথরটা গড়িয়ে এলো, তুই সেলফি তুললি?',
+    'বিষাক্ত ডার্ট! ভ্যাকসিন নিস তো ভাই?',
+    'এইবার লাস্ট ট্রাই বলিস—কিন্তু আবার খেলবি! 😏',
+    'তুই আসলেই গরিবের লেভেল ডেভিলের আসল ফ্যান!',
+    'হাল ছাড়িস না, ৯৯৯ লেভেল এখনো বাকি! 🔥',
+    'মনে রাখিস—যে মরে সে-ই শেখে (তুই শুধু মরছিসই)!',
+    'পরের বার তুই জিতবি... হয়তো আগামী বছর!',
+    'ডেভিল কিং হবি নাকি মৃত্যু কিং? 💀'
+  ];
+
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function getDailyLevelNumber() {
+    const today = getTodayKey();
+    let hash = 0;
+    for (let i = 0; i < today.length; i++) hash = (hash * 31 + today.charCodeAt(i)) % 99999;
+    return (hash % 999) + 1;
+  }
+
+  // ---------- PERSISTENT SAVE ----------
+  let saved = {
+    currentLevel: 1,
+    deaths: 0,
+    cleared: {},
+    coins: 20,
+    spyEyes: 3,
+    ownedSkins: ['classic'],
+    equippedSkin: 'classic',
+    achievements: {},
+    streak: 0,
+    lastDailyDone: ''
+  };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -498,11 +820,56 @@
         saved.currentLevel = Math.max(1, Math.min(TOTAL_LEVELS, Number(p.currentLevel) || 1));
         saved.deaths = Math.max(0, Number(p.deaths) || 0);
         saved.cleared = p.cleared && typeof p.cleared === 'object' ? p.cleared : {};
+        saved.coins = Math.max(0, Number(p.coins) || 0);
+        saved.spyEyes = Math.max(0, Number(p.spyEyes) || 0);
+        saved.ownedSkins = Array.isArray(p.ownedSkins) ? p.ownedSkins : ['classic'];
+        saved.equippedSkin = p.equippedSkin || 'classic';
+        saved.achievements = p.achievements && typeof p.achievements === 'object' ? p.achievements : {};
+        saved.streak = Math.max(0, Number(p.streak) || 0);
+        saved.lastDailyDone = p.lastDailyDone || '';
       }
     }
   } catch (_) {}
+
   function persistSave() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+  }
+
+  function unlockAch(id) {
+    if (saved.achievements[id]) return;
+    saved.achievements[id] = true;
+    const found = ACHIEVEMENTS.find(a => a.id === id);
+    if (found) showToast(`🏆 ব্যাজ আনলক: ${found.icon} ${found.name}!`);
+    persistSave();
+  }
+
+  function getRankTitle() {
+    const c = Object.keys(saved.cleared).length;
+    if (c >= 100) return '👑 ডেভিল কিং';
+    if (c >= 50) return '🔥 পাগলা গেমার';
+    if (c >= 20) return '⚔️ লিজেন্ড';
+    if (c >= 5) return '🎯 মাস্টার';
+    return '😈 নবিশ';
+  }
+
+  function getCurrentSkin() {
+    return SKINS.find(s => s.id === saved.equippedSkin) || SKINS[0];
+  }
+
+  function copyShareText() {
+    const cleared = Object.keys(saved.cleared).length;
+    const txt = `আমি "গরিবের লেভেল ডেভিল" গেমে লেভেল ${currentLevel} খেলছি (মোট ক্লিয়ার: ${cleared}, মৃত্যু: ${deaths}, র‍্যাংক: ${getRankTitle()})! পারলে আমাকে হারিয়ে দেখা 😈`;
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); showToast('শেয়ার মেসেজ কপি হয়েছে! এখন পেস্ট করুন'); } catch (_) { showToast('কপি করা যায়নি'); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('শেয়ার মেসেজ কপি হয়েছে! এখন বন্ধুদের পাঠান')).catch(fallbackCopy);
+    } else fallbackCopy();
+    SFX.click();
   }
 
   function mulberry32(seed) {
@@ -524,21 +891,18 @@
     'হিমশীতল গহ্বর', 'মহাকাশ আতঙ্ক', 'নীল অতল', 'লাল উপত্যকা', 'কালো বধ্যভূমি', 'শেষ সীমানা'
   ];
 
-  function buildTheme(lvl, rng) {
-    const h = (lvl * 137.508 + Math.floor(rng() * 14)) % 360;
-    const sat = 32 + Math.floor(rng() * 34);
+  function buildTheme(lvl, rng, isBoss) {
+    const h = isBoss ? 0 : (lvl * 137.508 + Math.floor(rng() * 14)) % 360;
+    const sat = isBoss ? 68 : (32 + Math.floor(rng() * 34));
     return {
-      name: BIOME_NAMES[(lvl - 1) % BIOME_NAMES.length],
-      bg1: `hsl(${h}, ${sat}%, ${15 + Math.floor(rng() * 7)}%)`,
-      bg2: `hsl(${(h + 24) % 360}, ${sat + 10}%, ${6 + Math.floor(rng() * 5)}%)`,
-      floor: `hsl(${(h + 185) % 360}, ${28 + Math.floor(rng() * 24)}%, 22%)`,
-      floorTop: `hsl(${(h + 36) % 360}, 74%, 46%)`,
-      player: (lvl % 2 === 0) ? '#fef08a' : '#f8fafc',
-      playerEye: '#090a0f',
+      name: isBoss ? '👑 বস ডেভিলের দুর্গ' : BIOME_NAMES[(lvl - 1) % BIOME_NAMES.length],
+      bg1: isBoss ? '#3b0707' : `hsl(${h}, ${sat}%, ${15 + Math.floor(rng() * 7)}%)`,
+      bg2: isBoss ? '#0e0202' : `hsl(${(h + 24) % 360}, ${sat + 10}%, ${6 + Math.floor(rng() * 5)}%)`,
+      floor: isBoss ? '#451212' : `hsl(${(h + 185) % 360}, ${28 + Math.floor(rng() * 24)}%, 22%)`,
+      floorTop: isBoss ? '#ef4444' : `hsl(${(h + 36) % 360}, 74%, 46%)`,
       door: `hsl(${(h + 50) % 360}, 85%, 88%)`,
       pattern: FLOOR_PATTERNS[(lvl * 3 + Math.floor(rng() * 5)) % FLOOR_PATTERNS.length],
-      scenery: BG_SCENERY[(lvl + Math.floor(rng() * 4)) % BG_SCENERY.length],
-      hue: h
+      scenery: BG_SCENERY[(lvl + Math.floor(rng() * 4)) % BG_SCENERY.length]
     };
   }
 
@@ -592,8 +956,13 @@
     dart() { playTone(980, 260, 0.11, 'square', 0.2); },
     rumble() { playNoise(0.32, 0.28); playTone(80, 32, 0.36, 'sawtooth', 0.24); },
     slam() { playNoise(0.18, 0.32); playTone(95, 28, 0.24, 'sine', 0.4); },
+    eye() { playTone(440, 880, 0.2, 'sine', 0.22); playTone(880, 1320, 0.16, 'triangle', 0.18, 0.12); },
     heartbeat() { playTone(62, 36, 0.14, 'sine', 0.22, 0); playTone(54, 30, 0.12, 'sine', 0.14, 0.17); },
     checkpoint() { playTone(440, 660, 0.12, 'triangle', 0.2, 0); playTone(660, 880, 0.18, 'triangle', 0.22, 0.1); },
+    acid() { playTone(680, 180, 0.22, 'sawtooth', 0.18, 0); },
+    claw() { playTone(140, 420, 0.12, 'square', 0.22, 0); playTone(420, 90, 0.18, 'sawtooth', 0.2, 0.06); },
+    blade() { playTone(320, 85, 0.24, 'sawtooth', 0.24, 0); },
+    shock() { playTone(950, 220, 0.14, 'square', 0.2, 0); playTone(220, 880, 0.12, 'square', 0.18, 0.08); },
     troll() { playTone(520, 260, 0.1, 'square', 0.18); playTone(260, 640, 0.14, 'square', 0.16, 0.08); },
     die() { playNoise(0.28, 0.34); playTone(260, 38, 0.34, 'sawtooth', 0.34); },
     win() {
@@ -686,230 +1055,201 @@
     });
   }
 
-  // ---------- 2D WINDING LABYRINTH GENERATOR WITH 13+ ONE-TIME TRAPS ----------
+  // ---------- 2D WINDING LABYRINTH + BOSS LEVEL GENERATOR ----------
   function generateLevel(lvl) {
     const rng = mulberry32(lvl * 2654435761 + 13579);
-    const theme = buildTheme(lvl, rng);
+    const isBoss = (lvl % 10 === 0);
+    const theme = buildTheme(lvl, rng, isBoss);
     const lowGravity = (lvl % 13 === 0);
-    const diff = Math.min(1, lvl / 150);
+    const diff = Math.min(1, Math.pow(Math.max(0, lvl - 1) / 998, 0.72));
 
-    const platforms = [];
-    const spikes = [];
-    const saws = [];
-    const crushers = [];
-    const springs = [];
-    const lasers = [];
-    const fallBlocks = [];
-    const boulders = [];
-    const darts = [];
-    const baits = [];
-    const fakeDoors = [];
-    const checkpoints = [];
+    const platforms = [], spikes = [], saws = [], crushers = [], springs = [];
+    const lasers = [], fallBlocks = [], boulders = [], darts = [], baits = [], fakeDoors = [], checkpoints = [];
+    const acidDrops = [], claws = [], pendulums = [], mines = [];
 
-    const mkSolid = (x, y, w, h = 42) => ({
-      x, y, w, h, type: 'solid', origX: x, origY: y, vx: 0, vy: 0,
-      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay: 0.16, shake: 0, slideTargetX: x, slideTriggered: false, spent: false
-    });
-    const mkHiddenCollapse = (x, y, w) => ({
-      x, y, w, h: 42, type: 'collapse', origX: x, origY: y, vx: 0, vy: 0,
-      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay: 0.16, shake: 0, slideTargetX: x, slideTriggered: false, spent: false
-    });
-    const mkHiddenSlide = (x, y, w, shiftX) => ({
-      x, y, w, h: 42, type: 'slide_troll', origX: x, origY: y, vx: 0, vy: 0,
-      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay: 0.05, shake: 0, slideTargetX: x + shiftX, slideTriggered: false, spent: false
-    });
-    const mkMovingPlat = (x, y, w, axis, range, speed) => ({
-      x, y, w, h: 32, type: 'moving', origX: x, origY: y, vx: 0, vy: 0,
-      moveAxis: axis, moveRange: range, moveSpeed: speed, movePhase: rng() * Math.PI * 2,
-      triggered: false, delay: 0, shake: 0, slideTargetX: x, slideTriggered: false, spent: false
-    });
+    const mkSolid = (x, y, w, h = 42) => ({ x, y, w, h, type: 'solid', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0, triggered: false, delay: 0.16, shake: 0, slideTargetX: x, slideTriggered: false, spent: false });
+    const mkHiddenCollapse = (x, y, w) => ({ x, y, w, h: 42, type: 'collapse', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0, triggered: false, delay: Math.max(0.08, 0.17 - diff * 0.08), shake: 0, slideTargetX: x, slideTriggered: false, spent: false });
+    const mkHiddenSlide = (x, y, w, shiftX) => ({ x, y, w, h: 42, type: 'slide_troll', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0, triggered: false, delay: 0.05, shake: 0, slideTargetX: x + shiftX, slideTriggered: false, spent: false });
+    const mkMovingPlat = (x, y, w, axis, range, speed) => ({ x, y, w, h: 32, type: 'moving', origX: x, origY: y, vx: 0, vy: 0, moveAxis: axis, moveRange: range, moveSpeed: speed, movePhase: rng() * Math.PI * 2, triggered: false, delay: 0, shake: 0, slideTargetX: x, slideTriggered: false, spent: false });
 
-    // STRICT ONE-TIME TRAP STATES: 'hidden' -> 'active' -> 'spent' (never attacks twice!)
-    const mkSpike = (x, floorY, count, dir = 'up', triggerDist = 92) => ({
-      x, y: dir === 'up' ? floorY - 40 : floorY, w: count * 30, h: 40, count, dir,
-      state: 'hidden', riseProgress: 0, activeTimer: 0, triggerDist
-    });
-    const mkSaw = (x, y, vx, vy, triggerDist = 165) => ({
-      x, y, origX: x, origY: y, vx, vy, r: 24, angle: 0,
-      state: 'hidden', life: 0, triggerDist
-    });
-    const mkCrusher = (x, floorY, triggerDist = 80) => ({
-      x, y: floorY - 290, w: 66, h: 80, origY: floorY - 290, maxY: floorY - 80, vy: 0,
-      state: 'hidden', triggerX: x + 33, triggerY: floorY, triggerDist
-    });
-    const mkBrick = (x, floorY) => ({
-      x, y: floorY - 280, w: 48, h: 48, origY: floorY - 280, maxY: floorY - 48, vy: 0,
-      state: 'hidden', triggerX: x + 24, triggerY: floorY
-    });
-    const mkLaser = (x, floorY) => ({
-      x, yTop: floorY - 190, yBot: floorY, w: 14, state: 'hidden', timer: 0, triggerDist: 115
-    });
-    const mkBoulder = (startX, floorY, dir) => ({
-      x: startX, y: floorY - 26, origX: startX, origY: floorY - 26, r: 26,
-      vx: dir * (310 + diff * 130), state: 'hidden', life: 0, triggerDist: 230
-    });
-    const mkDart = (startX, y, dir) => ({
-      x: startX, y, origX: startX, w: 34, h: 12,
-      vx: dir * (460 + diff * 140), state: 'hidden', life: 0, triggerDist: 210
-    });
-    const mkBait = (x, y) => ({
-      x, y, r: 16, state: 'ready', burstTimer: 0
-    });
-    const mkFakeDoor = (x, floorY) => ({
-      x, y: floorY - 90, w: 60, h: 90, state: 'ready'
-    });
+    const mkSpike = (x, floorY, count, dir = 'up', triggerDist = 92) => ({ x, y: dir === 'up' ? floorY - 40 : floorY, w: count * 30, h: 40, count, dir, state: 'hidden', riseProgress: 0, activeTimer: 0, triggerDist: triggerDist + diff * 18 });
+    const mkSaw = (x, y, vx, vy, triggerDist = 165) => ({ x, y, origX: x, origY: y, vx, vy, r: 24, angle: 0, state: 'hidden', life: 0, triggerDist: triggerDist + diff * 25 });
+    const mkCrusher = (x, floorY, triggerDist = 80) => ({ x, y: floorY - 290, w: 66, h: 80, origY: floorY - 290, maxY: floorY - 80, vy: 0, state: 'hidden', triggerX: x + 33, triggerY: floorY, triggerDist: triggerDist + diff * 14 });
+    const mkBrick = (x, floorY) => ({ x, y: floorY - 280, w: 48, h: 48, origY: floorY - 280, maxY: floorY - 48, vy: 0, state: 'hidden', triggerX: x + 24, triggerY: floorY });
+    const mkLaser = (x, floorY) => ({ x, yTop: floorY - 190, yBot: floorY, w: 14, state: 'hidden', timer: 0, triggerDist: 115 + diff * 20 });
+    const mkBoulder = (startX, floorY, dir) => ({ x: startX, y: floorY - 26, origX: startX, origY: floorY - 26, r: 26, vx: dir * (300 + diff * 220), state: 'hidden', life: 0, triggerDist: 230 + diff * 35 });
+    const mkDart = (startX, y, dir) => ({ x: startX, y, origX: startX, w: 34, h: 12, vx: dir * (440 + diff * 240), state: 'hidden', life: 0, triggerDist: 210 + diff * 30 });
+    const mkAcid = (x, floorY) => ({ x, y: floorY - 250, origY: floorY - 250, floorY, r: 14, vy: 0, state: 'hidden', triggerDist: 92 + diff * 20 });
+    const mkClaw = (x, floorY) => ({ x, y: floorY, floorY, w: 36, h: 68, rise: 0, activeTimer: 0, state: 'hidden', triggerDist: 82 + diff * 18 });
+    const mkPendulum = (pivotX, floorY) => ({ px: pivotX, py: floorY - 205, len: 155, angle: -1.15, targetDir: 1, r: 20, state: 'hidden', activeTimer: 0, triggerDist: 125 + diff * 20 });
+    const mkMine = (x, floorY) => ({ x, y: floorY - 8, floorY, r: 18, blastR: 0, maxBlastR: 72 + diff * 16, state: 'hidden', activeTimer: 0, triggerDist: 78 + diff * 16 });
+    const mkBait = (x, y) => ({ x, y, r: 16, state: 'ready' });
+    const mkFakeDoor = (x, floorY) => ({ x, y: floorY - 90, w: 60, h: 90, state: 'ready' });
     const mkSpring = (x, floorY) => ({ x, y: floorY - 18, w: 54, h: 18, bounce: 0 });
 
-    // Start Position inside a 2D vertical maze space (y can range from 120 up to 780!)
-    let cx = 0;
-    let cy = 460;
-    let minY = cy - 260;
-    let maxY = cy + 260;
-
-    platforms.push(mkSolid(0, cy, 220, 60));
-    cx = 220;
+    let cx = 0, cy = 460, minY = cy - 300, maxY = cy + 300;
+    platforms.push(mkSolid(0, cy, 240, 60));
+    cx = 240;
 
     const segPool = [
       'spike_ambush', 'hidden_collapse', 'shadow_crusher', 'saw_dash',
       'slide_troll', 'laser_snap', 'brick_drop', 'boulder_rush',
       'dart_ambush', 'bait_coin_trap', 'split_maze_branch', 'climb_tower',
-      'deep_valley', 'fake_door_room', 'moving_bridge'
+      'deep_valley', 'fake_door_room', 'moving_bridge',
+      'acid_corridor', 'claw_gauntlet', 'pendulum_hall', 'mine_field',
+      'multi_tier_maze', 'zigzag_shaft', 'dead_end_bait', 'sky_bridge_maze'
     ];
-    const numSegments = 14;
+    const numSegments = isBoss
+      ? Math.round(12 + diff * 6)
+      : Math.round(14 + diff * 10);
+
+    // Progressive checkpoints: 3 early (1-50), 2 mid (51-250), 1 late (251-999)
+    const cpIndices = new Set();
+    if (lvl <= 50) {
+      cpIndices.add(Math.floor(numSegments * 0.25));
+      cpIndices.add(Math.floor(numSegments * 0.52));
+      cpIndices.add(Math.floor(numSegments * 0.76));
+    } else if (lvl <= 250) {
+      cpIndices.add(Math.floor(numSegments * 0.34));
+      cpIndices.add(Math.floor(numSegments * 0.68));
+    } else {
+      cpIndices.add(Math.floor(numSegments * 0.5));
+    }
+
     let lastKind = '';
 
     for (let i = 0; i < numSegments; i++) {
-      // Fair checkpoints every 3-4 rooms
-      if (i === 3 || i === 7 || i === 11) {
+      if (cpIndices.has(i)) {
         platforms.push(mkSolid(cx, cy, 150, 60));
         checkpoints.push({ x: cx + 58, y: cy - 76, w: 32, h: 76, spawnX: cx + 44, spawnY: cy - 64, reached: false });
         cx += 150;
       }
 
       let kind = segPool[Math.floor(rng() * segPool.length)];
-      if (kind === lastKind) kind = segPool[(segPool.indexOf(kind) + 1 + Math.floor(rng() * 5)) % segPool.length];
+      if (kind === lastKind) kind = segPool[(segPool.indexOf(kind) + 1 + Math.floor(rng() * 6)) % segPool.length];
       lastKind = kind;
-
-      const w = 310 + Math.floor(rng() * 110);
+      const w = 315 + Math.floor(rng() * 115);
 
       if (kind === 'climb_tower') {
-        // Go UP zigzag stairs!
-        const steps = 3;
-        const stepW = Math.floor(w / steps);
+        const steps = 3, stepW = Math.floor(w / steps);
         for (let s = 0; s < steps; s++) {
           const nextY = Math.max(170, cy - 68);
           platforms.push(mkSolid(cx, nextY, stepW - 22, 34));
           if (s === 1) spikes.push(mkSpike(cx + 28, nextY, 1, 'up', 84));
           if (s === 2) darts.push(mkDart(cx + stepW + 60, nextY - 34, -1));
-          cx += stepW;
-          cy = nextY;
+          cx += stepW; cy = nextY;
         }
       } else if (kind === 'deep_valley') {
-        // Drop DOWN zigzag ledges!
-        const steps = 3;
-        const stepW = Math.floor(w / steps);
+        const steps = 3, stepW = Math.floor(w / steps);
         for (let s = 0; s < steps; s++) {
           const nextY = Math.min(720, cy + 72);
           platforms.push(mkSolid(cx, nextY, stepW - 18, 36));
           if (s === 1) boulders.push(mkBoulder(cx + stepW - 20, nextY, -1));
           if (s === 2) fallBlocks.push(mkBrick(cx + 30, nextY));
-          cx += stepW;
-          cy = nextY;
+          cx += stepW; cy = nextY;
         }
       } else if (kind === 'split_maze_branch') {
-        // REAL MAZE CHOICE: Upper elevated risky path + Lower path with bait/traps!
-        const upperY = Math.max(170, cy - 110);
-        const lowerY = Math.min(720, cy + 60);
-        platforms.push(mkSolid(cx, cy, 85, 42));
-        springs.push(mkSpring(cx + 18, cy));
-        // Upper path
+        const upperY = Math.max(170, cy - 110), lowerY = Math.min(720, cy + 60);
+        platforms.push(mkSolid(cx, cy, 85, 42)); springs.push(mkSpring(cx + 18, cy));
         platforms.push(mkSolid(cx + 95, upperY, w - 110, 32));
         spikes.push(mkSpike(cx + 180, upperY, 1, 'up', 86));
         darts.push(mkDart(cx + w - 10, upperY - 36, -1));
-        // Lower path (parallel!)
         platforms.push(mkSolid(cx + 85, lowerY, w - 85, 44));
         baits.push(mkBait(cx + 195, lowerY - 40));
         crushers.push(mkCrusher(cx + 250, lowerY, 80));
-        // Merge back to exit height
-        cy = lowerY;
-        cx += w;
+        cy = lowerY; cx += w;
       } else if (kind === 'fake_door_room') {
-        // Dead-end fake glowing door trap + real upper exit!
         const upperY = Math.max(180, cy - 95);
-        platforms.push(mkSolid(cx, cy, w, 46));
-        springs.push(mkSpring(cx + 30, cy));
+        platforms.push(mkSolid(cx, cy, w, 46)); springs.push(mkSpring(cx + 30, cy));
         fakeDoors.push(mkFakeDoor(cx + w - 85, cy));
         platforms.push(mkSolid(cx + 110, upperY, w - 110, 34));
-        cy = upperY;
-        cx += w;
+        cy = upperY; cx += w;
       } else if (kind === 'boulder_rush') {
-        platforms.push(mkSolid(cx, cy, w, 48));
-        boulders.push(mkBoulder(cx + w - 35, cy, -1));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 48)); boulders.push(mkBoulder(cx + w - 35, cy, -1)); cx += w;
       } else if (kind === 'dart_ambush') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        darts.push(mkDart(cx + w - 20, cy - 34, -1));
-        spikes.push(mkSpike(cx + 115, cy, 1, 'up', 88));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); darts.push(mkDart(cx + w - 20, cy - 34, -1)); spikes.push(mkSpike(cx + 115, cy, 1, 'up', 88)); cx += w;
       } else if (kind === 'bait_coin_trap') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        baits.push(mkBait(cx + Math.floor(w * 0.5), cy - 42));
-        crushers.push(mkCrusher(cx + Math.floor(w * 0.72), cy, 80));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); baits.push(mkBait(cx + Math.floor(w * 0.5), cy - 42)); crushers.push(mkCrusher(cx + Math.floor(w * 0.72), cy, 80)); cx += w;
       } else if (kind === 'spike_ambush') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        spikes.push(mkSpike(cx + 80, cy, 1, 'up', 88));
-        spikes.push(mkSpike(cx + 165, cy - 220, 2, 'down', 96));
-        spikes.push(mkSpike(cx + w - 95, cy, 1, 'up', 88));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); spikes.push(mkSpike(cx + 80, cy, 1, 'up', 88)); spikes.push(mkSpike(cx + 165, cy - 220, 2, 'down', 96)); spikes.push(mkSpike(cx + w - 95, cy, 1, 'up', 88)); cx += w;
       } else if (kind === 'hidden_collapse') {
         const cw1 = 115;
-        platforms.push(mkHiddenCollapse(cx, cy, cw1));
-        platforms.push(mkSolid(cx + cw1, cy, 95, 46));
-        platforms.push(mkHiddenCollapse(cx + cw1 + 95, cy, w - cw1 - 95));
-        cx += w;
+        platforms.push(mkHiddenCollapse(cx, cy, cw1)); platforms.push(mkSolid(cx + cw1, cy, 95, 46)); platforms.push(mkHiddenCollapse(cx + cw1 + 95, cy, w - cw1 - 95)); cx += w;
       } else if (kind === 'shadow_crusher') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        crushers.push(mkCrusher(cx + 75, cy, 80));
-        crushers.push(mkCrusher(cx + w - 120, cy, 80));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); crushers.push(mkCrusher(cx + 75, cy, 80)); crushers.push(mkCrusher(cx + w - 120, cy, 80)); cx += w;
       } else if (kind === 'saw_dash') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        // One-shot fast saw rockets toward player ONCE and exits!
-        saws.push(mkSaw(cx + w - 25, cy - 34, -(330 + diff * 120), 0, 175));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); saws.push(mkSaw(cx + w - 25, cy - 34, -(330 + diff * 120), 0, 175)); cx += w;
       } else if (kind === 'slide_troll') {
-        platforms.push(mkSolid(cx, cy, 65, 46));
-        platforms.push(mkHiddenSlide(cx + 65, cy, 130, rng() < 0.5 ? -58 : 58));
-        platforms.push(mkSolid(cx + 195, cy, w - 195, 46));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, 65, 46)); platforms.push(mkHiddenSlide(cx + 65, cy, 130, rng() < 0.5 ? -58 : 58)); platforms.push(mkSolid(cx + 195, cy, w - 195, 46)); cx += w;
       } else if (kind === 'laser_snap') {
-        platforms.push(mkSolid(cx, cy, w, 46));
-        lasers.push(mkLaser(cx + 115, cy));
-        lasers.push(mkLaser(cx + w - 95, cy));
-        cx += w;
+        platforms.push(mkSolid(cx, cy, w, 46)); lasers.push(mkLaser(cx + 115, cy)); lasers.push(mkLaser(cx + w - 95, cy)); cx += w;
       } else if (kind === 'brick_drop') {
+        platforms.push(mkSolid(cx, cy, w, 46)); fallBlocks.push(mkBrick(cx + 80, cy)); fallBlocks.push(mkBrick(cx + 195, cy)); cx += w;
+      } else if (kind === 'acid_corridor') {
         platforms.push(mkSolid(cx, cy, w, 46));
-        fallBlocks.push(mkBrick(cx + 80, cy));
-        fallBlocks.push(mkBrick(cx + 195, cy));
+        acidDrops.push(mkAcid(cx + 95, cy));
+        acidDrops.push(mkAcid(cx + w - 95, cy));
+        if (diff > 0.25) spikes.push(mkSpike(cx + Math.floor(w * 0.5), cy, 1, 'up', 86));
         cx += w;
+      } else if (kind === 'claw_gauntlet') {
+        platforms.push(mkSolid(cx, cy, w, 46));
+        claws.push(mkClaw(cx + 85, cy));
+        claws.push(mkClaw(cx + Math.floor(w * 0.52), cy));
+        if (diff > 0.35) darts.push(mkDart(cx + w - 20, cy - 36, -1));
+        cx += w;
+      } else if (kind === 'pendulum_hall') {
+        platforms.push(mkSolid(cx, cy, w, 46));
+        pendulums.push(mkPendulum(cx + Math.floor(w * 0.45), cy));
+        if (diff > 0.3) pendulums.push(mkPendulum(cx + w - 95, cy));
+        cx += w;
+      } else if (kind === 'mine_field') {
+        platforms.push(mkSolid(cx, cy, w, 46));
+        mines.push(mkMine(cx + 100, cy));
+        mines.push(mkMine(cx + w - 100, cy));
+        if (diff > 0.2) acidDrops.push(mkAcid(cx + Math.floor(w * 0.5), cy));
+        cx += w;
+      } else if (kind === 'multi_tier_maze') {
+        const upY = Math.max(170, cy - 118), lowY = Math.min(720, cy + 58);
+        platforms.push(mkSolid(cx, cy, 80, 42)); springs.push(mkSpring(cx + 14, cy));
+        platforms.push(mkSolid(cx + 96, upY, 120, 32)); pendulums.push(mkPendulum(cx + 156, upY));
+        platforms.push(mkSolid(cx + 240, upY + 38, w - 240, 32));
+        platforms.push(mkSolid(cx + 90, lowY, w - 90, 44));
+        baits.push(mkBait(cx + 190, lowY - 40)); mines.push(mkMine(cx + 245, lowY));
+        cy = lowY; cx += w;
+      } else if (kind === 'zigzag_shaft') {
+        const y1 = Math.max(200, cy - 64), y2 = Math.max(170, y1 - 64), y3 = Math.min(680, y2 + 52);
+        platforms.push(mkSolid(cx, cy, 90, 38));
+        platforms.push(mkSolid(cx + 105, y1, 95, 34)); claws.push(mkClaw(cx + 145, y1));
+        platforms.push(mkSolid(cx + 215, y2, 95, 34)); acidDrops.push(mkAcid(cx + 258, y2));
+        platforms.push(mkSolid(cx + 320, y3, w - 320 + 60, 40));
+        cy = y3; cx += w + 60;
+      } else if (kind === 'dead_end_bait') {
+        const upperY = Math.max(180, cy - 108);
+        platforms.push(mkSolid(cx, cy, w, 46));
+        springs.push(mkSpring(cx + 26, cy));
+        fakeDoors.push(mkFakeDoor(cx + w - 82, cy));
+        mines.push(mkMine(cx + w - 150, cy));
+        platforms.push(mkSolid(cx + 102, upperY, w - 102, 34));
+        claws.push(mkClaw(cx + Math.floor(w * 0.62), upperY));
+        cy = upperY; cx += w;
+      } else if (kind === 'sky_bridge_maze') {
+        const skyY = Math.max(180, cy - 58);
+        platforms.push(mkSolid(cx, skyY, 75, 34));
+        platforms.push(mkHiddenCollapse(cx + 110, skyY, 88));
+        platforms.push(mkSolid(cx + 230, skyY, 85, 34)); acidDrops.push(mkAcid(cx + 272, skyY));
+        platforms.push(mkSolid(cx + 350, cy, 70, 40));
+        cx += 420;
       } else {
-        // moving_bridge
         platforms.push(mkSolid(cx, cy, 48, 44));
         const axis = rng() < 0.6 ? 'x' : 'y';
-        platforms.push(mkMovingPlat(cx + 115, axis === 'y' ? cy - 22 : cy, 98, axis, 48, 1.85 + diff * 0.85));
-        platforms.push(mkSolid(cx + 265, cy, w - 265, 46));
-        cx += w;
+        platforms.push(mkMovingPlat(cx + 115, axis === 'y' ? cy - 22 : cy, 98, axis, 48, 1.85 + diff * 1.4));
+        platforms.push(mkSolid(cx + 265, cy, w - 265, 46)); cx += w;
       }
 
       if (cy - 260 < minY) minY = cy - 260;
       if (cy + 260 > maxY) maxY = cy + 260;
     }
 
-    // Final Goal Platform
     const goalW = 300;
     platforms.push(mkSolid(cx, cy, goalW, 60));
     spikes.push(mkSpike(cx + 75, cy, 1, 'up', 85));
@@ -917,27 +1257,23 @@
     const worldW = cx + goalW;
     const door = { x: cx + 185, y: cy - 96, w: 64, h: 96, origX: cx + 185, trolled: false, trollTargetX: cx + 185 };
 
-    // Background scenery across 2D labyrinth
     const props = [];
     for (let x = 0; x < worldW; x += 200) {
-      props.push({
-        x: x + Math.floor(rng() * 140),
-        y: minY + Math.floor(rng() * (maxY - minY)),
-        w: Math.floor(70 + rng() * 120),
-        h: Math.floor(110 + rng() * 180)
-      });
+      props.push({ x: x + Math.floor(rng() * 140), y: minY + Math.floor(rng() * (maxY - minY)), w: Math.floor(70 + rng() * 120), h: Math.floor(110 + rng() * 180) });
     }
 
     return {
-      level: lvl, theme, worldW, minY, maxY, lowGravity,
+      level: lvl, theme, worldW, minY, maxY, lowGravity, isBoss,
       spawn: { x: 48, y: 396 },
-      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, door, props
+      bossWall: isBoss ? { x: -260, speed: 120 + diff * 72 } : null,
+      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, acidDrops, claws, pendulums, mines, door, props
     };
   }
 
   // ---------- GAME STATE ----------
   let currentLevel = saved.currentLevel;
   let deaths = saved.deaths;
+  let levelDeaths = 0;
   let levelData = null;
   let gameStarted = false;
   let state = 'play';
@@ -948,21 +1284,22 @@
   let cameraX = 0, cameraY = 0;
   let heartbeatTimer = 0, tensionLevel = 0.2;
   let activeSpawn = { x: 48, y: 396 };
+  let roastText = '', roastTimer = 0;
+  let spyEyeTimer = 0;
+  let playingDaily = false;
 
-  const player = {
-    x: 48, y: 396, w: 40, h: 54,
-    vx: 0, vy: 0, onGround: false, facing: 1,
-    scaleX: 1, scaleY: 1, runCycle: 0
-  };
+  const player = { x: 48, y: 396, w: 40, h: 54, vx: 0, vy: 0, onGround: false, facing: 1, scaleX: 1, scaleY: 1, runCycle: 0 };
   const keys = { left: false, right: false, jump: false, jumpPressed: false };
 
-  function loadLevel(lvl) {
+  function loadLevel(lvl, isDaily = false) {
+    playingDaily = isDaily;
     currentLevel = Math.max(1, Math.min(TOTAL_LEVELS, lvl));
-    saved.currentLevel = currentLevel;
+    if (!isDaily) saved.currentLevel = currentLevel;
     persistSave();
     levelData = generateLevel(currentLevel);
     activeSpawn = { ...levelData.spawn };
-    levelTime = 0;
+    levelTime = 0; levelDeaths = 0; spyEyeTimer = 0;
+    winOverlay.classList.add('hidden');
     resetAttempt(false);
     updateHUD();
   }
@@ -980,12 +1317,15 @@
     levelData.lasers.forEach(lz => { lz.state = 'hidden'; lz.timer = 0; });
     levelData.boulders.forEach(b => { b.x = b.origX; b.y = b.origY; b.state = 'hidden'; b.life = 0; });
     levelData.darts.forEach(dt => { dt.x = dt.origX; dt.state = 'hidden'; dt.life = 0; });
-    levelData.baits.forEach(bt => { bt.state = 'ready'; bt.burstTimer = 0; });
+    levelData.baits.forEach(bt => { bt.state = 'ready'; });
     levelData.fakeDoors.forEach(fd => { fd.state = 'ready'; });
+    levelData.acidDrops.forEach(ad => { ad.y = ad.origY; ad.vy = 0; ad.state = 'hidden'; });
+    levelData.claws.forEach(cl => { cl.rise = 0; cl.activeTimer = 0; cl.state = 'hidden'; });
+    levelData.pendulums.forEach(pn => { pn.angle = -1.15; pn.activeTimer = 0; pn.state = 'hidden'; });
+    levelData.mines.forEach(mn => { mn.blastR = 0; mn.activeTimer = 0; mn.state = 'hidden'; });
     levelData.springs.forEach(sp => { sp.bounce = 0; });
-    levelData.door.x = levelData.door.origX;
-    levelData.door.trolled = false;
-    levelData.door.trollTargetX = levelData.door.origX;
+    levelData.door.x = levelData.door.origX; levelData.door.trolled = false; levelData.door.trollTargetX = levelData.door.origX;
+    if (levelData.bossWall) levelData.bossWall.x = activeSpawn.x - 320;
 
     player.x = activeSpawn.x; player.y = activeSpawn.y;
     player.vx = 0; player.vy = 0; player.onGround = false; player.facing = 1;
@@ -998,15 +1338,28 @@
   }
 
   function updateHUD() {
-    levelPill.textContent = `লেভেল ${currentLevel} / ${TOTAL_LEVELS}`;
+    levelPill.textContent = playingDaily ? `🔥 ডেইলি #${currentLevel}` : `লেভেল ${currentLevel} / ${TOTAL_LEVELS}`;
+    bossPill.classList.toggle('visible', !!(levelData && levelData.isBoss));
+    coinPill.textContent = `🪙 ${saved.coins}`;
     deathPill.textContent = `💀 ${deaths}`;
-    timerPill.textContent = formatTime(levelTime);
+    eyeCountEl.textContent = String(saved.spyEyes);
     if (levelData) {
       const pct = Math.max(0, Math.min(100, Math.round((player.x / Math.max(1, levelData.door.origX)) * 100)));
       progressPill.textContent = `${pct}%`;
-      if (levelData.lowGravity) { twistPill.textContent = '⚠️ কম গ্র্যাভিটি'; twistPill.classList.add('visible'); }
-      else twistPill.classList.remove('visible');
     }
+    spyEyeBtn.classList.toggle('eye-active', spyEyeTimer > 0);
+  }
+
+  function activateSpyEye() {
+    if (state !== 'play' || !gameStarted) return;
+    if (spyEyeTimer > 0) { showToast('চোখ ইতিমধ্যে চালু আছে!'); return; }
+    if (saved.spyEyes <= 0) { showToast('Spy Eye শেষ! শপ থেকে কয়েন দিয়ে কিনুন'); openShop('skins'); return; }
+    saved.spyEyes -= 1;
+    spyEyeTimer = 3.0;
+    persistSave();
+    updateHUD();
+    SFX.eye();
+    showToast('👁 ৩ সেকেন্ডের জন্য সব লুকানো ট্রাপ দৃশ্যমান!');
   }
 
   function spawnParticles(x, y, color, count = 16, speed = 260) {
@@ -1015,24 +1368,51 @@
       particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 70, size: 5 + Math.random() * 6, color, life: 0.45 + Math.random() * 0.4, maxLife: 0.85 });
     }
   }
-
   function triggerShake(mag = 10, dur = 0.24) { shakeMag = Math.max(shakeMag, mag); shakeTime = Math.max(shakeTime, dur); }
   function triggerJumpScare(intensity = 0.4) { redScareAlpha = Math.max(redScareAlpha, intensity); tensionLevel = Math.min(1, tensionLevel + 0.55); }
 
   function killPlayer() {
     if (state !== 'play') return;
-    state = 'dead'; stateTimer = 0.55; deaths++; saved.deaths = deaths; persistSave(); updateHUD();
+    state = 'dead'; stateTimer = 0.95;
+    deaths++; levelDeaths++; saved.deaths = deaths;
+    roastText = ROAST_MESSAGES[Math.floor(Math.random() * ROAST_MESSAGES.length)];
+    roastTimer = 0.95;
+    if (deaths >= 1) unlockAch('first_die');
+    if (deaths >= 10) unlockAch('die_10');
+    persistSave(); updateHUD();
     SFX.die(); triggerShake(14, 0.34); triggerJumpScare(0.62);
-    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, levelData.theme.player, 26, 340);
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, getCurrentSkin().body, 26, 340);
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 18, 280);
   }
 
   function winLevel() {
     if (state !== 'play') return;
-    state = 'win'; stateTimer = 1.05; saved.cleared[currentLevel] = true; persistSave();
-    SFX.win();
+    state = 'win';
+    saved.cleared[currentLevel] = true;
+
+    let earned = 35 + Math.floor(currentLevel / 100) * 10;
+    if (levelData.isBoss) { earned += 100; unlockAch('boss_kill'); }
+    if (levelDeaths === 0) { earned += 25; unlockAch('flawless'); }
+    if (playingDaily && saved.lastDailyDone !== getTodayKey()) {
+      earned += 120;
+      saved.spyEyes += 1;
+      saved.streak += 1;
+      saved.lastDailyDone = getTodayKey();
+    }
+    saved.coins += earned;
+
+    const clearedCount = Object.keys(saved.cleared).length;
+    if (clearedCount >= 1) unlockAch('win_1');
+    if (clearedCount >= 5) unlockAch('win_5');
+    if (saved.coins >= 100) unlockAch('coins_100');
+
+    persistSave(); updateHUD(); SFX.win();
     spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#facc15', 28, 290);
     spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#22c55e', 20, 240);
+
+    winTitle.textContent = levelData.isBoss ? `👑 বস লেভেল ${currentLevel} জয়!` : `লেভেল ${currentLevel} ক্লিয়ার! 🎉`;
+    winSub.textContent = `🪙 +${earned} কয়েন • সময়: ${formatTime(levelTime)} • মৃত্যু: ${levelDeaths} বার • র‍্যাংক: ${getRankTitle()}`;
+    winOverlay.classList.remove('hidden');
   }
 
   function rectsOverlap(a, b) {
@@ -1040,13 +1420,17 @@
   }
 
   // ---------- PHYSICS UPDATE ----------
-  let lastHudSec = -1;
   function update(dt) {
     if (!levelData) return;
     if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
     if (shakeTime <= 0) shakeMag = 0;
     if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.6);
     if (redScareAlpha > 0) redScareAlpha = Math.max(0, redScareAlpha - dt * 1.9);
+    if (roastTimer > 0) roastTimer = Math.max(0, roastTimer - dt);
+    if (spyEyeTimer > 0) {
+      spyEyeTimer = Math.max(0, spyEyeTimer - dt);
+      if (spyEyeTimer === 0) updateHUD();
+    }
     tensionLevel = Math.max(0.18, tensionLevel - dt * 0.25);
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -1055,30 +1439,26 @@
       p.vy += 680 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     }
 
-    if (!gameStarted) return;
+    if (!gameStarted || state === 'win') return;
 
     heartbeatTimer -= dt;
     if (heartbeatTimer <= 0 && state === 'play') {
       SFX.heartbeat(); heartbeatTimer = 1.15 - tensionLevel * 0.6;
     }
 
-    if (state === 'play') {
-      levelTime += dt; attemptTime += dt;
-      const curSec = Math.floor(levelTime);
-      if (curSec !== lastHudSec) { lastHudSec = curSec; updateHUD(); }
-    }
-
     if (state === 'dead') { stateTimer -= dt; if (stateTimer <= 0) resetAttempt(false); return; }
-    if (state === 'win') {
-      stateTimer -= dt;
-      if (stateTimer <= 0) {
-        if (currentLevel < TOTAL_LEVELS) loadLevel(currentLevel + 1);
-        else { showToast('অভিনন্দন! আপনি ৯৯৯টি লেভেলই শেষ করেছেন! 🎉'); loadLevel(1); }
-      }
-      return;
+
+    levelTime += dt; attemptTime += dt;
+    const pct = Math.max(0, Math.min(100, Math.round((player.x / Math.max(1, levelData.door.origX)) * 100)));
+    progressPill.textContent = `${pct}%`;
+
+    // Boss chasing Shadow Devil Wall
+    if (levelData.bossWall) {
+      levelData.bossWall.x += levelData.bossWall.speed * dt;
+      if (player.x < levelData.bossWall.x + 28) { killPlayer(); return; }
+      if (player.x - levelData.bossWall.x < 180) tensionLevel = Math.max(tensionLevel, 0.9);
     }
 
-    // Dynamic platforms
     let standingPlat = null;
     for (const p of levelData.platforms) {
       if (p.type === 'moving') {
@@ -1091,17 +1471,14 @@
           p.slideTriggered = true; SFX.troll(); triggerJumpScare(0.32);
         }
         if (p.slideTriggered) {
-          const ox = p.x;
-          p.x += (p.slideTargetX - p.x) * Math.min(1, dt * 11);
-          p.vx = p.x - ox;
+          const ox = p.x; p.x += (p.slideTargetX - p.x) * Math.min(1, dt * 11); p.vx = p.x - ox;
           if (Math.abs(p.slideTargetX - p.x) < 1) { p.x = p.slideTargetX; p.vx = 0; p.spent = true; }
         }
       }
     }
 
-    // Player movement
     const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    const maxSpeed = 300, accel = player.onGround ? 2600 : 1850, friction = player.onGround ? 2200 : 450;
+    const maxSpeed = 305, accel = player.onGround ? 2600 : 1850, friction = player.onGround ? 2200 : 450;
     if (moveDir !== 0) {
       player.vx += moveDir * accel * dt;
       player.vx = Math.max(-maxSpeed, Math.min(maxSpeed, player.vx));
@@ -1115,14 +1492,12 @@
     const gravity = levelData.lowGravity ? 860 : 1550;
     const jumpVel = levelData.lowGravity ? -515 : -625;
     if (keys.jumpPressed && player.onGround) {
-      player.vy = jumpVel; player.onGround = false;
-      player.scaleX = 0.78; player.scaleY = 1.24; SFX.jump();
+      player.vy = jumpVel; player.onGround = false; player.scaleX = 0.78; player.scaleY = 1.24; SFX.jump();
       spawnParticles(player.x + player.w / 2, player.y + player.h, levelData.theme.floorTop, 6, 120);
     }
     keys.jumpPressed = false;
     player.vy = Math.min(920, player.vy + gravity * dt);
 
-    // Horizontal
     player.x += player.vx * dt;
     if (player.x < 4) { player.x = 4; player.vx = 0; }
     if (player.x + player.w > levelData.worldW - 4) { player.x = levelData.worldW - 4 - player.w; player.vx = 0; }
@@ -1135,7 +1510,6 @@
       }
     }
 
-    // Vertical
     const wasOnGround = player.onGround;
     player.onGround = false;
     player.y += player.vy * dt;
@@ -1149,9 +1523,7 @@
           if (p.type === 'collapse' && !p.triggered) {
             p.triggered = true; p.fallTimer = p.delay; SFX.ambush(); triggerShake(7, 0.16); triggerJumpScare(0.32);
           }
-        } else if (player.vy < 0) {
-          player.y = p.y + p.h; player.vy = 0;
-        }
+        } else if (player.vy < 0) { player.y = p.y + p.h; player.vy = 0; }
       }
     }
 
@@ -1163,13 +1535,11 @@
     player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
     player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
 
-    // 2D Labyrinth Camera Tracking (follows BOTH X and Y smoothly!)
     const targetCamX = Math.max(0, Math.min(levelData.worldW - CANVAS_W, player.x - 240));
     const targetCamY = player.y - CANVAS_H * 0.56;
     cameraX += (targetCamX - cameraX) * Math.min(1, dt * 8.5);
     cameraY += (targetCamY - cameraY) * Math.min(1, dt * 6.5);
 
-    // Collapsing floors drop ONCE and stay gone
     for (const p of levelData.platforms) {
       if (p.type === 'collapse' && p.triggered && !p.spent) {
         if (p.fallTimer > 0) { p.fallTimer -= dt; p.shake = Math.sin(performance.now() * 0.14) * 5; }
@@ -1177,7 +1547,6 @@
       }
     }
 
-    // Checkpoints
     for (const cp of levelData.checkpoints) {
       if (!cp.reached && rectsOverlap(player, cp)) {
         cp.reached = true; activeSpawn = { x: cp.spawnX, y: cp.spawnY };
@@ -1186,12 +1555,10 @@
       }
     }
 
-    // Springs
     for (const sp of levelData.springs) {
       if (sp.bounce > 0) sp.bounce = Math.max(0, sp.bounce - dt * 5);
       if (rectsOverlap(player, sp) && player.vy >= 0) {
-        player.vy = -790; player.onGround = false; sp.bounce = 1;
-        player.scaleX = 0.72; player.scaleY = 1.32; SFX.spring();
+        player.vy = -790; player.onGround = false; sp.bounce = 1; player.scaleX = 0.72; player.scaleY = 1.32; SFX.spring();
         spawnParticles(sp.x + sp.w / 2, sp.y, '#facc15', 10, 180);
       }
     }
@@ -1199,29 +1566,24 @@
     const pxCenter = player.x + player.w / 2;
     const pyCenter = player.y + player.h / 2;
 
-    // --- ALL TRAPS BELOW ATTACK STRICTLY ONCE ('hidden' -> 'active' -> 'spent') ---
-
-    // 1. Spikes (Pop up ONCE, stay active for 0.85s, then retract & become harmless 'spent'!)
+    // ALL ONE-TIME TRAPS
     for (const s of levelData.spikes) {
       if (s.state === 'hidden') {
         if (Math.abs(pxCenter - (s.x + s.w / 2)) < s.triggerDist && Math.abs(pyCenter - s.y) < 160) {
           s.state = 'active'; s.activeTimer = 0.85; SFX.ambush(); triggerJumpScare(0.32); triggerShake(5, 0.12);
         }
       } else if (s.state === 'active') {
-        s.riseProgress = Math.min(1, s.riseProgress + dt * 20);
-        s.activeTimer -= dt;
+        s.riseProgress = Math.min(1, s.riseProgress + dt * 20); s.activeTimer -= dt;
         const hb = s.dir === 'up'
           ? { x: s.x + 6, y: s.y + (1 - s.riseProgress) * s.h + 8, w: s.w - 12, h: s.h - 8 }
           : { x: s.x + 6, y: s.y, w: s.w - 12, h: s.h * s.riseProgress - 6 };
         if (s.riseProgress > 0.35 && rectsOverlap(player, hb)) { killPlayer(); return; }
         if (s.activeTimer <= 0) s.state = 'retracting';
       } else if (s.state === 'retracting') {
-        s.riseProgress = Math.max(0, s.riseProgress - dt * 5);
-        if (s.riseProgress <= 0) s.state = 'spent';
+        s.riseProgress = Math.max(0, s.riseProgress - dt * 5); if (s.riseProgress <= 0) s.state = 'spent';
       }
     }
 
-    // 2. Saws (Dash across ONCE, then vanish harmlessly 'spent'!)
     for (const saw of levelData.saws) {
       if (saw.state === 'hidden') {
         if (Math.abs(pxCenter - saw.origX) < saw.triggerDist && Math.abs(pyCenter - saw.origY) < 120) {
@@ -1235,7 +1597,6 @@
       }
     }
 
-    // 3. Lasers (Fire ONCE for 0.9s, then burn out permanently 'spent'!)
     for (const lz of levelData.lasers) {
       if (lz.state === 'hidden') {
         if (Math.abs(pxCenter - (lz.x + lz.w / 2)) < lz.triggerDist && Math.abs(pyCenter - (lz.yBot - 60)) < 140) {
@@ -1248,12 +1609,9 @@
       }
     }
 
-    // 4. Falling Bricks (Drop ONCE, slam & become harmless 'spent' rubble!)
     for (const fb of levelData.fallBlocks) {
       if (fb.state === 'hidden') {
-        if (Math.abs(pxCenter - fb.triggerX) < 68 && Math.abs(pyCenter - fb.maxY) < 140) {
-          fb.state = 'active'; SFX.ambush(); triggerJumpScare(0.3);
-        }
+        if (Math.abs(pxCenter - fb.triggerX) < 68 && Math.abs(pyCenter - fb.maxY) < 140) { fb.state = 'active'; SFX.ambush(); triggerJumpScare(0.3); }
       } else if (fb.state === 'active') {
         fb.vy += 2900 * dt; fb.y += fb.vy * dt;
         if (rectsOverlap(player, { x: fb.x + 4, y: fb.y + 4, w: fb.w - 8, h: fb.h - 4 })) { killPlayer(); return; }
@@ -1261,12 +1619,9 @@
       }
     }
 
-    // 5. Shadow Crushers (Slam ONCE, then stay locked harmlessly 'spent'!)
     for (const c of levelData.crushers) {
       if (c.state === 'hidden') {
-        if (Math.abs(pxCenter - c.triggerX) < c.triggerDist && Math.abs(pyCenter - c.triggerY) < 150) {
-          c.state = 'active'; SFX.ambush(); triggerJumpScare(0.38);
-        }
+        if (Math.abs(pxCenter - c.triggerX) < c.triggerDist && Math.abs(pyCenter - c.triggerY) < 150) { c.state = 'active'; SFX.ambush(); triggerJumpScare(0.38); }
       } else if (c.state === 'active') {
         c.vy += 3200 * dt; c.y += c.vy * dt;
         if (rectsOverlap(player, { x: c.x + 6, y: c.y + 4, w: c.w - 12, h: c.h - 2 })) { killPlayer(); return; }
@@ -1274,12 +1629,9 @@
       }
     }
 
-    // 6. Rolling Boulders (Rumble across ONCE, then crumble 'spent'!)
     for (const b of levelData.boulders) {
       if (b.state === 'hidden') {
-        if (Math.abs(pxCenter - b.origX) < b.triggerDist && Math.abs(pyCenter - b.origY) < 110) {
-          b.state = 'active'; b.life = 1.8; SFX.rumble(); triggerJumpScare(0.35); triggerShake(7, 0.2);
-        }
+        if (Math.abs(pxCenter - b.origX) < b.triggerDist && Math.abs(pyCenter - b.origY) < 110) { b.state = 'active'; b.life = 1.8; SFX.rumble(); triggerJumpScare(0.35); triggerShake(7, 0.2); }
       } else if (b.state === 'active') {
         b.x += b.vx * dt; b.life -= dt;
         const dx = pxCenter - b.x, dy = pyCenter - b.y;
@@ -1288,12 +1640,9 @@
       }
     }
 
-    // 7. Hidden Poison Dart Turrets (Shoot ONE bolt horizontally, then 'spent'!)
     for (const dtBolt of levelData.darts) {
       if (dtBolt.state === 'hidden') {
-        if (Math.abs(pxCenter - dtBolt.origX) < dtBolt.triggerDist && Math.abs(pyCenter - dtBolt.y) < 100) {
-          dtBolt.state = 'active'; dtBolt.life = 1.3; SFX.dart(); triggerJumpScare(0.28);
-        }
+        if (Math.abs(pxCenter - dtBolt.origX) < dtBolt.triggerDist && Math.abs(pyCenter - dtBolt.y) < 100) { dtBolt.state = 'active'; dtBolt.life = 1.3; SFX.dart(); triggerJumpScare(0.28); }
       } else if (dtBolt.state === 'active') {
         dtBolt.x += dtBolt.vx * dt; dtBolt.life -= dt;
         if (rectsOverlap(player, { x: dtBolt.x, y: dtBolt.y, w: dtBolt.w, h: dtBolt.h })) { killPlayer(); return; }
@@ -1301,20 +1650,72 @@
       }
     }
 
-    // 8. Fake Golden Coin Baits (Explodes ONCE if player greedily grabs it!)
     for (const bt of levelData.baits) {
       if (bt.state === 'ready') {
         const dx = pxCenter - bt.x, dy = pyCenter - bt.y;
         if (dx * dx + dy * dy < (bt.r + 22) * (bt.r + 22)) {
           bt.state = 'spent'; SFX.ambush(); triggerJumpScare(0.45); triggerShake(10, 0.25);
-          spawnParticles(bt.x, bt.y, '#ef4444', 22, 260);
-          spawnParticles(bt.x, bt.y, '#facc15', 14, 220);
+          spawnParticles(bt.x, bt.y, '#ef4444', 22, 260); spawnParticles(bt.x, bt.y, '#facc15', 14, 220);
           showToast('😈 ওটা ফাঁদ ছিল!');
         }
       }
     }
 
-    // 9. Fake Troll Door (Shatters into particles ONCE when touched!)
+    for (const ad of levelData.acidDrops) {
+      if (ad.state === 'hidden') {
+        if (Math.abs(pxCenter - ad.x) < ad.triggerDist && Math.abs(pyCenter - ad.floorY) < 150) {
+          ad.state = 'active'; ad.vy = 180; SFX.acid(); triggerJumpScare(0.32);
+        }
+      } else if (ad.state === 'active') {
+        ad.vy += 1750 * dt; ad.y += ad.vy * dt;
+        const dx = pxCenter - ad.x, dy = pyCenter - ad.y;
+        if (dx * dx + dy * dy < (ad.r + 14) * (ad.r + 14)) { killPlayer(); return; }
+        if (ad.y >= ad.floorY - 6) { ad.state = 'spent'; spawnParticles(ad.x, ad.floorY - 6, '#84cc16', 16, 180); }
+      }
+    }
+
+    for (const cl of levelData.claws) {
+      if (cl.state === 'hidden') {
+        if (Math.abs(pxCenter - (cl.x + cl.w / 2)) < cl.triggerDist && Math.abs(pyCenter - cl.floorY) < 110) {
+          cl.state = 'active'; cl.activeTimer = 0.72; SFX.claw(); triggerJumpScare(0.38); triggerShake(6, 0.14);
+        }
+      } else if (cl.state === 'active') {
+        cl.rise = Math.min(1, cl.rise + dt * 16); cl.activeTimer -= dt;
+        if (cl.rise > 0.3 && rectsOverlap(player, { x: cl.x + 5, y: cl.floorY - cl.h * cl.rise, w: cl.w - 10, h: cl.h * cl.rise })) { killPlayer(); return; }
+        if (cl.activeTimer <= 0) cl.state = 'retracting';
+      } else if (cl.state === 'retracting') {
+        cl.rise = Math.max(0, cl.rise - dt * 5); if (cl.rise <= 0) cl.state = 'spent';
+      }
+    }
+
+    for (const pn of levelData.pendulums) {
+      if (pn.state === 'hidden') {
+        if (Math.abs(pxCenter - pn.px) < pn.triggerDist && Math.abs(pyCenter - (pn.py + pn.len)) < 150) {
+          pn.state = 'active'; pn.activeTimer = 0.72; SFX.blade(); triggerJumpScare(0.36);
+        }
+      } else if (pn.state === 'active') {
+        pn.angle += 3.6 * dt; pn.activeTimer -= dt;
+        const bx = pn.px + Math.sin(pn.angle) * pn.len;
+        const by = pn.py + Math.cos(pn.angle) * pn.len;
+        const dx = pxCenter - bx, dy = pyCenter - by;
+        if (dx * dx + dy * dy < (pn.r + 13) * (pn.r + 13)) { killPlayer(); return; }
+        if (pn.activeTimer <= 0 || pn.angle > 1.25) { pn.state = 'spent'; spawnParticles(bx, by, '#e5e7eb', 10, 140); }
+      }
+    }
+
+    for (const mn of levelData.mines) {
+      if (mn.state === 'hidden') {
+        if (Math.abs(pxCenter - mn.x) < mn.triggerDist && Math.abs(pyCenter - mn.floorY) < 95) {
+          mn.state = 'active'; mn.activeTimer = 0.42; SFX.shock(); triggerJumpScare(0.42); triggerShake(8, 0.16);
+        }
+      } else if (mn.state === 'active') {
+        mn.blastR = Math.min(mn.maxBlastR, mn.blastR + 260 * dt); mn.activeTimer -= dt;
+        const dx = pxCenter - mn.x, dy = pyCenter - mn.y;
+        if (dx * dx + dy * dy < (mn.blastR + 10) * (mn.blastR + 10) && mn.blastR > 18) { killPlayer(); return; }
+        if (mn.activeTimer <= 0) { mn.state = 'spent'; spawnParticles(mn.x, mn.y, '#38bdf8', 18, 220); }
+      }
+    }
+
     for (const fd of levelData.fakeDoors) {
       if (fd.state === 'ready' && rectsOverlap(player, fd)) {
         fd.state = 'spent'; SFX.troll(); triggerJumpScare(0.42); triggerShake(9, 0.22);
@@ -1323,7 +1724,6 @@
       }
     }
 
-    // 10. Real Door Troll (shifts ONCE)
     const d = levelData.door;
     if (!d.trolled && Math.abs(pxCenter - (d.x + d.w / 2)) < 90 && Math.abs(player.y - d.y) < 110) {
       d.trolled = true; d.trollTargetX = Math.min(levelData.worldW - d.w - 14, d.x + 42);
@@ -1368,7 +1768,8 @@
         for (let x = px + 14; x < px + p.w; x += 22) { ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill(); }
       }
     }
-    ctx.fillStyle = p.type === 'moving' ? '#38bdf8' : t.floorTop;
+    // Spy Eye hints hidden collapsing/sliding floors in glowing cyan!
+    ctx.fillStyle = (p.type === 'moving') ? '#38bdf8' : (spyEyeTimer > 0 && (p.type === 'collapse' || p.type === 'slide_troll') ? '#ef4444' : t.floorTop);
     ctx.fillRect(px, p.y, p.w, 11);
     ctx.restore();
   }
@@ -1376,6 +1777,7 @@
   function render() {
     if (!levelData) return;
     const t = levelData.theme;
+    const skin = getCurrentSkin();
 
     ctx.save();
     if (shakeTime > 0) {
@@ -1387,21 +1789,17 @@
     grad.addColorStop(0, t.bg1); grad.addColorStop(1, t.bg2);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    // 2D World Camera Transform
     ctx.save();
     ctx.translate(-cameraX, -cameraY);
 
-    // Subtle scenery
     ctx.fillStyle = 'rgba(255,255,255,0.04)';
     for (const pr of levelData.props) {
       if (pr.x + pr.w < cameraX - 80 || pr.x - pr.w > cameraX + CANVAS_W + 80) continue;
       ctx.fillRect(pr.x, pr.y, 28, pr.h);
     }
 
-    // Platforms
     for (const p of levelData.platforms) drawFloorPattern(p, t);
 
-    // Checkpoints
     for (const cp of levelData.checkpoints) {
       if (cp.x < cameraX - 60 || cp.x > cameraX + CANVAS_W + 60) continue;
       ctx.fillStyle = '#e5e7eb'; ctx.fillRect(cp.x + 12, cp.y, 6, cp.h);
@@ -1409,36 +1807,38 @@
       ctx.beginPath(); ctx.moveTo(cp.x + 18, cp.y + 4); ctx.lineTo(cp.x + 48, cp.y + 18); ctx.lineTo(cp.x + 18, cp.y + 32); ctx.closePath(); ctx.fill();
     }
 
-    // Springs
     for (const sp of levelData.springs) {
       const squash = sp.bounce * 10;
       ctx.fillStyle = '#374151'; ctx.fillRect(sp.x + 8, sp.y + 8 - squash, sp.w - 16, 10 + squash);
       ctx.fillStyle = '#facc15'; ctx.fillRect(sp.x, sp.y - squash, sp.w, 8);
     }
 
-    // Fake Coins (Bait)
     for (const bt of levelData.baits) {
       if (bt.state !== 'ready') continue;
       const pulse = Math.sin(performance.now() * 0.008) * 3;
-      ctx.save(); ctx.fillStyle = '#facc15';
+      ctx.save(); ctx.fillStyle = spyEyeTimer > 0 ? '#ef4444' : '#facc15';
       ctx.beginPath(); ctx.arc(bt.x, bt.y + pulse, bt.r, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = '#92400e'; ctx.font = '800 16px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('★', bt.x, bt.y + pulse + 6); ctx.restore();
+      ctx.fillStyle = spyEyeTimer > 0 ? '#fff' : '#92400e';
+      ctx.font = '800 16px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(spyEyeTimer > 0 ? '!' : '★', bt.x, bt.y + pulse + 6); ctx.restore();
     }
 
-    // Fake Doors (look almost identical to real door!)
     for (const fd of levelData.fakeDoors) {
       if (fd.state !== 'ready') continue;
       ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(fd.x - 4, fd.y - 4, fd.w + 8, fd.h + 4);
-      ctx.fillStyle = t.door; ctx.beginPath(); ctx.roundRect(fd.x, fd.y, fd.w, fd.h, [12, 12, 0, 0]); ctx.fill();
+      ctx.fillStyle = spyEyeTimer > 0 ? '#ef4444' : t.door;
+      ctx.beginPath(); ctx.roundRect(fd.x, fd.y, fd.w, fd.h, [12, 12, 0, 0]); ctx.fill();
       ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(fd.x + fd.w - 12, fd.y + fd.h * 0.56, 4.5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Active Spikes (hidden when state==='hidden' or 'spent')
+    // Spikes (revealed by ambush OR dimly by Spy Eye!)
     for (const s of levelData.spikes) {
-      if (s.state === 'hidden' || s.state === 'spent' || s.riseProgress <= 0.02) continue;
-      const sw = s.w / s.count, h = s.h * s.riseProgress;
+      const ghost = (spyEyeTimer > 0 && s.state === 'hidden');
+      if (!ghost && (s.state === 'hidden' || s.state === 'spent' || s.riseProgress <= 0.02)) continue;
+      ctx.save();
+      if (ghost) ctx.globalAlpha = 0.42;
+      const sw = s.w / s.count, h = ghost ? s.h : s.h * s.riseProgress;
       ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
       for (let i = 0; i < s.count; i++) {
         const bx = s.x + i * sw;
@@ -1447,29 +1847,35 @@
         else { ctx.moveTo(bx, s.y); ctx.lineTo(bx + sw / 2, s.y + h); ctx.lineTo(bx + sw, s.y); }
         ctx.closePath(); ctx.fill(); ctx.stroke();
       }
+      ctx.restore();
     }
 
-    // Active Lasers
+    // Lasers
     for (const lz of levelData.lasers) {
-      if (lz.state !== 'active') continue;
+      const ghost = (spyEyeTimer > 0 && lz.state === 'hidden');
+      if (!ghost && lz.state !== 'active') continue;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.35;
       ctx.fillStyle = '#ef4444'; ctx.fillRect(lz.x, lz.yTop, lz.w, lz.yBot - lz.yTop);
       ctx.fillStyle = '#fff'; ctx.fillRect(lz.x + 4, lz.yTop, 4, lz.yBot - lz.yTop);
+      ctx.restore();
     }
 
-    // Falling Bricks (active or settled harmless 'spent' rubble)
+    // Falling Bricks
     for (const fb of levelData.fallBlocks) {
-      if (fb.state === 'hidden') continue;
-      ctx.save(); ctx.globalAlpha = fb.state === 'spent' ? 0.45 : 1;
+      const ghost = (spyEyeTimer > 0 && fb.state === 'hidden');
+      if (!ghost && fb.state === 'hidden') continue;
+      ctx.save(); ctx.globalAlpha = fb.state === 'spent' ? 0.45 : (ghost ? 0.38 : 1);
       ctx.fillStyle = '#1f2937'; ctx.fillRect(fb.x, fb.y, fb.w, fb.h);
       ctx.strokeStyle = fb.state === 'spent' ? '#6b7280' : '#ef4444'; ctx.lineWidth = 3;
       ctx.strokeRect(fb.x + 1.5, fb.y + 1.5, fb.w - 3, fb.h - 3);
       ctx.restore();
     }
 
-    // Crushers (active or locked harmless 'spent')
+    // Crushers
     for (const c of levelData.crushers) {
-      if (c.state === 'hidden') continue;
-      ctx.save(); ctx.globalAlpha = c.state === 'spent' ? 0.5 : 1;
+      const ghost = (spyEyeTimer > 0 && c.state === 'hidden');
+      if (!ghost && c.state === 'hidden') continue;
+      ctx.save(); ctx.globalAlpha = c.state === 'spent' ? 0.5 : (ghost ? 0.38 : 1);
       ctx.fillStyle = '#111827'; ctx.fillRect(c.x, c.y, c.w, c.h);
       ctx.strokeStyle = c.state === 'spent' ? '#6b7280' : '#ef4444'; ctx.lineWidth = 4;
       ctx.strokeRect(c.x + 2, c.y + 2, c.w - 4, c.h - 4);
@@ -1481,10 +1887,12 @@
       ctx.restore();
     }
 
-    // Active Saws
+    // Saws
     for (const saw of levelData.saws) {
-      if (saw.state !== 'active') continue;
-      ctx.save(); ctx.translate(saw.x, saw.y); ctx.rotate(saw.angle);
+      const ghost = (spyEyeTimer > 0 && saw.state === 'hidden');
+      if (!ghost && saw.state !== 'active') continue;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.4;
+      ctx.translate(saw.x, saw.y); ctx.rotate(saw.angle);
       ctx.fillStyle = '#f3f4f6'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
       ctx.beginPath();
       for (let i = 0; i < 20; i++) {
@@ -1496,7 +1904,7 @@
       ctx.restore();
     }
 
-    // Active Rolling Boulders
+    // Boulders
     for (const b of levelData.boulders) {
       if (b.state !== 'active') continue;
       ctx.save(); ctx.fillStyle = '#52525b'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
@@ -1504,11 +1912,64 @@
       ctx.restore();
     }
 
-    // Active Poison Darts
+    // Poison Darts
     for (const dtBolt of levelData.darts) {
       if (dtBolt.state !== 'active') continue;
       ctx.fillStyle = '#a3e635'; ctx.fillRect(dtBolt.x, dtBolt.y, dtBolt.w, dtBolt.h);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(dtBolt.vx < 0 ? dtBolt.x : dtBolt.x + dtBolt.w - 8, dtBolt.y - 2, 8, dtBolt.h + 4);
+    }
+
+    // Acid Drops
+    for (const ad of levelData.acidDrops) {
+      const ghost = (spyEyeTimer > 0 && ad.state === 'hidden');
+      if (!ghost && ad.state !== 'active') continue;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.42;
+      ctx.fillStyle = '#84cc16'; ctx.strokeStyle = '#ecfccb'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ad.x, ad.y, ad.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Floor Claws
+    for (const cl of levelData.claws) {
+      const ghost = (spyEyeTimer > 0 && cl.state === 'hidden');
+      if (!ghost && (cl.state === 'hidden' || cl.state === 'spent' || cl.rise <= 0.02)) continue;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.42;
+      const h = ghost ? cl.h : cl.h * cl.rise;
+      ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
+      for (let i = 0; i < 3; i++) {
+        const bx = cl.x + i * 12;
+        ctx.beginPath(); ctx.moveTo(bx, cl.floorY); ctx.lineTo(bx + 6, cl.floorY - h); ctx.lineTo(bx + 12, cl.floorY); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Pendulum Blades
+    for (const pn of levelData.pendulums) {
+      const ghost = (spyEyeTimer > 0 && pn.state === 'hidden');
+      if (!ghost && pn.state !== 'active') continue;
+      const bx = pn.px + Math.sin(pn.angle) * pn.len;
+      const by = pn.py + Math.cos(pn.angle) * pn.len;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.4;
+      ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(pn.px, pn.py); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.fillStyle = '#f3f4f6'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(bx, by, pn.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Shock Mines
+    for (const mn of levelData.mines) {
+      const ghost = (spyEyeTimer > 0 && mn.state === 'hidden');
+      if (!ghost && mn.state !== 'active') continue;
+      ctx.save(); if (ghost) ctx.globalAlpha = 0.45;
+      if (mn.state === 'active') {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(mn.x, mn.y, mn.blastR, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fill();
+      } else {
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(mn.x, mn.y, 12, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     }
 
     // Real Goal Door
@@ -1525,25 +1986,55 @@
     ctx.beginPath(); ctx.moveTo(d.x + d.w / 2, d.y - 12 + bob); ctx.lineTo(d.x + d.w / 2 - 12, d.y - 28 + bob); ctx.lineTo(d.x + d.w / 2 + 12, d.y - 28 + bob); ctx.closePath(); ctx.fill();
     ctx.restore();
 
-    // Player
+    // Boss Chasing Shadow Wall
+    if (levelData.bossWall) {
+      const bx = levelData.bossWall.x;
+      const bGrad = ctx.createLinearGradient(bx - 160, 0, bx + 40, 0);
+      bGrad.addColorStop(0, 'rgba(127,29,29,0.95)');
+      bGrad.addColorStop(0.85, 'rgba(239,68,68,0.88)');
+      bGrad.addColorStop(1, 'rgba(250,204,21,0.0)');
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(bx - 220, cameraY - 60, 260, CANVAS_H + 120);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '900 34px Inter, sans-serif';
+      ctx.fillText('😈', bx - 30, player.y + 34);
+    }
+
+    // Player with Equipped Skin
     if (state !== 'dead') {
       ctx.save();
       ctx.translate(player.x + player.w / 2, player.y + player.h);
       ctx.scale(player.scaleX, player.scaleY);
       const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 7 : 0;
-      ctx.fillStyle = t.player;
+      ctx.fillStyle = skin.body;
       ctx.fillRect(-13 + swing, -12, 9, 12); ctx.fillRect(4 - swing, -12, 9, 12);
       ctx.beginPath(); ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 8, 9); ctx.fill();
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = skin.horn;
       ctx.beginPath(); ctx.moveTo(-15, -player.h + 4); ctx.lineTo(-22, -player.h - 11); ctx.lineTo(-6, -player.h + 2); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(15, -player.h + 4); ctx.lineTo(22, -player.h - 11); ctx.lineTo(6, -player.h + 2); ctx.closePath(); ctx.fill();
       const eyeOff = player.facing * 4;
-      ctx.fillStyle = t.playerEye;
-      ctx.fillRect(-10 + eyeOff, -player.h + 15, 7, 9); ctx.fillRect(3 + eyeOff, -player.h + 15, 7, 9);
+      ctx.fillStyle = skin.eye;
+      if (skin.id === 'cool' || skin.acc === 'visor') {
+        ctx.fillRect(-14 + eyeOff, -player.h + 15, 28, 9);
+      } else {
+        ctx.fillRect(-10 + eyeOff, -player.h + 15, 7, 9); ctx.fillRect(3 + eyeOff, -player.h + 15, 7, 9);
+      }
+      if (skin.acc === 'crown') {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.moveTo(-12, -player.h); ctx.lineTo(-10, -player.h - 14); ctx.lineTo(0, -player.h - 6); ctx.lineTo(10, -player.h - 14); ctx.lineTo(12, -player.h); ctx.closePath(); ctx.fill();
+      } else if (skin.acc === 'halo') {
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(0, -player.h - 13, 15, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (skin.acc === 'band') {
+        ctx.fillStyle = skin.horn;
+        ctx.fillRect(-player.w / 2, -player.h + 6, player.w, 6);
+      } else if (skin.acc === 'aura') {
+        ctx.strokeStyle = skin.horn; ctx.globalAlpha = 0.55; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, -player.h / 2, 31 + Math.sin(performance.now() * 0.01) * 3, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
     }
 
-    // Particles
     for (const p of particles) {
       ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
@@ -1560,28 +2051,39 @@
 
     // Top Progress Bar
     const pct = Math.max(0, Math.min(1, player.x / Math.max(1, levelData.door.origX)));
-    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(16, 12, 180, 8);
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(16, 12, 180 * pct, 8);
-    ctx.fillStyle = 'rgba(255,255,255,0.68)'; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(16, 12, 170, 8);
+    ctx.fillStyle = levelData.isBoss ? '#facc15' : '#ef4444'; ctx.fillRect(16, 12, 170 * pct, 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(`${t.name} • ${Math.round(pct * 100)}%`, CANVAS_W / 2, 24);
+
+    if (spyEyeTimer > 0) {
+      ctx.fillStyle = 'rgba(56,189,248,0.85)'; ctx.font = '800 16px Inter, sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText(`👁 ${spyEyeTimer.toFixed(1)}s`, CANVAS_W - 18, 28);
+    }
+
+    // Funny Bangla Roast Popup on Death!
+    if (roastTimer > 0 && roastText) {
+      ctx.save();
+      ctx.font = '800 19px Inter, system-ui, sans-serif';
+      const maxTextW = CANVAS_W - 80;
+      const tw = Math.min(maxTextW, Math.max(280, ctx.measureText(roastText).width + 48));
+      ctx.fillStyle = 'rgba(0,0,0,0.78)';
+      ctx.beginPath(); ctx.roundRect(CANVAS_W / 2 - tw / 2, CANVAS_H / 2 - 34, tw, 64, 16); ctx.fill();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+      ctx.fillText(roastText, CANVAS_W / 2, CANVAS_H / 2 + 7, maxTextW);
+      ctx.restore();
+    }
 
     if (redScareAlpha > 0) { ctx.fillStyle = `rgba(220,38,38,${redScareAlpha * 0.45})`; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
     if (flashAlpha > 0) { ctx.fillStyle = `rgba(255,255,255,${flashAlpha})`; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
 
     if (isRecording) {
       const pulse = Math.sin(performance.now() * 0.01) > 0;
-      ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.roundRect(CANVAS_W - 118, 14, 104, 30, 15); ctx.fill();
-      if (pulse) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(CANVAS_W - 99, 29, 6, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = '#fff'; ctx.font = '700 14px Inter, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 86, 34); ctx.restore();
-    }
-
-    if (state === 'win') {
-      ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      ctx.fillStyle = '#facc15'; ctx.font = '800 42px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`লেভেল ${currentLevel} ক্লিয়ার! 🎉`, CANVAS_W / 2, CANVAS_H / 2 - 10);
-      ctx.fillStyle = '#e5e7eb'; ctx.font = '700 20px Inter, sans-serif';
-      ctx.fillText(`সময়: ${formatTime(levelTime)}`, CANVAS_W / 2, CANVAS_H / 2 + 28); ctx.restore();
+      ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.roundRect(CANVAS_W - 118, 42, 104, 28, 14); ctx.fill();
+      if (pulse) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(CANVAS_W - 99, 56, 5, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = '#fff'; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 86, 61); ctx.restore();
     }
 
     ctx.restore();
@@ -1592,6 +2094,101 @@
     if (!lastTime) lastTime = now;
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now; update(dt); render(); rafId = requestAnimationFrame(loop);
+  }
+
+  // ---------- SHOP / BADGES / DAILY MODAL ----------
+  function openShop(tab = 'skins') {
+    ensureAudio(); SFX.click();
+    shopCoins.textContent = String(saved.coins);
+    shopEyeCount.textContent = String(saved.spyEyes);
+    switchShopTab(tab);
+    renderSkins();
+    renderAchievements();
+    renderDaily();
+    shopModal.classList.add('open');
+  }
+
+  function switchShopTab(tab) {
+    tabSkins.classList.toggle('active', tab === 'skins');
+    tabBadges.classList.toggle('active', tab === 'badges');
+    tabDaily.classList.toggle('active', tab === 'daily');
+    shopPanelSkins.style.display = tab === 'skins' ? 'block' : 'none';
+    shopPanelBadges.style.display = tab === 'badges' ? 'block' : 'none';
+    shopPanelDaily.style.display = tab === 'daily' ? 'block' : 'none';
+  }
+
+  let skinFilter = 'all';
+  const skinFilterAll = document.getElementById('skinFilterAll');
+  const skinFilterOwned = document.getElementById('skinFilterOwned');
+  const skinFilterExpensive = document.getElementById('skinFilterExpensive');
+  function setSkinFilter(f) {
+    skinFilter = f;
+    if (skinFilterAll) skinFilterAll.classList.toggle('active', f === 'all');
+    if (skinFilterOwned) skinFilterOwned.classList.toggle('active', f === 'owned');
+    if (skinFilterExpensive) skinFilterExpensive.classList.toggle('active', f === 'expensive');
+    renderSkins();
+  }
+  if (skinFilterAll) skinFilterAll.addEventListener('click', () => setSkinFilter('all'));
+  if (skinFilterOwned) skinFilterOwned.addEventListener('click', () => setSkinFilter('owned'));
+  if (skinFilterExpensive) skinFilterExpensive.addEventListener('click', () => setSkinFilter('expensive'));
+
+  function renderSkins() {
+    skinGrid.innerHTML = '';
+    const list = SKINS.filter(sk => {
+      if (skinFilter === 'owned') return saved.ownedSkins.includes(sk.id);
+      if (skinFilter === 'expensive') return sk.price >= 5000;
+      return true;
+    });
+    list.forEach(sk => {
+      const owned = saved.ownedSkins.includes(sk.id);
+      const eq = saved.equippedSkin === sk.id;
+      const card = document.createElement('div');
+      card.className = 'skin-card' + (eq ? ' equipped' : '');
+      const sw = document.createElement('div');
+      sw.className = 'skin-swatch';
+      sw.style.background = sk.body;
+      sw.style.border = `3px solid ${sk.horn}`;
+      sw.textContent = sk.emoji;
+      const nm = document.createElement('div'); nm.className = 'skin-name'; nm.textContent = sk.name;
+      const pr = document.createElement('div'); pr.className = 'skin-price';
+      pr.textContent = eq ? 'ব্যবহৃত হচ্ছে' : (owned ? 'কেনা আছে' : `🪙 ${sk.price}`);
+      const btn = document.createElement('button');
+      btn.className = 'btn ' + (eq ? 'success' : (owned ? '' : 'primary'));
+      btn.textContent = eq ? '✓ সিলেক্টেড' : (owned ? 'ব্যবহার করুন' : 'কিনুন');
+      btn.addEventListener('click', () => {
+        if (eq) return;
+        if (owned) {
+          saved.equippedSkin = sk.id; persistSave(); renderSkins(); SFX.click(); showToast(`${sk.name} সিলেক্ট করা হয়েছে!`);
+        } else if (saved.coins >= sk.price) {
+          saved.coins -= sk.price; saved.ownedSkins.push(sk.id); saved.equippedSkin = sk.id;
+          unlockAch('skin_buy'); persistSave(); updateHUD();
+          shopCoins.textContent = String(saved.coins); renderSkins(); SFX.win(); showToast(`${sk.name} আনলক হয়েছে! 🎉`);
+        } else showToast('পর্যাপ্ত কয়েন নেই! লেভেল খেলে কয়েন জমান');
+      });
+      card.appendChild(sw); card.appendChild(nm); card.appendChild(pr); card.appendChild(btn);
+      skinGrid.appendChild(card);
+    });
+  }
+
+  function renderAchievements() {
+    playerRankBadge.textContent = `র‍্যাংক: ${getRankTitle()} • ক্লিয়ার: ${Object.keys(saved.cleared).length}`;
+    achGrid.innerHTML = '';
+    ACHIEVEMENTS.forEach(a => {
+      const un = !!saved.achievements[a.id];
+      const card = document.createElement('div');
+      card.className = 'ach-card' + (un ? ' unlocked' : '');
+      card.innerHTML = `<div class="ach-icon">${a.icon}</div><div class="ach-info"><h4>${a.name} ${un ? '✓' : '🔒'}</h4><p>${a.desc}</p></div>`;
+      achGrid.appendChild(card);
+    });
+  }
+
+  function renderDaily() {
+    const dLvl = getDailyLevelNumber();
+    const done = saved.lastDailyDone === getTodayKey();
+    dailyTitle.textContent = `🔥 আজকের ডেইলি চ্যালেঞ্জ (লেভেল #${dLvl})`;
+    dailyDesc.textContent = done ? 'আজকের চ্যালেঞ্জ কমপ্লিট! আগামীকাল আবার আসুন নতুন স্ট্রিকের জন্য।' : 'আজকের বিশেষ লেভেলটি পার করলেই পাবেন 🪙 +120 কয়েন ও ১টি Spy Eye!';
+    dailyStreakPill.textContent = `🔥 স্ট্রিক: ${saved.streak} দিন`;
+    playDailyBtn.textContent = done ? '↻ আবার খেলুন' : '▶ আজকের লেভেল খেলুন';
   }
 
   // ---------- LEVEL SELECTOR MODAL ----------
@@ -1617,10 +2214,11 @@
     const s = activeChunk * 100 + 1, e = Math.min(TOTAL_LEVELS, (activeChunk + 1) * 100);
     for (let i = s; i <= e; i++) {
       const btn = document.createElement('button');
-      btn.className = 'lvl-tile' + (i === currentLevel ? ' current' : (saved.cleared[i] ? ' cleared' : ''));
-      btn.innerHTML = `<span>${i}</span><span class="mini">${saved.cleared[i] ? '✓' : (i % 13 === 0 ? '☁' : '')}</span>`;
+      const isB = (i % 10 === 0);
+      btn.className = 'lvl-tile' + (isB ? ' boss' : '') + (i === currentLevel ? ' current' : (saved.cleared[i] ? ' cleared' : ''));
+      btn.innerHTML = `<span>${i}</span><span class="mini">${saved.cleared[i] ? '✓' : (isB ? '👑' : '')}</span>`;
       btn.addEventListener('click', () => {
-        loadLevel(i); gameStarted = true; startOverlay.classList.add('hidden');
+        loadLevel(i, false); gameStarted = true; startOverlay.classList.add('hidden');
         levelsModal.classList.remove('open'); SFX.click();
       });
       levelGrid.appendChild(btn);
@@ -1632,35 +2230,64 @@
     ensureAudio(); SFX.click();
     if (!document.fullscreenElement && !appRoot.classList.contains('pseudo-fullscreen')) {
       if (appRoot.requestFullscreen) {
-        appRoot.requestFullscreen().catch(() => { appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট করুন'; });
-      } else { appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট করুন'; }
+        appRoot.requestFullscreen().catch(() => { appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট'; });
+      } else { appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট'; }
     } else {
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-      appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন';
+      appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল';
     }
   }
   document.addEventListener('fullscreenchange', () => {
-    if (document.fullscreenElement) fullscreenBtn.textContent = '⤡ ছোট করুন';
-    else { appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন'; }
+    if (document.fullscreenElement) fullscreenBtn.textContent = '⤡ ছোট';
+    else { appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল'; }
   });
 
   // ---------- EVENTS ----------
   startPlayBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); gameStarted = true; startOverlay.classList.add('hidden'); });
+  startDailyBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); loadLevel(getDailyLevelNumber(), true); gameStarted = true; startOverlay.classList.add('hidden'); });
   startLevelsBtn.addEventListener('click', openLevelsModal);
+  nextLevelBtn.addEventListener('click', () => {
+    SFX.click();
+    if (playingDaily) loadLevel(saved.currentLevel, false);
+    else loadLevel(currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1, false);
+  });
+  winShareBtn.addEventListener('click', copyShareText);
+  shareBtn.addEventListener('click', copyShareText);
+  spyEyeBtn.addEventListener('click', () => { ensureAudio(); activateSpyEye(); });
+
+  shopBtn.addEventListener('click', () => openShop('skins'));
+  closeShopBtn.addEventListener('click', () => shopModal.classList.remove('open'));
+  shopModal.addEventListener('click', (e) => { if (e.target === shopModal) shopModal.classList.remove('open'); });
+  tabSkins.addEventListener('click', () => switchShopTab('skins'));
+  tabBadges.addEventListener('click', () => switchShopTab('badges'));
+  tabDaily.addEventListener('click', () => switchShopTab('daily'));
+  buyEyeBtn.addEventListener('click', () => {
+    if (saved.coins >= 150) {
+      saved.coins -= 150; saved.spyEyes += 1; persistSave(); updateHUD();
+      shopCoins.textContent = String(saved.coins); shopEyeCount.textContent = String(saved.spyEyes);
+      SFX.eye(); showToast('👁 ১টি Spy Eye কেনা হয়েছে!');
+    } else showToast('১৫০ কয়েন লাগবে!');
+  });
+  playDailyBtn.addEventListener('click', () => {
+    loadLevel(getDailyLevelNumber(), true); gameStarted = true; startOverlay.classList.add('hidden');
+    shopModal.classList.remove('open'); SFX.click();
+  });
+
   levelsBtn.addEventListener('click', openLevelsModal);
   closeLevelsBtn.addEventListener('click', () => levelsModal.classList.remove('open'));
   levelsModal.addEventListener('click', (e) => { if (e.target === levelsModal) levelsModal.classList.remove('open'); });
   jumpBtn.addEventListener('click', () => {
     const val = parseInt(jumpInput.value, 10);
     if (!isNaN(val) && val >= 1 && val <= TOTAL_LEVELS) {
-      loadLevel(val); gameStarted = true; startOverlay.classList.add('hidden'); levelsModal.classList.remove('open'); SFX.click();
+      loadLevel(val, false); gameStarted = true; startOverlay.classList.add('hidden'); levelsModal.classList.remove('open'); SFX.click();
     } else showToast('১ থেকে ৯৯৯ এর মধ্যে সংখ্যা লিখুন');
   });
   nextUnclearedBtn.addEventListener('click', () => {
     let target = 1;
     for (let i = 1; i <= TOTAL_LEVELS; i++) if (!saved.cleared[i]) { target = i; break; }
-    loadLevel(target); gameStarted = true; startOverlay.classList.add('hidden'); levelsModal.classList.remove('open'); SFX.click();
+    loadLevel(target, false); gameStarted = true; startOverlay.classList.add('hidden'); levelsModal.classList.remove('open'); SFX.click();
   });
+
   restartBtn.addEventListener('click', () => { ensureAudio(); resetAttempt(true); });
   soundBtn.addEventListener('click', () => {
     soundEnabled = !soundEnabled; ensureAudio();
@@ -1668,10 +2295,7 @@
     soundBtn.textContent = soundEnabled ? '🔊 সাউন্ড' : '🔇 মিউট';
     if (soundEnabled) SFX.click();
   });
-  recordBtn.addEventListener('click', () => {
-    ensureAudio(); if (!gameStarted) { gameStarted = true; startOverlay.classList.add('hidden'); }
-    toggleRecording();
-  });
+  recordBtn.addEventListener('click', () => { ensureAudio(); if (!gameStarted) { gameStarted = true; startOverlay.classList.add('hidden'); } toggleRecording(); });
   galleryBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); renderGallery(); galleryModal.classList.add('open'); });
   closeGalleryBtn.addEventListener('click', () => galleryModal.classList.remove('open'));
   galleryModal.addEventListener('click', (e) => { if (e.target === galleryModal) galleryModal.classList.remove('open'); });
@@ -1692,6 +2316,7 @@
       if (!keys.jump) keys.jumpPressed = true;
       keys.jump = true;
     }
+    if (e.key === 'h' || e.key === 'H') activateSpyEye();
     if (e.key === 'r' || e.key === 'R') resetAttempt(true);
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
     if (e.key === 'm' || e.key === 'M') soundBtn.click();
@@ -1721,7 +2346,7 @@
 
   window.addEventListener('resize', () => render());
   window.onload = () => {
-    loadLevel(currentLevel); updateRecCount();
+    loadLevel(currentLevel, false); updateRecCount();
     if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
   };
 })();
