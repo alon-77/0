@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>গরিবের লেভেল ডেভিল — ৯৯৯ লেভেল</title>
+<title>গরিবের লেভেল ডেভিল — ৯৯৯ লেভেল (হরর এডিশন)</title>
 <style>
   :root {
-    --bg-dark: #0c0f16;
-    --panel: rgba(18, 21, 31, 0.96);
+    --bg-dark: #090a0f;
+    --panel: rgba(16, 17, 25, 0.96);
     --border: rgba(255, 255, 255, 0.14);
-    --accent: #ff5c39;
-    --accent-hover: #ff7759;
+    --accent: #ef4444;
+    --accent-hover: #ff5c5c;
     --text: #f3f4f6;
     --muted: #9ca3af;
     --green: #22c55e;
@@ -41,7 +41,7 @@
     min-height: 100vh;
     width: 100%;
     position: relative;
-    background: radial-gradient(circle at 50% 25%, #1c2233 0%, #090b10 100%);
+    background: radial-gradient(circle at 50% 25%, #1d1522 0%, #07080c 100%);
   }
 
   /* Top Toolbar */
@@ -50,7 +50,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
@@ -70,21 +70,17 @@
     flex-shrink: 0;
   }
   .brand-badge {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #ff5c39, #e11d48);
+    background: linear-gradient(135deg, #dc2626, #7f1d1d);
     display: grid;
     place-items: center;
     font-weight: 800;
     font-size: 16px;
-    box-shadow: 0 2px 10px rgba(255, 92, 57, 0.35);
+    box-shadow: 0 2px 12px rgba(220, 38, 38, 0.5);
   }
-  .brand-title {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
+  .brand-title { font-size: 14px; font-weight: 700; }
 
   .stats {
     display: flex;
@@ -95,18 +91,23 @@
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     background: rgba(255,255,255,0.08);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 13px;
+    padding: 4px 10px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
   }
+  .pill.progress {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+  }
   .pill.twist {
-    background: rgba(250, 204, 21, 0.16);
-    border-color: rgba(250, 204, 21, 0.45);
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.4);
     color: var(--yellow);
     display: none;
   }
@@ -144,13 +145,13 @@
   }
   button.btn.primary:hover { background: var(--accent-hover); }
   button.btn.recording {
-    background: rgba(239, 68, 68, 0.22);
+    background: rgba(239, 68, 68, 0.25);
     border-color: var(--red);
     color: #fecaca;
     animation: pulseRec 1.1s infinite;
   }
   @keyframes pulseRec {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
     50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
   }
   .rec-dot {
@@ -169,7 +170,7 @@
     font-weight: 700;
   }
 
-  /* Main Vertical Content (Portrait Default) */
+  /* Main Vertical Content */
   .main-content {
     flex: 1;
     display: flex;
@@ -182,7 +183,6 @@
     margin: 0 auto;
   }
 
-  /* Game Stage */
   .stage-wrap {
     width: 100%;
     display: flex;
@@ -197,9 +197,9 @@
     aspect-ratio: 780 / 468;
     height: auto;
     border-radius: 12px;
-    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255,255,255,0.1);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.78), 0 0 0 2px rgba(239,68,68,0.22);
     display: block;
-    background: #111;
+    background: #0b0c10;
     touch-action: none;
   }
 
@@ -210,7 +210,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(10, 12, 18, 0.72);
+    background: rgba(8, 6, 10, 0.78);
     backdrop-filter: blur(5px);
     border-radius: 12px;
     z-index: 20;
@@ -219,19 +219,19 @@
   .overlay.hidden { display: none; }
 
   .card {
-    background: #181c28;
-    border: 1px solid rgba(255,255,255,0.16);
+    background: #17121b;
+    border: 1px solid rgba(239,68,68,0.35);
     border-radius: 18px;
     padding: 20px 24px;
-    max-width: 470px;
+    max-width: 480px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.8);
   }
   .card h1 {
     font-size: 24px;
     margin-bottom: 6px;
-    background: linear-gradient(90deg, #ff7a59, #facc15);
+    background: linear-gradient(90deg, #ff4d4d, #facc15);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -244,7 +244,7 @@
   .card p {
     font-size: 13px;
     color: #d1d5db;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 12px;
   }
   .controls-hint {
@@ -265,7 +265,7 @@
     font-size: 11px;
   }
 
-  /* Control Buttons Bar (Portrait: below canvas) */
+  /* Control Buttons Bar */
   .controls-bar {
     width: 100%;
     max-width: 1040px;
@@ -274,10 +274,10 @@
     justify-content: space-between;
     gap: 14px;
     padding: 10px 12px;
-    background: rgba(24, 28, 40, 0.92);
+    background: rgba(20, 18, 28, 0.94);
     border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     z-index: 25;
   }
   .ctrl-group {
@@ -306,23 +306,20 @@
   .ctrl-btn.jump {
     min-width: 122px;
     height: 62px;
-    background: linear-gradient(180deg, #ff6c4a, #e54322);
-    border-color: rgba(255, 210, 195, 0.6);
-    box-shadow: 0 6px 18px rgba(255, 92, 57, 0.35);
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    border-color: rgba(255, 205, 205, 0.6);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
   }
   .ctrl-btn:active, .ctrl-btn.active {
     transform: scale(0.93);
     background: rgba(255, 255, 255, 0.32);
   }
   .ctrl-btn.jump:active, .ctrl-btn.jump.active {
-    background: #ff4520;
+    background: #dc2626;
   }
-  .ctrl-label {
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .ctrl-label { font-size: 14px; font-weight: 700; }
 
-  /* 600x300 Custom Paid Ad Banner Slot — Pushed Lower Below Controls */
+  /* 600x300 Custom Paid Ad Banner Slot */
   .ad-banner-section {
     width: 100%;
     max-width: 600px;
@@ -379,10 +376,9 @@
   }
   .ad-fallback .ad-title { font-size: 18px; font-weight: 800; }
   .ad-fallback .ad-sub { font-size: 12px; color: var(--muted); }
-  .ad-tag { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+  .ad-tag { font-size: 11px; color: var(--muted); }
 
-  /* Fullscreen & Landscape Auto-Fullscreen Mode:
-     Hide Ad Banner, Fullscreen Game Canvas, Floating Controls ON TOP of Game */
+  /* Fullscreen & Landscape Auto-Fullscreen Mode */
   .app.pseudo-fullscreen,
   .app:fullscreen {
     position: fixed;
@@ -394,9 +390,7 @@
     overflow: hidden;
   }
   .app.pseudo-fullscreen .ad-banner-section,
-  .app:fullscreen .ad-banner-section {
-    display: none !important;
-  }
+  .app:fullscreen .ad-banner-section { display: none !important; }
   .app.pseudo-fullscreen .main-content,
   .app:fullscreen .main-content {
     max-width: none;
@@ -407,10 +401,7 @@
     background: #000;
   }
   .app.pseudo-fullscreen .stage-wrap,
-  .app:fullscreen .stage-wrap {
-    width: 100%;
-    height: 100%;
-  }
+  .app:fullscreen .stage-wrap { width: 100%; height: 100%; }
   .app.pseudo-fullscreen canvas#gameCanvas,
   .app:fullscreen canvas#gameCanvas {
     max-width: 100vw;
@@ -436,9 +427,7 @@
     z-index: 40;
   }
   .app.pseudo-fullscreen .ctrl-group,
-  .app:fullscreen .ctrl-group {
-    pointer-events: auto;
-  }
+  .app:fullscreen .ctrl-group { pointer-events: auto; }
   .app.pseudo-fullscreen .ctrl-btn,
   .app:fullscreen .ctrl-btn {
     width: 66px;
@@ -446,7 +435,7 @@
     height: 66px;
     padding: 0;
     border-radius: 50%;
-    background: rgba(15, 20, 30, 0.55);
+    background: rgba(15, 16, 24, 0.55);
     backdrop-filter: blur(4px);
     border: 2px solid rgba(255, 255, 255, 0.42);
     opacity: 0.85;
@@ -456,66 +445,25 @@
     width: 78px;
     min-width: 78px;
     height: 78px;
-    background: rgba(255, 92, 57, 0.65);
-    border-color: rgba(255, 230, 220, 0.7);
+    background: rgba(239, 68, 68, 0.65);
+    border-color: rgba(255, 220, 220, 0.7);
   }
   .app.pseudo-fullscreen .ctrl-label,
-  .app:fullscreen .ctrl-label {
-    display: none;
-  }
+  .app:fullscreen .ctrl-label { display: none; }
 
-  /* Automatic Landscape Rotation Detection (Phones / Tablets) */
   @media (orientation: landscape) and (max-height: 600px) {
-    html, body {
-      overflow: hidden;
-      background: #000;
-    }
-    .app {
-      height: 100dvh;
-      min-height: 100dvh;
-      overflow: hidden;
-      background: #000;
-    }
-    .topbar {
-      padding: 4px 10px;
-      background: rgba(12, 15, 22, 0.86);
-      position: relative;
-      z-index: 35;
-    }
-    .brand-title { font-size: 13px; }
-    .brand-badge { width: 26px; height: 26px; font-size: 14px; }
+    html, body { overflow: hidden; background: #000; }
+    .app { height: 100dvh; min-height: 100dvh; overflow: hidden; background: #000; }
+    .topbar { padding: 4px 10px; background: rgba(10, 10, 16, 0.88); position: relative; z-index: 35; }
+    .brand-title { font-size: 12px; }
+    .brand-badge { width: 24px; height: 24px; font-size: 13px; }
     .pill { padding: 3px 8px; font-size: 11px; }
     button.btn { padding: 4px 8px; font-size: 11px; }
-
-    .main-content {
-      max-width: none;
-      width: 100vw;
-      height: calc(100dvh - 38px);
-      padding: 0;
-      gap: 0;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .stage-wrap {
-      width: 100%;
-      height: 100%;
-    }
-    canvas#gameCanvas {
-      max-width: 100vw;
-      max-height: 100%;
-      width: auto;
-      height: 100%;
-      border-radius: 0;
-      box-shadow: none;
-    }
-    .overlay {
-      border-radius: 0;
-    }
-    /* Hide Ad Banner completely on Rotate */
-    .ad-banner-section {
-      display: none !important;
-    }
-    /* Float Control Buttons Directly Over the Game Canvas */
+    .main-content { max-width: none; width: 100vw; height: calc(100dvh - 38px); padding: 0; gap: 0; justify-content: center; overflow: hidden; }
+    .stage-wrap { width: 100%; height: 100%; }
+    canvas#gameCanvas { max-width: 100vw; max-height: 100%; width: auto; height: 100%; border-radius: 0; box-shadow: none; }
+    .overlay { border-radius: 0; }
+    .ad-banner-section { display: none !important; }
     .controls-bar {
       position: fixed;
       bottom: 12px;
@@ -530,217 +478,80 @@
       pointer-events: none;
       z-index: 40;
     }
-    .ctrl-group {
-      pointer-events: auto;
-      gap: 14px;
-    }
+    .ctrl-group { pointer-events: auto; gap: 14px; }
     .ctrl-btn {
-      width: 64px;
-      min-width: 64px;
-      height: 64px;
-      padding: 0;
-      border-radius: 50%;
-      font-size: 22px;
-      background: rgba(15, 20, 30, 0.52);
-      backdrop-filter: blur(4px);
+      width: 64px; min-width: 64px; height: 64px; padding: 0; border-radius: 50%;
+      font-size: 22px; background: rgba(15, 16, 24, 0.52); backdrop-filter: blur(4px);
       border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     .ctrl-btn.jump {
-      width: 76px;
-      min-width: 76px;
-      height: 76px;
-      background: rgba(255, 92, 57, 0.62);
-      border-color: rgba(255, 225, 215, 0.72);
+      width: 76px; min-width: 76px; height: 76px;
+      background: rgba(239, 68, 68, 0.62); border-color: rgba(255, 215, 215, 0.72);
     }
     .ctrl-label { display: none; }
   }
 
   /* Modals */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.76);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 60;
-    padding: 14px;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 60; padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
-
   .modal {
-    background: #181c28;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 720px;
-    max-height: 86vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+    background: #17121b; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
+    width: 100%; max-width: 720px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
   }
   .modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
   }
   .modal-header h2 { font-size: 15px; font-weight: 700; }
-  .modal-body {
-    padding: 14px 16px;
-    overflow-y: auto;
-    flex: 1;
-  }
-
-  /* Level Grid */
-  .level-jump-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+  .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+  .level-jump-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
   .level-jump-row input {
-    width: 110px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    padding: 6px 10px;
-    font-size: 13px;
+    width: 110px; background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); padding: 6px 10px; font-size: 13px;
   }
-  .chunk-tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
+  .chunk-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
   .chunk-tab {
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    cursor: pointer;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
   }
-  .chunk-tab.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .level-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-    gap: 8px;
-  }
+  .chunk-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
   .lvl-tile {
-    aspect-ratio: 1;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    transition: transform 0.1s, background 0.15s;
+    aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 14px;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   }
-  .lvl-tile:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
   .lvl-tile.current { border-color: var(--yellow); background: rgba(250,204,21,0.18); color: var(--yellow); }
   .lvl-tile.cleared { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.15); color: #86efac; }
   .lvl-tile span.mini { font-size: 10px; font-weight: 500; opacity: 0.78; }
 
-  /* Recordings List */
-  .rec-empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 32px 12px;
-    font-size: 13px;
-  }
+  .rec-empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 13px; }
   .rec-item {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
   }
-  .rec-item video {
-    width: 100%;
-    max-height: 260px;
-    border-radius: 8px;
-    background: #000;
-  }
-  .rec-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12px;
-  }
+  .rec-item video { width: 100%; max-height: 260px; border-radius: 8px; background: #000; }
+  .rec-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; }
   .rec-actions { display: flex; gap: 8px; }
-  .btn.danger {
-    background: rgba(239,68,68,0.16);
-    border-color: rgba(239,68,68,0.45);
-    color: #fca5a5;
-  }
-  .btn.danger:hover { background: rgba(239,68,68,0.3); }
-  .btn.success {
-    background: rgba(34,197,94,0.18);
-    border-color: rgba(34,197,94,0.5);
-    color: #86efac;
-  }
-  .btn.success:hover { background: rgba(34,197,94,0.32); }
+  .btn.danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .btn.success { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.5); color: #86efac; }
 
-  /* Toast */
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #1f2433;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #fff;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
-    z-index: 100;
-    white-space: nowrap;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1f1724; border: 1px solid rgba(239,68,68,0.4); color: #fff;
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 100; white-space: nowrap;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 560px) {
     .main-content { padding: 6px 2px 32px; }
     canvas#gameCanvas { border-radius: 6px; }
-    .ctrl-btn {
-      min-width: 68px;
-      height: 58px;
-      padding: 0 12px;
-      font-size: 20px;
-    }
-    .ctrl-btn.jump {
-      min-width: 108px;
-      height: 58px;
-    }
+    .ctrl-btn { min-width: 68px; height: 58px; padding: 0 12px; font-size: 20px; }
+    .ctrl-btn.jump { min-width: 108px; height: 58px; }
     .ctrl-label { display: none; }
     .ad-banner-section { margin-top: 44px; padding-inline: 8px; }
   }
@@ -748,7 +559,6 @@
 </head>
 <body>
 <div class="app" id="appRoot">
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">😈</div>
@@ -757,8 +567,10 @@
 
     <div class="stats">
       <div class="pill" id="levelPill">লেভেল 1 / 999</div>
+      <div class="pill progress" id="progressPill">0%</div>
+      <div class="pill" id="timerPill">00:00</div>
       <div class="pill" id="deathPill">💀 0</div>
-      <div class="pill twist" id="twistPill">⚠️ টুইস্ট</div>
+      <div class="pill twist" id="twistPill">⚠️</div>
     </div>
 
     <div class="actions">
@@ -775,17 +587,14 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="main-content">
-    <!-- Game Stage -->
     <div class="stage-wrap" id="stageWrap">
       <canvas id="gameCanvas" width="780" height="468"></canvas>
 
-      <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
         <div class="card">
           <h1>গরিবের লেভেল ডেভিল <span class="emoji-plain">😈</span></h1>
-          <p>৯৯৯টি সম্পূর্ণ আলাদা ফ্লোর ডিজাইন ও কম্বো ট্রাপ! ফোন রোটেট করলেই গেম অটো ফুল স্ক্রিন হবে ও কন্ট্রোল বাটন গেমের ওপর ভাসবে।</p>
+          <p><strong>হরর ট্রাপ এডিশন!</strong> প্রতিটি লেভেল বিশাল লম্বা (৭+ স্ক্রিন, পার হতে ৪ মিনিট+ লাগবে)। সব ট্রাপ <strong>অদৃশ্য</strong> থাকবে—কাছে যাওয়া মাত্রই চোখের পলকে হামলা করবে! হার্টবিট সাউন্ড ও চেকপয়েন্ট সহ খেলুন।</p>
           <div class="controls-hint">
             <span><span class="kbd">A/D</span> বা <span class="kbd">←/→</span> হাঁটা</span>
             <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> লাফ</span>
@@ -793,14 +602,13 @@
             <span><span class="kbd">F</span> ফুল স্ক্রিন</span>
           </div>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn primary" id="startPlayBtn" style="padding:11px 26px; font-size:16px;">▶ খেলা শুরু করুন</button>
+            <button class="btn primary" id="startPlayBtn" style="padding:11px 26px; font-size:16px;">▶ সাহস থাকলে শুরু করুন</button>
             <button class="btn" id="startLevelsBtn" style="padding:11px 20px; font-size:14px;">লেভেল বাছাই (১-৯৯৯)</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Control Buttons Bar (Portrait: below canvas | Landscape/Fullscreen: floating ON TOP of game) -->
     <div class="controls-bar" id="touchControls">
       <div class="ctrl-group">
         <button class="ctrl-btn" id="btnLeft" aria-label="বামে">◀ <span class="ctrl-label">বামে</span></button>
@@ -811,7 +619,6 @@
       </div>
     </div>
 
-    <!-- 600x300 Custom Paid Ad Promotion Banner (Lower spacing in Portrait, hidden in Landscape/Fullscreen) -->
     <section class="ad-banner-section" aria-label="বিজ্ঞাপন ব্যানার">
       <div class="ad-banner-frame">
         <img id="promoBannerImg" alt="প্রমোশন ব্যানার (600×300)" width="600" height="300" style="display:none;">
@@ -868,17 +675,18 @@
   'use strict';
 
   // ---------- CONSTANTS & DOM ----------
-  // Tighter virtual resolution so character, traps, door & blocks render MUCH BIGGER on every screen!
   const CANVAS_W = 780;
   const CANVAS_H = 468;
   const TOTAL_LEVELS = 999;
-  const STORAGE_KEY = 'goriber_level_devil_v3';
+  const STORAGE_KEY = 'goriber_level_devil_horror_v4';
 
   const appRoot = document.getElementById('appRoot');
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
 
   const levelPill = document.getElementById('levelPill');
+  const progressPill = document.getElementById('progressPill');
+  const timerPill = document.getElementById('timerPill');
   const deathPill = document.getElementById('deathPill');
   const twistPill = document.getElementById('twistPill');
   const startOverlay = document.getElementById('startOverlay');
@@ -911,7 +719,6 @@
   // ---------- LIVE AUTO-REFRESHING BANNER.PNG (600x300) ----------
   const promoBannerImg = document.getElementById('promoBannerImg');
   const adFallback = document.getElementById('adFallback');
-
   function loadPromoBanner() {
     if (!promoBannerImg || !adFallback) return;
     promoBannerImg.onload = () => {
@@ -926,13 +733,12 @@
   }
   loadPromoBanner();
 
-  // ---------- TOAST ----------
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
   }
 
   // ---------- LOCAL STORAGE ----------
@@ -948,7 +754,6 @@
       }
     }
   } catch (_) {}
-
   function persistSave() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
   }
@@ -965,40 +770,33 @@
     };
   }
 
-  // ---------- UNIQUE PER-LEVEL THEME GENERATOR (999 DISTINCT LOOKS!) ----------
-  const FLOOR_PATTERNS = [
-    'brick', 'stone', 'circuit', 'hazard', 'ice', 'cracked', 'checker',
-    'planks', 'dots', 'grid', 'stripes', 'grate', 'diamonds', 'bevel'
-  ];
-  const BG_SCENERY = [
-    'mountains', 'arches', 'pillars', 'stars', 'hills', 'skyline', 'clouds', 'ruins'
-  ];
+  // ---------- UNIQUE HORROR-MOODY THEME PER LEVEL ----------
+  const FLOOR_PATTERNS = ['brick', 'stone', 'circuit', 'hazard', 'ice', 'cracked', 'checker', 'planks', 'dots', 'grid', 'stripes', 'grate'];
+  const BG_SCENERY = ['mountains', 'arches', 'pillars', 'stars', 'skyline', 'clouds', 'ruins'];
   const BIOME_NAMES = [
-    'অন্ধকার গুহা', 'সোনালী মরুভূমি', 'নিয়ন নগর', 'বিষাক্ত জঙ্গল', 'বরফ প্রান্তর',
-    'আগ্নেয়গিরি', 'ভুতুড়ে দুর্গ', 'আকাশদ্বীপ', 'লোহার কারখানা', 'প্রাচীন ধ্বংসাবশেষ',
-    'রহস্যময় পাতাল', 'মহাকাশ কেন্দ্র', 'নীল সমুদ্রতল', 'রক্তিম উপত্যকা', 'সবুজ মরীচিকা', 'স্বপ্নপুরী'
+    'অভিশপ্ত গুহা', 'রক্তাক্ত মরুভূমি', 'ভুতুড়ে কারখানা', 'অন্ধকার জঙ্গল', 'মৃত্যু প্রান্তর',
+    'জ্বলন্ত পাতাল', 'প্রেতাত্মার দুর্গ', 'ছায়া নগরী', 'নীরব শ্মশান', 'রহস্যময় টানেল',
+    'হিমশীতল গহ্বর', 'মহাকাশ আতঙ্ক', 'নীল অতল', 'লাল উপত্যকা', 'কালো বধ্যভূমি', 'শেষ সীমানা'
   ];
 
   function buildTheme(lvl, rng) {
-    // Golden-angle hue rotation guarantees adjacent levels always look distinctly different!
     const h = (lvl * 137.508 + Math.floor(rng() * 14)) % 360;
-    const isLight = (lvl % 5 === 0);
-    const sat = 48 + Math.floor(rng() * 34);
-    const bg1 = isLight ? `hsl(${h}, ${Math.min(60, sat)}%, 82%)` : `hsl(${h}, ${sat}%, ${20 + Math.floor(rng() * 10)}%)`;
-    const bg2 = isLight ? `hsl(${(h + 18) % 360}, ${sat}%, 66%)` : `hsl(${(h + 22) % 360}, ${sat + 10}%, ${9 + Math.floor(rng() * 7)}%)`;
-    const floor = `hsl(${(h + 185) % 360}, ${38 + Math.floor(rng() * 28)}%, ${isLight ? 24 : 26}%)`;
-    const floorTop = `hsl(${(h + 38) % 360}, 82%, ${isLight ? 38 : 56}%)`;
-    const spike = isLight ? '#111827' : '#f3f4f6';
-    const player = isLight ? '#0f172a' : (lvl % 2 === 0 ? '#fef08a' : '#f8fafc');
-    const playerEye = (player === '#0f172a') ? '#ffffff' : '#0f172a';
-    const door = `hsl(${(h + 50) % 360}, 85%, 90%)`;
+    const sat = 32 + Math.floor(rng() * 34);
+    const bg1 = `hsl(${h}, ${sat}%, ${15 + Math.floor(rng() * 7)}%)`;
+    const bg2 = `hsl(${(h + 24) % 360}, ${sat + 10}%, ${6 + Math.floor(rng() * 5)}%)`;
+    const floor = `hsl(${(h + 185) % 360}, ${28 + Math.floor(rng() * 24)}%, 21%)`;
+    const floorTop = `hsl(${(h + 36) % 360}, 70%, 44%)`;
+    const spike = '#f3f4f6';
+    const player = (lvl % 2 === 0) ? '#fef08a' : '#f8fafc';
+    const playerEye = '#090a0f';
+    const door = `hsl(${(h + 50) % 360}, 85%, 88%)`;
     const pattern = FLOOR_PATTERNS[(lvl * 3 + Math.floor(rng() * 5)) % FLOOR_PATTERNS.length];
     const scenery = BG_SCENERY[(lvl + Math.floor(rng() * 4)) % BG_SCENERY.length];
     const name = BIOME_NAMES[(lvl - 1) % BIOME_NAMES.length];
-    return { name, bg1, bg2, floor, floorTop, spike, player, playerEye, door, pattern, scenery, isLight, hue: h };
+    return { name, bg1, bg2, floor, floorTop, spike, player, playerEye, door, pattern, scenery, hue: h };
   }
 
-  // ---------- SYSTEM DEFAULT AUDIO (WEB AUDIO API) ----------
+  // ---------- WEB AUDIO SYSTEM (SFX + HEARTBEAT + TENSION!) ----------
   let audioCtx = null;
   let masterGain = null;
   let recordAudioDest = null;
@@ -1010,18 +808,14 @@
       if (!AC) return null;
       audioCtx = new AC();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = soundEnabled ? 0.55 : 0;
+      masterGain.gain.value = soundEnabled ? 0.6 : 0;
       masterGain.connect(audioCtx.destination);
       try {
         recordAudioDest = audioCtx.createMediaStreamDestination();
         masterGain.connect(recordAudioDest);
-      } catch (_) {
-        recordAudioDest = null;
-      }
+      } catch (_) { recordAudioDest = null; }
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return audioCtx;
   }
 
@@ -1034,53 +828,60 @@
     const g = ac.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freqStart, t);
-    if (freqEnd !== freqStart) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t + dur);
-    }
+    if (freqEnd !== freqStart) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + dur);
     g.gain.setValueAtTime(0.001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.linearRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    osc.connect(g);
-    g.connect(masterGain);
-    osc.start(t);
-    osc.stop(t + dur + 0.02);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t + dur + 0.02);
   }
 
-  function playNoise(dur = 0.18, vol = 0.25) {
+  function playNoise(dur = 0.2, vol = 0.3) {
     if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac || !masterGain) return;
-    const sampleCount = Math.floor(ac.sampleRate * dur);
-    const buf = ac.createBuffer(1, sampleCount, ac.sampleRate);
+    const count = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, count, ac.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < sampleCount; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
-    }
+    for (let i = 0; i < count; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / count);
     const src = ac.createBufferSource();
     src.buffer = buf;
     const g = ac.createGain();
     g.gain.setValueAtTime(vol, ac.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-    src.connect(g);
-    g.connect(masterGain);
-    src.start();
+    src.connect(g); g.connect(masterGain); src.start();
   }
 
   const SFX = {
-    jump() { playTone(215, 540, 0.14, 'triangle', 0.24); },
-    spring() { playTone(185, 780, 0.22, 'sine', 0.28); },
-    land() { playTone(125, 62, 0.06, 'sine', 0.12); },
-    trap() { playTone(360, 130, 0.14, 'sawtooth', 0.18); },
-    troll() { playTone(520, 290, 0.12, 'square', 0.16); playTone(290, 620, 0.14, 'square', 0.14, 0.1); },
-    laser() { playTone(880, 440, 0.08, 'sawtooth', 0.1); },
-    die() { playNoise(0.24, 0.3); playTone(220, 48, 0.28, 'sawtooth', 0.28); },
-    win() {
-      playTone(523.25, 523.25, 0.11, 'triangle', 0.22, 0);
-      playTone(659.25, 659.25, 0.11, 'triangle', 0.22, 0.09);
-      playTone(783.99, 783.99, 0.12, 'triangle', 0.22, 0.18);
-      playTone(1046.5, 1046.5, 0.28, 'triangle', 0.26, 0.27);
+    jump() { playTone(200, 480, 0.13, 'triangle', 0.22); },
+    spring() { playTone(185, 780, 0.22, 'sine', 0.26); },
+    land() { playTone(110, 55, 0.06, 'sine', 0.11); },
+    ambush() {
+      // Sudden terrifying metallic screech!
+      playTone(680, 120, 0.16, 'sawtooth', 0.26);
+      playNoise(0.08, 0.18);
     },
-    click() { playTone(600, 420, 0.05, 'sine', 0.14); }
+    slam() {
+      playNoise(0.18, 0.32);
+      playTone(95, 28, 0.24, 'sine', 0.4);
+    },
+    heartbeat() {
+      playTone(62, 36, 0.14, 'sine', 0.22, 0);
+      playTone(54, 30, 0.12, 'sine', 0.14, 0.17);
+    },
+    checkpoint() {
+      playTone(440, 660, 0.12, 'triangle', 0.2, 0);
+      playTone(660, 880, 0.18, 'triangle', 0.22, 0.1);
+    },
+    troll() { playTone(520, 260, 0.1, 'square', 0.18); playTone(260, 640, 0.14, 'square', 0.16, 0.08); },
+    die() { playNoise(0.28, 0.34); playTone(260, 38, 0.34, 'sawtooth', 0.34); },
+    win() {
+      playTone(523.25, 523.25, 0.12, 'triangle', 0.24, 0);
+      playTone(659.25, 659.25, 0.12, 'triangle', 0.24, 0.1);
+      playTone(783.99, 783.99, 0.14, 'triangle', 0.24, 0.2);
+      playTone(1046.5, 1046.5, 0.34, 'triangle', 0.28, 0.3);
+    },
+    click() { playTone(580, 400, 0.05, 'sine', 0.14); }
   };
 
   // ---------- SCREEN RECORDING WITH SOUND ----------
@@ -1092,28 +893,16 @@
   let recordings = [];
 
   function pickSupportedMime() {
-    const candidates = [
-      'video/webm;codecs=vp9,opus',
-      'video/webm;codecs=vp8,opus',
-      'video/webm',
-      'video/mp4'
-    ];
+    const list = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
     if (typeof MediaRecorder === 'undefined') return '';
-    for (const m of candidates) {
-      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
-    }
+    for (const m of list) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     return '';
   }
-
-  function formatDuration(sec) {
+  function formatTime(sec) {
     const s = Math.max(0, Math.floor(sec));
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
-
-  function toggleRecording() {
-    if (isRecording) stopRecording();
-    else startRecording();
-  }
+  function toggleRecording() { if (isRecording) stopRecording(); else startRecording(); }
 
   function startRecording() {
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
@@ -1124,17 +913,12 @@
     try {
       const videoStream = canvas.captureStream(30);
       const tracks = [...videoStream.getVideoTracks()];
-      if (recordAudioDest && recordAudioDest.stream) {
-        tracks.push(...recordAudioDest.stream.getAudioTracks());
-      }
+      if (recordAudioDest && recordAudioDest.stream) tracks.push(...recordAudioDest.stream.getAudioTracks());
       const combined = new MediaStream(tracks);
       const mimeType = pickSupportedMime();
       recordedChunks = [];
       mediaRecorder = mimeType ? new MediaRecorder(combined, { mimeType }) : new MediaRecorder(combined);
-
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
+      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
         const type = mediaRecorder.mimeType || 'video/webm';
         const ext = type.includes('mp4') ? 'mp4' : 'webm';
@@ -1145,32 +929,24 @@
         const id = 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         const stamp = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         recordings.unshift({
-          id, url, blob,
-          name: `goriber-level-devil-lvl-${currentLevel}.${ext}`,
-          level: currentLevel,
-          duration: formatDuration(dur),
-          sizeText: `${sizeMB} MB`,
-          createdAt: stamp
+          id, url, blob, name: `goriber-level-devil-lvl-${currentLevel}.${ext}`,
+          level: currentLevel, duration: formatTime(dur), sizeText: `${sizeMB} MB`, createdAt: stamp
         });
         updateRecCount();
         showToast('ভিডিও সেভ হয়েছে! "ভিডিও" বাটনে গিয়ে ডাউনলোড করুন');
         if (galleryModal.classList.contains('open')) renderGallery();
       };
-
       mediaRecorder.start(200);
       isRecording = true;
       recStartTime = Date.now();
       recordBtn.classList.add('recording');
       recLabel.textContent = '00:00';
-      recTimerInterval = setInterval(() => {
-        recLabel.textContent = formatDuration((Date.now() - recStartTime) / 1000);
-      }, 500);
+      recTimerInterval = setInterval(() => { recLabel.textContent = formatTime((Date.now() - recStartTime) / 1000); }, 500);
       showToast('সাউন্ডসহ স্ক্রিন রেকর্ডিং শুরু হয়েছে');
     } catch (_) {
       showToast('রেকর্ডিং শুরু করা যায়নি');
     }
   }
-
   function stopRecording() {
     if (!mediaRecorder || !isRecording) return;
     clearInterval(recTimerInterval);
@@ -1179,7 +955,6 @@
     recLabel.textContent = 'রেকর্ড';
     try { mediaRecorder.stop(); } catch (_) {}
   }
-
   function updateRecCount() { recCountEl.textContent = String(recordings.length); }
 
   function renderGallery() {
@@ -1191,66 +966,37 @@
     recordings.forEach((r) => {
       const item = document.createElement('div');
       item.className = 'rec-item';
-
       const vid = document.createElement('video');
-      vid.src = r.url;
-      vid.controls = true;
-      vid.playsInline = true;
-
-      const meta = document.createElement('div');
-      meta.className = 'rec-meta';
+      vid.src = r.url; vid.controls = true; vid.playsInline = true;
+      const meta = document.createElement('div'); meta.className = 'rec-meta';
       const info = document.createElement('div');
       info.innerHTML = `<strong>লেভেল ${r.level}</strong> • সময়: ${r.duration} • সাইজ: ${r.sizeText} • ${r.createdAt}`;
-
-      const acts = document.createElement('div');
-      acts.className = 'rec-actions';
-
-      const dlBtn = document.createElement('button');
-      dlBtn.className = 'btn success';
-      dlBtn.textContent = '⬇ ডাউনলোড';
+      const acts = document.createElement('div'); acts.className = 'rec-actions';
+      const dlBtn = document.createElement('button'); dlBtn.className = 'btn success'; dlBtn.textContent = '⬇ ডাউনলোড';
       dlBtn.addEventListener('click', () => {
-        const a = document.createElement('a');
-        a.href = r.url;
-        a.download = r.name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        SFX.click();
-        showToast('ডাউনলোড শুরু হয়েছে');
+        const a = document.createElement('a'); a.href = r.url; a.download = r.name;
+        document.body.appendChild(a); a.click(); a.remove();
+        SFX.click(); showToast('ডাউনলোড শুরু হয়েছে');
       });
-
-      const delBtn = document.createElement('button');
-      delBtn.className = 'btn danger';
-      delBtn.textContent = '🗑 ডিলিট';
+      const delBtn = document.createElement('button'); delBtn.className = 'btn danger'; delBtn.textContent = '🗑 ডিলিট';
       delBtn.addEventListener('click', () => {
         URL.revokeObjectURL(r.url);
         recordings = recordings.filter(x => x.id !== r.id);
-        updateRecCount();
-        renderGallery();
-        SFX.click();
-        showToast('ভিডিও ডিলিট করা হয়েছে');
+        updateRecCount(); renderGallery(); SFX.click(); showToast('ভিডিও ডিলিট করা হয়েছে');
       });
-
-      acts.appendChild(dlBtn);
-      acts.appendChild(delBtn);
-      meta.appendChild(info);
-      meta.appendChild(acts);
-      item.appendChild(vid);
-      item.appendChild(meta);
+      acts.appendChild(dlBtn); acts.appendChild(delBtn);
+      meta.appendChild(info); meta.appendChild(acts);
+      item.appendChild(vid); item.appendChild(meta);
       galleryBody.appendChild(item);
     });
   }
 
-  // ---------- COMPOSITIONAL 999-LEVEL GENERATOR (TRUE VARIETY!) ----------
-  // Combines 2 distinct randomized trap zones per level from 10+ unique Level Devil mechanics,
-  // with unique golden-angle HSL theme, floor pattern, background scenery, heights & timing per level!
+  // ---------- MASSIVE 5400px+ MULTI-ROOM HORROR GAUNTLET GENERATOR (999 UNIQUE LEVELS) ----------
   function generateLevel(lvl) {
-    const rng = mulberry32(lvl * 2654435761 + 9187);
+    const rng = mulberry32(lvl * 2654435761 + 7777);
     const theme = buildTheme(lvl, rng);
-
-    const lowGravity = (lvl % 11 === 0);
-    const doorTroll = (lvl % 4 === 0 || lvl === 2);
-    const diff = Math.min(1, lvl / 180);
+    const lowGravity = (lvl % 13 === 0);
+    const diff = Math.min(1, lvl / 150);
 
     const platforms = [];
     const spikes = [];
@@ -1259,191 +1005,197 @@
     const springs = [];
     const lasers = [];
     const fallBlocks = [];
+    const checkpoints = [];
 
-    const baseFloorY = 352 + Math.floor((rng() - 0.5) * 34); // varies vertically per level!
-    const mkSolid = (x, y, w, h = CANVAS_H - y + 40) => ({
-      x, y, w, h, type: 'solid', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay: 0.42, shake: 0, slideTargetX: x, slideTriggered: false
+    const mkSolid = (x, y, w, h = CANVAS_H - y + 60) => ({
+      x, y, w, h, type: 'solid', origX: x, origY: y, vx: 0, vy: 0,
+      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
+      triggered: false, delay: 0.16, shake: 0, slideTargetX: x, slideTriggered: false
     });
-    const mkCollapse = (x, y, w, h = 44, delay = 0.44) => ({
-      x, y, w, h, type: 'collapse', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay, shake: 0, slideTargetX: x, slideTriggered: false
+    // Disguised identically to solid floor! Snaps brutally fast!
+    const mkHiddenCollapse = (x, y, w) => ({
+      x, y, w, h: CANVAS_H - y + 60, type: 'collapse', origX: x, origY: y, vx: 0, vy: 0,
+      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
+      triggered: false, delay: 0.15, shake: 0, slideTargetX: x, slideTriggered: false
     });
-    const mkSlidingFloor = (x, y, w, shiftX) => ({
-      x, y, w, h: 46, type: 'slide_troll', origX: x, origY: y, vx: 0, vy: 0, moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
-      triggered: false, delay: 0.1, shake: 0, slideTargetX: x + shiftX, slideTriggered: false
+    const mkHiddenSlide = (x, y, w, shiftX) => ({
+      x, y, w, h: CANVAS_H - y + 60, type: 'slide_troll', origX: x, origY: y, vx: 0, vy: 0,
+      moveAxis: '', moveRange: 0, moveSpeed: 0, movePhase: 0,
+      triggered: false, delay: 0.05, shake: 0, slideTargetX: x + shiftX, slideTriggered: false
     });
     const mkMovingPlat = (x, y, w, axis, range, speed) => ({
       x, y, w, h: 36, type: 'moving', origX: x, origY: y, vx: 0, vy: 0,
       moveAxis: axis, moveRange: range, moveSpeed: speed, movePhase: rng() * Math.PI * 2,
       triggered: false, delay: 0, shake: 0, slideTargetX: x, slideTriggered: false
     });
-    const mkSpike = (x, floorY, count, popup, dir = 'up') => {
-      const sw = 32;
-      return {
-        x, y: dir === 'up' ? floorY - 36 : floorY, w: count * sw, h: 36, count, dir,
-        popup, risen: !popup, riseProgress: popup ? 0 : 1, triggerDist: 92 + Math.floor(rng() * 30)
-      };
-    };
-    const mkSaw = (cx, cy, range, speed, horizontal) => ({
-      x: cx, y: cy, baseX: cx, baseY: cy, r: 25,
-      range, speed, phase: rng() * Math.PI * 2, horizontal, angle: 0
+    // ALL spikes start INVISIBLE and shoot out violently on proximity!
+    const mkAmbushSpike = (x, floorY, count, dir = 'up', triggerDist = 92) => ({
+      x, y: dir === 'up' ? floorY - 40 : floorY, w: count * 30, h: 40, count, dir,
+      revealed: false, riseProgress: 0, triggerDist
     });
-    const mkCrusher = (x, floorY) => ({
-      x, y: 0, w: 66, h: 80, origY: 0, maxY: floorY - 82, vy: 0,
-      state: 'idle', telegraphTimer: 0, pauseTimer: 0, triggerX: x + 33
+    // ALL saws start INVISIBLE in darkness and ambush violently when approached!
+    const mkAmbushSaw = (cx, cy, range, speed, horizontal, triggerDist = 145) => ({
+      x: cx, y: cy, baseX: cx, baseY: cy, r: 26,
+      range, speed, phase: rng() * Math.PI * 2, horizontal, angle: 0,
+      revealed: false, triggerDist, activeTime: 0
     });
-    const mkSpring = (x, floorY) => ({ x, y: floorY - 18, w: 54, h: 18, bounce: 0 });
-    const mkLaser = (x, yTop, yBot, period, phase) => ({
-      x, yTop, yBot, w: 12, period, phase, active: false, warn: false
+    // ALL crushers start INVISIBLE above and slam down like lightning!
+    const mkAmbushCrusher = (x, floorY, triggerDist = 85) => ({
+      x, y: 0, w: 68, h: 82, origY: 0, maxY: floorY - 82, vy: 0,
+      state: 'hidden', pauseTimer: 0, triggerX: x + 34, triggerDist
     });
-    const mkFallBlock = (x, floorY) => ({
-      x, y: 12, w: 46, h: 46, origY: 12, maxY: floorY - 46, vy: 0,
-      state: 'idle', triggerX: x + 23, waitTimer: 0
+    // ALL falling bricks start INVISIBLE above!
+    const mkAmbushBrick = (x, floorY) => ({
+      x, y: 8, w: 50, h: 50, origY: 8, maxY: floorY - 50, vy: 0,
+      state: 'hidden', triggerX: x + 25, waitTimer: 0
     });
+    // ALL lasers start INVISIBLE until approached!
+    const mkAmbushLaser = (x, yTop, yBot) => ({
+      x, yTop, yBot, w: 14, state: 'hidden', timer: 0, triggerDist: 115
+    });
+    const mkSpring = (x, floorY) => ({ x, y: floorY - 18, w: 56, h: 18, bounce: 0 });
 
-    // Safe Starting Platform
-    platforms.push(mkSolid(0, baseFloorY, 138));
+    // Start Zone
+    let cx = 0;
+    let cy = 356;
+    platforms.push(mkSolid(0, cy, 220));
+    cx = 220;
 
-    // Build 2 distinct randomized trap zones across [138 .. 632] (total span = 494px -> 2 zones of ~247px)
-    const zonePool = [
-      'collapse_gap', 'popup_spikes', 'saw_run', 'crusher_drop',
-      'moving_bridge', 'spring_ledge', 'sliding_trap', 'laser_gate',
-      'falling_brick', 'double_step'
+    // 14 long deadly ambush segments => ~5200-5600px WORLD (7+ full screens, takes 3-4.5 min of tense play!)
+    const segPool = [
+      'ambush_spike_hall', 'hidden_collapse_run', 'shadow_crusher', 'ambush_saw_alley',
+      'hidden_slide_pit', 'moving_abyss', 'ambush_laser_trap', 'falling_brick_rain',
+      'spring_ambush', 'ceiling_spike_drop', 'double_ambush_pit', 'fast_saw_gauntlet'
     ];
-    // Deterministic pick of 2 DIFFERENT zone types per level (so 10*9 = 90 combos × heights × speeds × traps × palettes!)
-    const z1Idx = Math.floor(rng() * zonePool.length);
-    let z2Idx = Math.floor(rng() * zonePool.length);
-    if (z2Idx === z1Idx) z2Idx = (z2Idx + 1 + Math.floor(rng() * (zonePool.length - 1))) % zonePool.length;
-    const chosenZones = [zonePool[z1Idx], zonePool[z2Idx]];
+    const numSegments = 14;
+    let lastKind = '';
 
-    let cx = 138;
-    let cy = baseFloorY;
-
-    const addZone = (kind, width, idx) => {
-      const sawSpd = 1.45 + diff * 1.15 + rng() * 0.45;
-      if (kind === 'collapse_gap') {
-        const cw = 98 + Math.floor(rng() * 34);
-        platforms.push(mkCollapse(cx, cy, cw, 44, 0.42 + rng() * 0.14));
-        const rem = width - cw;
-        if (rem >= 76) {
-          platforms.push(mkSolid(cx + cw, cy, rem));
-          if (rng() < 0.55) spikes.push(mkSpike(cx + cw + 24, cy, 1, rng() < 0.7));
-        }
-        cx += width;
-      } else if (kind === 'popup_spikes') {
-        platforms.push(mkSolid(cx, cy, width));
-        const cnt = width > 210 && rng() < 0.5 ? 2 : 1;
-        const sx = cx + 62 + Math.floor(rng() * Math.max(10, width - cnt * 32 - 120));
-        spikes.push(mkSpike(sx, cy, cnt, rng() < 0.75, 'up'));
-        if (rng() < 0.35) spikes.push(mkSpike(sx + 10, 0, 1, false, 'down'));
-        cx += width;
-      } else if (kind === 'saw_run') {
-        platforms.push(mkSolid(cx, cy, width));
-        const horiz = rng() < 0.5;
-        if (horiz) saws.push(mkSaw(cx + width * 0.5, cy - 30, Math.min(72, width * 0.32), sawSpd, true));
-        else saws.push(mkSaw(cx + width * 0.5, cy - 75, 58, sawSpd, false));
-        cx += width;
-      } else if (kind === 'crusher_drop') {
-        platforms.push(mkSolid(cx, cy, width));
-        crushers.push(mkCrusher(cx + Math.floor(width * 0.5) - 33, cy));
-        cx += width;
-      } else if (kind === 'moving_bridge') {
-        const gap = Math.min(width - 40, 175);
-        const startGap = cx + 28;
-        platforms.push(mkSolid(cx, cy, 28));
-        const axis = rng() < 0.55 ? 'x' : 'y';
-        const mRange = axis === 'x' ? 42 : 42;
-        const my = axis === 'y' ? cy - 22 : cy;
-        platforms.push(mkMovingPlat(startGap + 38, my, 92, axis, mRange, 1.35 + diff * 0.8));
-        const afterX = startGap + gap;
-        if (cx + width > afterX) platforms.push(mkSolid(afterX, cy, cx + width - afterX));
-        cx += width;
-      } else if (kind === 'spring_ledge') {
-        platforms.push(mkSolid(cx, cy, 96));
-        springs.push(mkSpring(cx + 22, cy));
-        const highY = Math.max(250, cy - 78);
-        platforms.push(mkSolid(cx + 96, highY, width - 96, 44));
-        if (width - 96 >= 120 && rng() < 0.65) {
-          spikes.push(mkSpike(cx + 135, highY, 1, rng() < 0.6));
-        }
-        cy = highY;
-        cx += width;
-      } else if (kind === 'sliding_trap') {
-        platforms.push(mkSolid(cx, cy, 48));
-        const sw = 104;
-        platforms.push(mkSlidingFloor(cx + 48, cy, sw, idx === 0 ? -36 : 36));
-        platforms.push(mkSolid(cx + 48 + sw, cy, width - (48 + sw)));
-        cx += width;
-      } else if (kind === 'laser_gate') {
-        platforms.push(mkSolid(cx, cy, width));
-        lasers.push(mkLaser(cx + Math.floor(width * 0.5) - 6, Math.max(60, cy - 165), cy, 2.5 - diff * 0.6, rng() * 2.5));
-        if (width > 210 && rng() < 0.45) {
-          lasers.push(mkLaser(cx + width - 58, Math.max(60, cy - 155), cy, 2.7 - diff * 0.5, rng() * 2.5 + 1.2));
-        }
-        cx += width;
-      } else if (kind === 'falling_brick') {
-        platforms.push(mkSolid(cx, cy, width));
-        fallBlocks.push(mkFallBlock(cx + Math.floor(width * 0.45) - 23, cy));
-        if (width > 200) fallBlocks.push(mkFallBlock(cx + Math.floor(width * 0.78) - 23, cy));
-        cx += width;
-      } else {
-        // double_step
-        const stepY = Math.max(268, Math.min(390, cy + (rng() < 0.5 ? -44 : 36)));
-        platforms.push(mkSolid(cx, cy, 40));
-        platforms.push(mkSolid(cx + 96, stepY, width - 96, 44));
-        if (rng() < 0.6) spikes.push(mkSpike(cx + 132, stepY, 1, true));
-        cy = stepY;
-        cx += width;
+    for (let i = 0; i < numSegments; i++) {
+      // Place glowing fair checkpoints every 3-4 segments so the long 4-min gauntlet feels intense & thrilling!
+      if (i === 3 || i === 7 || i === 11) {
+        const cpW = 140;
+        platforms.push(mkSolid(cx, cy, cpW));
+        checkpoints.push({ x: cx + 56, y: cy - 76, w: 32, h: 76, spawnX: cx + 44, spawnY: cy - 64, reached: false });
+        cx += cpW;
       }
-    };
 
-    const z1W = 230 + Math.floor(rng() * 34);
-    const z2W = 634 - (138 + z1W);
-    addZone(chosenZones[0], z1W, 0);
-    addZone(chosenZones[1], z2W, 1);
+      let kind = segPool[Math.floor(rng() * segPool.length)];
+      if (kind === lastKind) kind = segPool[(segPool.indexOf(kind) + 1 + Math.floor(rng() * 5)) % segPool.length];
+      lastKind = kind;
 
-    // Goal Platform (aligned safely to reachable height!)
-    const goalY = Math.max(275, Math.min(388, cy));
-    platforms.push(mkSolid(634, goalY, CANVAS_W - 634));
+      const w = 290 + Math.floor(rng() * 110);
+      const sawSpd = 2.6 + diff * 1.4 + rng() * 0.6;
 
-    const goalDoor = {
-      x: 682,
+      if (kind === 'ambush_spike_hall') {
+        platforms.push(mkSolid(cx, cy, w));
+        spikes.push(mkAmbushSpike(cx + 85, cy, 1, 'up', 88));
+        spikes.push(mkAmbushSpike(cx + w - 115, cy, rng() < 0.5 ? 2 : 1, 'up', 90));
+        cx += w;
+      } else if (kind === 'hidden_collapse_run') {
+        const cw1 = 110 + Math.floor(rng() * 25);
+        platforms.push(mkHiddenCollapse(cx, cy, cw1));
+        platforms.push(mkSolid(cx + cw1, cy, 90));
+        if (rng() < 0.65) spikes.push(mkAmbushSpike(cx + cw1 + 30, cy, 1, 'up', 82));
+        const cw2 = w - cw1 - 90;
+        if (cw2 > 60) platforms.push(mkHiddenCollapse(cx + cw1 + 90, cy, cw2));
+        cx += w;
+      } else if (kind === 'shadow_crusher') {
+        platforms.push(mkSolid(cx, cy, w));
+        crushers.push(mkAmbushCrusher(cx + 72, cy, 78));
+        crushers.push(mkAmbushCrusher(cx + w - 125, cy, 82));
+        cx += w;
+      } else if (kind === 'ambush_saw_alley') {
+        platforms.push(mkSolid(cx, cy, w));
+        saws.push(mkAmbushSaw(cx + w * 0.42, cy - 30, 88, sawSpd, true, 150));
+        saws.push(mkAmbushSaw(cx + w * 0.78, cy - 72, 66, sawSpd * 1.1, false, 140));
+        cx += w;
+      } else if (kind === 'hidden_slide_pit') {
+        platforms.push(mkSolid(cx, cy, 65));
+        platforms.push(mkHiddenSlide(cx + 65, cy, 125, rng() < 0.5 ? -58 : 58));
+        platforms.push(mkSolid(cx + 190, cy, w - 190));
+        spikes.push(mkAmbushSpike(cx + w - 70, cy, 1, 'up', 85));
+        cx += w;
+      } else if (kind === 'moving_abyss') {
+        platforms.push(mkSolid(cx, cy, 48));
+        const axis = rng() < 0.6 ? 'x' : 'y';
+        platforms.push(mkMovingPlat(cx + 108, axis === 'y' ? cy - 22 : cy, 98, axis, 48, 1.8 + diff * 0.9));
+        platforms.push(mkSolid(cx + 255, cy, w - 255));
+        cx += w;
+      } else if (kind === 'ambush_laser_trap') {
+        platforms.push(mkSolid(cx, cy, w));
+        lasers.push(mkAmbushLaser(cx + 110, 40, cy));
+        lasers.push(mkAmbushLaser(cx + w - 90, 40, cy));
+        cx += w;
+      } else if (kind === 'falling_brick_rain') {
+        platforms.push(mkSolid(cx, cy, w));
+        fallBlocks.push(mkAmbushBrick(cx + 70, cy));
+        fallBlocks.push(mkAmbushBrick(cx + 165, cy));
+        if (w > 320) fallBlocks.push(mkAmbushBrick(cx + 260, cy));
+        cx += w;
+      } else if (kind === 'spring_ambush') {
+        platforms.push(mkSolid(cx, cy, 110));
+        springs.push(mkSpring(cx + 26, cy));
+        const highY = Math.max(255, cy - 76);
+        platforms.push(mkSolid(cx + 110, highY, w - 110, 50));
+        spikes.push(mkAmbushSpike(cx + 185, highY, 1, 'up', 90));
+        spikes.push(mkAmbushSpike(cx + 150, 0, 1, 'down', 95));
+        cy = highY;
+        cx += w;
+      } else if (kind === 'ceiling_spike_drop') {
+        platforms.push(mkSolid(cx, cy, w));
+        spikes.push(mkAmbushSpike(cx + 80, 0, 2, 'down', 95));
+        spikes.push(mkAmbushSpike(cx + 195, cy, 1, 'up', 88));
+        cx += w;
+      } else if (kind === 'double_ambush_pit') {
+        platforms.push(mkSolid(cx, cy, 90));
+        platforms.push(mkHiddenCollapse(cx + 90, cy, 92));
+        const nextY = Math.max(275, Math.min(388, cy + (rng() < 0.5 ? -38 : 34)));
+        platforms.push(mkSolid(cx + 182, nextY, w - 182));
+        crushers.push(mkAmbushCrusher(cx + 230, nextY, 80));
+        cy = nextY;
+        cx += w;
+      } else {
+        // fast_saw_gauntlet
+        platforms.push(mkSolid(cx, cy, w));
+        saws.push(mkAmbushSaw(cx + 100, cy - 32, 74, sawSpd * 1.15, true, 155));
+        saws.push(mkAmbushSaw(cx + w - 95, cy - 32, 74, sawSpd * 1.2, true, 155));
+        cx += w;
+      }
+    }
+
+    // Final Goal Platform with Troll Door
+    const goalY = Math.max(280, Math.min(385, cy));
+    const goalW = 300;
+    platforms.push(mkSolid(cx, goalY, goalW));
+    // One last cruel invisible ambush spike right before the door!
+    spikes.push(mkAmbushSpike(cx + 70, goalY, 1, 'up', 85));
+
+    const worldW = cx + goalW;
+    const door = {
+      x: cx + 180,
       y: goalY - 96,
       w: 64,
       h: 96,
-      origX: 682,
+      origX: cx + 180,
       trolled: false,
-      trollTargetX: 682,
-      trollEnabled: doorTroll
+      trollTargetX: cx + 180
     };
 
-    // Decorative background props seeded per level
+    // Decorative background props spanning the whole world
     const props = [];
-    for (let i = 0; i < 6; i++) {
+    for (let x = 0; x < worldW; x += 180) {
       props.push({
-        x: Math.floor(rng() * CANVAS_W),
-        y: Math.floor(40 + rng() * 160),
-        w: Math.floor(60 + rng() * 120),
-        h: Math.floor(80 + rng() * 180)
+        x: x + Math.floor(rng() * 140),
+        y: Math.floor(35 + rng() * 165),
+        w: Math.floor(70 + rng() * 130),
+        h: Math.floor(90 + rng() * 185)
       });
     }
 
     return {
-      level: lvl,
-      theme,
-      chosenZones,
-      lowGravity,
-      spawn: { x: 42, y: baseFloorY - 64 },
-      platforms,
-      spikes,
-      saws,
-      crushers,
-      springs,
-      lasers,
-      fallBlocks,
-      door: goalDoor,
-      props
+      level: lvl, theme, worldW, lowGravity,
+      spawn: { x: 48, y: 290 },
+      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, checkpoints, door, props
     };
   }
 
@@ -1456,20 +1208,21 @@
   let stateTimer = 0;
   let shakeTime = 0;
   let shakeMag = 0;
-  let levelTime = 0;
+  let levelTime = 0;       // Total time spent on this level (persists across deaths!)
+  let attemptTime = 0;
   let particles = [];
   let flashAlpha = 0;
+  let redScareAlpha = 0;
+  let cameraX = 0;
+  let heartbeatTimer = 0;
+  let tensionLevel = 0;    // 0..1 rises near traps & after ambushes
+  let activeSpawn = { x: 48, y: 290 };
 
-  // Big, chunky, super visible player!
   const player = {
-    x: 42, y: 260, w: 42, h: 56,
-    vx: 0, vy: 0,
-    onGround: false,
-    facing: 1,
-    scaleX: 1, scaleY: 1,
-    runCycle: 0
+    x: 48, y: 260, w: 40, h: 54,
+    vx: 0, vy: 0, onGround: false, facing: 1,
+    scaleX: 1, scaleY: 1, runCycle: 0
   };
-
   const keys = { left: false, right: false, jump: false, jumpPressed: false };
 
   function loadLevel(lvl) {
@@ -1477,70 +1230,54 @@
     saved.currentLevel = currentLevel;
     persistSave();
     levelData = generateLevel(currentLevel);
+    activeSpawn = { ...levelData.spawn };
+    levelTime = 0;
+    cameraX = 0;
     resetAttempt(false);
     updateHUD();
   }
 
-  function resetAttempt(playRespawnSfx = true) {
+  function resetAttempt(playSfx = true) {
     if (!levelData) return;
+    // Reset ALL traps back to INVISIBLE ambush state for maximum suspense!
     levelData.platforms.forEach(p => {
-      p.x = p.origX;
-      p.y = p.origY;
-      p.vx = 0;
-      p.vy = 0;
-      p.triggered = false;
-      p.fallTimer = 0;
-      p.shake = 0;
-      p.slideTriggered = false;
+      p.x = p.origX; p.y = p.origY; p.vx = 0; p.vy = 0;
+      p.triggered = false; p.fallTimer = 0; p.shake = 0; p.slideTriggered = false;
     });
-    levelData.spikes.forEach(s => {
-      s.risen = !s.popup;
-      s.riseProgress = s.popup ? 0 : 1;
-    });
-    levelData.crushers.forEach(c => {
-      c.y = c.origY;
-      c.vy = 0;
-      c.state = 'idle';
-      c.telegraphTimer = 0;
-      c.pauseTimer = 0;
-    });
-    levelData.fallBlocks.forEach(fb => {
-      fb.y = fb.origY;
-      fb.vy = 0;
-      fb.state = 'idle';
-      fb.waitTimer = 0;
-    });
+    levelData.spikes.forEach(s => { s.revealed = false; s.riseProgress = 0; });
+    levelData.saws.forEach(sw => { sw.revealed = false; sw.activeTime = 0; sw.x = sw.baseX; sw.y = sw.baseY; });
+    levelData.crushers.forEach(c => { c.y = c.origY; c.vy = 0; c.state = 'hidden'; c.pauseTimer = 0; });
+    levelData.fallBlocks.forEach(fb => { fb.y = fb.origY; fb.vy = 0; fb.state = 'hidden'; fb.waitTimer = 0; });
+    levelData.lasers.forEach(lz => { lz.state = 'hidden'; lz.timer = 0; });
     levelData.springs.forEach(sp => { sp.bounce = 0; });
     levelData.door.x = levelData.door.origX;
     levelData.door.trolled = false;
     levelData.door.trollTargetX = levelData.door.origX;
 
-    player.x = levelData.spawn.x;
-    player.y = levelData.spawn.y;
-    player.vx = 0;
-    player.vy = 0;
-    player.onGround = false;
-    player.facing = 1;
-    player.scaleX = 1;
-    player.scaleY = 1;
+    player.x = activeSpawn.x;
+    player.y = activeSpawn.y;
+    player.vx = 0; player.vy = 0;
+    player.onGround = false; player.facing = 1;
+    player.scaleX = 1; player.scaleY = 1;
+    cameraX = Math.max(0, Math.min(levelData.worldW - CANVAS_W, player.x - 220));
 
     particles = [];
     state = 'play';
     stateTimer = 0;
-    levelTime = 0;
-    flashAlpha = 0.2;
-    if (playRespawnSfx) SFX.click();
+    attemptTime = 0;
+    flashAlpha = 0.18;
+    if (playSfx) SFX.click();
   }
 
   function updateHUD() {
     levelPill.textContent = `লেভেল ${currentLevel} / ${TOTAL_LEVELS}`;
     deathPill.textContent = `💀 ${deaths}`;
+    timerPill.textContent = formatTime(levelTime);
     if (levelData) {
-      const twists = [];
-      if (levelData.lowGravity) twists.push('কম গ্র্যাভিটি');
-      if (levelData.door.trollEnabled) twists.push('দরজা ট্রল');
-      if (twists.length > 0) {
-        twistPill.textContent = '⚠️ ' + twists.join(' • ');
+      const pct = Math.max(0, Math.min(100, Math.round((player.x / Math.max(1, levelData.door.origX)) * 100)));
+      progressPill.textContent = `${pct}%`;
+      if (levelData.lowGravity) {
+        twistPill.textContent = '⚠️ কম গ্র্যাভিটি';
         twistPill.classList.add('visible');
       } else {
         twistPill.classList.remove('visible');
@@ -1548,25 +1285,26 @@
     }
   }
 
-  function spawnParticles(x, y, color, count = 14, speed = 220) {
+  function spawnParticles(x, y, color, count = 16, speed = 260) {
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
+      const a = Math.random() * Math.PI * 2;
       const spd = (0.3 + Math.random() * 0.9) * speed;
       particles.push({
-        x, y,
-        vx: Math.cos(angle) * spd,
-        vy: Math.sin(angle) * spd - 60,
-        size: 5 + Math.random() * 6,
-        color,
-        life: 0.45 + Math.random() * 0.4,
-        maxLife: 0.85
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 70,
+        size: 5 + Math.random() * 6, color,
+        life: 0.45 + Math.random() * 0.4, maxLife: 0.85
       });
     }
   }
 
-  function triggerShake(mag = 8, dur = 0.22) {
-    shakeMag = mag;
-    shakeTime = dur;
+  function triggerShake(mag = 10, dur = 0.24) {
+    shakeMag = Math.max(shakeMag, mag);
+    shakeTime = Math.max(shakeTime, dur);
+  }
+
+  function triggerJumpScare(intensity = 0.4) {
+    redScareAlpha = Math.max(redScareAlpha, intensity);
+    tensionLevel = Math.min(1, tensionLevel + 0.55);
   }
 
   function killPlayer() {
@@ -1578,20 +1316,21 @@
     persistSave();
     updateHUD();
     SFX.die();
-    triggerShake(10, 0.28);
-    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, levelData.theme.player, 24, 300);
-    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 14, 260);
+    triggerShake(14, 0.34);
+    triggerJumpScare(0.62);
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, levelData.theme.player, 26, 340);
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 18, 280);
   }
 
   function winLevel() {
     if (state !== 'play') return;
     state = 'win';
-    stateTimer = 0.8;
+    stateTimer = 1.05;
     saved.cleared[currentLevel] = true;
     persistSave();
     SFX.win();
-    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#facc15', 24, 260);
-    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#22c55e', 18, 220);
+    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#facc15', 28, 290);
+    spawnParticles(levelData.door.x + levelData.door.w / 2, levelData.door.y + 40, '#22c55e', 20, 240);
   }
 
   function rectsOverlap(a, b) {
@@ -1599,71 +1338,78 @@
   }
 
   // ---------- PHYSICS UPDATE ----------
+  let lastHudSec = -1;
   function update(dt) {
     if (!levelData) return;
 
     if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
-    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
+    if (shakeTime <= 0) shakeMag = 0;
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.6);
+    if (redScareAlpha > 0) redScareAlpha = Math.max(0, redScareAlpha - dt * 1.9);
+    tensionLevel = Math.max(0.18, tensionLevel - dt * 0.25);
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.life -= dt;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      p.vy += 680 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      p.vy += 680 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     }
 
     if (!gameStarted) return;
+
+    // Tension Heartbeat Audio Pulse (speeds up when tense!)
+    heartbeatTimer -= dt;
+    if (heartbeatTimer <= 0 && state === 'play') {
+      SFX.heartbeat();
+      heartbeatTimer = 1.15 - tensionLevel * 0.62;
+    }
+
+    if (state === 'play') {
+      levelTime += dt;
+      attemptTime += dt;
+      const curSec = Math.floor(levelTime);
+      if (curSec !== lastHudSec) { lastHudSec = curSec; updateHUD(); }
+    }
 
     if (state === 'dead') {
       stateTimer -= dt;
       if (stateTimer <= 0) resetAttempt(false);
       return;
     }
-
     if (state === 'win') {
       stateTimer -= dt;
       if (stateTimer <= 0) {
         if (currentLevel < TOTAL_LEVELS) loadLevel(currentLevel + 1);
-        else {
-          showToast('অভিনন্দন! আপনি ৯৯৯টি লেভেলই শেষ করেছেন! 🎉');
-          loadLevel(1);
-        }
+        else { showToast('অভিনন্দন! আপনি ৯৯৯টি লেভেলই শেষ করেছেন! 🎉'); loadLevel(1); }
       }
       return;
     }
 
-    levelTime += dt;
-
-    // Move dynamic platforms BEFORE player physics
+    // Dynamic platforms
     let standingPlat = null;
     for (const p of levelData.platforms) {
       if (p.type === 'moving') {
-        const oldX = p.x, oldY = p.y;
-        if (p.moveAxis === 'x') p.x = p.origX + Math.sin(levelTime * p.moveSpeed + p.movePhase) * p.moveRange;
-        else p.y = p.origY + Math.sin(levelTime * p.moveSpeed + p.movePhase) * p.moveRange;
-        p.vx = p.x - oldX;
-        p.vy = p.y - oldY;
+        const ox = p.x, oy = p.y;
+        if (p.moveAxis === 'x') p.x = p.origX + Math.sin(attemptTime * p.moveSpeed + p.movePhase) * p.moveRange;
+        else p.y = p.origY + Math.sin(attemptTime * p.moveSpeed + p.movePhase) * p.moveRange;
+        p.vx = p.x - ox; p.vy = p.y - oy;
       } else if (p.type === 'slide_troll') {
         if (!p.slideTriggered && Math.abs((player.x + player.w / 2) - (p.x + p.w / 2)) < 90) {
           p.slideTriggered = true;
           SFX.troll();
+          triggerJumpScare(0.32);
         }
         if (p.slideTriggered) {
-          const oldX = p.x;
-          p.x += (p.slideTargetX - p.x) * Math.min(1, dt * 6.5);
-          p.vx = p.x - oldX;
+          const ox = p.x;
+          p.x += (p.slideTargetX - p.x) * Math.min(1, dt * 11);
+          p.vx = p.x - ox;
         }
       }
     }
 
-    // Normal responsive controls (no reverse controls)
+    // Player movement
     const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    const maxSpeed = 305;
+    const maxSpeed = 300;
     const accel = player.onGround ? 2600 : 1850;
     const friction = player.onGround ? 2200 : 450;
 
@@ -1681,10 +1427,8 @@
     const jumpVel = levelData.lowGravity ? -515 : -625;
 
     if (keys.jumpPressed && player.onGround) {
-      player.vy = jumpVel;
-      player.onGround = false;
-      player.scaleX = 0.78;
-      player.scaleY = 1.24;
+      player.vy = jumpVel; player.onGround = false;
+      player.scaleX = 0.78; player.scaleY = 1.24;
       SFX.jump();
       spawnParticles(player.x + player.w / 2, player.y + player.h, levelData.theme.floorTop, 6, 120);
     }
@@ -1692,13 +1436,12 @@
 
     player.vy = Math.min(920, player.vy + gravity * dt);
 
-    // Horizontal Move + Solid Collision
+    // Horizontal
     player.x += player.vx * dt;
     if (player.x < 4) { player.x = 4; player.vx = 0; }
-    if (player.x + player.w > CANVAS_W - 4) { player.x = CANVAS_W - 4 - player.w; player.vx = 0; }
-
+    if (player.x + player.w > levelData.worldW - 4) { player.x = levelData.worldW - 4 - player.w; player.vx = 0; }
     for (const p of levelData.platforms) {
-      if (p.y > CANVAS_H + 100) continue;
+      if (p.y > CANVAS_H + 120) continue;
       if (rectsOverlap(player, p)) {
         if (player.vx > 0) player.x = p.x - player.w;
         else if (player.vx < 0) player.x = p.x + p.w;
@@ -1706,60 +1449,66 @@
       }
     }
 
-    // Vertical Move + Solid Collision
+    // Vertical
     const wasOnGround = player.onGround;
     player.onGround = false;
     player.y += player.vy * dt;
-
     for (const p of levelData.platforms) {
-      if (p.y > CANVAS_H + 100) continue;
+      if (p.y > CANVAS_H + 120) continue;
       if (rectsOverlap(player, p)) {
         if (player.vy > 0) {
           player.y = p.y - player.h;
           if (!wasOnGround && player.vy > 220) {
-            player.scaleX = 1.22;
-            player.scaleY = 0.8;
-            SFX.land();
+            player.scaleX = 1.22; player.scaleY = 0.8; SFX.land();
           }
-          player.vy = 0;
-          player.onGround = true;
-          standingPlat = p;
-
+          player.vy = 0; player.onGround = true; standingPlat = p;
           if (p.type === 'collapse' && !p.triggered) {
             p.triggered = true;
             p.fallTimer = p.delay;
-            SFX.trap();
-            triggerShake(4, 0.14);
+            SFX.ambush();
+            triggerShake(7, 0.16);
+            triggerJumpScare(0.35);
           }
         } else if (player.vy < 0) {
-          player.y = p.y + p.h;
-          player.vy = 0;
+          player.y = p.y + p.h; player.vy = 0;
         }
       }
     }
 
-    // Carry player with moving / sliding platform
     if (standingPlat && (standingPlat.type === 'moving' || standingPlat.type === 'slide_troll')) {
-      player.x = Math.max(4, Math.min(CANVAS_W - player.w - 4, player.x + standingPlat.vx));
-      if (standingPlat.type === 'moving' && standingPlat.moveAxis === 'y') {
-        player.y = standingPlat.y - player.h;
-      }
+      player.x = Math.max(4, Math.min(levelData.worldW - player.w - 4, player.x + standingPlat.vx));
+      if (standingPlat.type === 'moving' && standingPlat.moveAxis === 'y') player.y = standingPlat.y - player.h;
     }
 
     player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
     player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
 
-    // Update collapsing floors
+    // Smooth scrolling camera
+    const targetCamX = Math.max(0, Math.min(levelData.worldW - CANVAS_W, player.x - 240));
+    cameraX += (targetCamX - cameraX) * Math.min(1, dt * 8.5);
+
+    // Collapsing floors drop fast
     for (const p of levelData.platforms) {
       if (p.type === 'collapse' && p.triggered) {
         if (p.fallTimer > 0) {
           p.fallTimer -= dt;
-          p.shake = Math.sin(performance.now() * 0.08) * 4;
+          p.shake = Math.sin(performance.now() * 0.14) * 5;
         } else {
           p.shake = 0;
-          p.vy += 1200 * dt;
+          p.vy += 1950 * dt;
           p.y += p.vy * dt;
         }
+      }
+    }
+
+    // Checkpoints
+    for (const cp of levelData.checkpoints) {
+      if (!cp.reached && rectsOverlap(player, cp)) {
+        cp.reached = true;
+        activeSpawn = { x: cp.spawnX, y: cp.spawnY };
+        SFX.checkpoint();
+        spawnParticles(cp.x + cp.w / 2, cp.y + 20, '#22c55e', 20, 220);
+        showToast('🚩 চেকপয়েন্ট সেভ হয়েছে!');
       }
     }
 
@@ -1767,199 +1516,142 @@
     for (const sp of levelData.springs) {
       if (sp.bounce > 0) sp.bounce = Math.max(0, sp.bounce - dt * 5);
       if (rectsOverlap(player, sp) && player.vy >= 0) {
-        player.vy = -790;
-        player.onGround = false;
-        sp.bounce = 1;
-        player.scaleX = 0.72;
-        player.scaleY = 1.32;
+        player.vy = -790; player.onGround = false; sp.bounce = 1;
+        player.scaleX = 0.72; player.scaleY = 1.32;
         SFX.spring();
         spawnParticles(sp.x + sp.w / 2, sp.y, '#facc15', 10, 180);
       }
     }
 
-    // Spikes
     const pxCenter = player.x + player.w / 2;
+
+    // INVISIBLE AMBUSH SPIKES (shoot out ultra-fast on proximity!)
     for (const s of levelData.spikes) {
-      if (s.popup && !s.risen) {
-        if (Math.abs(pxCenter - (s.x + s.w / 2)) < s.triggerDist && player.y + player.h > s.y - 90) {
-          s.risen = true;
-          SFX.trap();
-        }
+      if (!s.revealed && Math.abs(pxCenter - (s.x + s.w / 2)) < s.triggerDist) {
+        s.revealed = true;
+        SFX.ambush();
+        triggerJumpScare(0.32);
+        triggerShake(5, 0.12);
       }
-      if (s.risen && s.riseProgress < 1) {
-        s.riseProgress = Math.min(1, s.riseProgress + dt * 7.5);
+      if (s.revealed && s.riseProgress < 1) {
+        s.riseProgress = Math.min(1, s.riseProgress + dt * 22);
       }
-      if (s.riseProgress > 0.45) {
-        const hitBox = s.dir === 'up'
-          ? { x: s.x + 8, y: s.y + (1 - s.riseProgress) * s.h + 10, w: s.w - 16, h: s.h - 10 }
-          : { x: s.x + 8, y: s.y, w: s.w - 16, h: s.h * s.riseProgress - 8 };
-        if (rectsOverlap(player, hitBox)) {
-          killPlayer();
-          return;
-        }
+      if (s.riseProgress > 0.35) {
+        const hb = s.dir === 'up'
+          ? { x: s.x + 6, y: s.y + (1 - s.riseProgress) * s.h + 8, w: s.w - 12, h: s.h - 8 }
+          : { x: s.x + 6, y: s.y, w: s.w - 12, h: s.h * s.riseProgress - 6 };
+        if (rectsOverlap(player, hb)) { killPlayer(); return; }
       }
     }
 
-    // Moving Saws
+    // INVISIBLE AMBUSH SAWS (materialize suddenly and rocket!)
     for (const saw of levelData.saws) {
-      saw.angle += dt * 6;
-      if (saw.horizontal) saw.x = saw.baseX + Math.sin(levelTime * saw.speed + saw.phase) * saw.range;
-      else saw.y = saw.baseY + Math.sin(levelTime * saw.speed + saw.phase) * saw.range;
-      const dx = (player.x + player.w / 2) - saw.x;
-      const dy = (player.y + player.h / 2) - saw.y;
-      if (dx * dx + dy * dy < (saw.r + 12) * (saw.r + 12)) {
-        killPlayer();
-        return;
+      if (!saw.revealed && Math.abs(pxCenter - saw.baseX) < saw.triggerDist) {
+        saw.revealed = true;
+        SFX.ambush();
+        triggerJumpScare(0.34);
+        triggerShake(6, 0.14);
+      }
+      if (saw.revealed) {
+        saw.activeTime += dt;
+        saw.angle += dt * 11;
+        if (saw.horizontal) saw.x = saw.baseX + Math.sin(saw.activeTime * saw.speed + saw.phase) * saw.range;
+        else saw.y = saw.baseY + Math.sin(saw.activeTime * saw.speed + saw.phase) * saw.range;
+        const dx = pxCenter - saw.x;
+        const dy = (player.y + player.h / 2) - saw.y;
+        if (dx * dx + dy * dy < (saw.r + 12) * (saw.r + 12)) { killPlayer(); return; }
       }
     }
 
-    // Timed Lasers
+    // INVISIBLE AMBUSH LASERS (snap ON with crimson flash!)
     for (const lz of levelData.lasers) {
-      const cycle = ((levelTime + lz.phase) % lz.period) / lz.period;
-      lz.warn = cycle > 0.48 && cycle <= 0.65;
-      lz.active = cycle > 0.65 && cycle <= 0.94;
-      if (lz.active) {
-        const lbox = { x: lz.x + 2, y: lz.yTop, w: lz.w - 4, h: lz.yBot - lz.yTop };
-        if (rectsOverlap(player, lbox)) {
-          killPlayer();
-          return;
+      if (lz.state === 'hidden' && Math.abs(pxCenter - (lz.x + lz.w / 2)) < lz.triggerDist) {
+        lz.state = 'active';
+        lz.timer = 1.1;
+        SFX.ambush();
+        triggerJumpScare(0.36);
+      } else if (lz.state === 'active') {
+        lz.timer -= dt;
+        if (rectsOverlap(player, { x: lz.x + 2, y: lz.yTop, w: lz.w - 4, h: lz.yBot - lz.yTop })) {
+          killPlayer(); return;
         }
+        if (lz.timer <= 0) { lz.state = 'cooldown'; lz.timer = 0.9; }
+      } else if (lz.state === 'cooldown') {
+        lz.timer -= dt;
+        if (lz.timer <= 0) { lz.state = 'active'; lz.timer = 0.95; }
       }
     }
 
-    // Falling Hazard Bricks
+    // INVISIBLE AMBUSH FALLING BRICKS
     for (const fb of levelData.fallBlocks) {
-      if (fb.state === 'idle' && Math.abs(pxCenter - fb.triggerX) < 62) {
+      if (fb.state === 'hidden' && Math.abs(pxCenter - fb.triggerX) < 68) {
         fb.state = 'drop';
-        SFX.trap();
+        SFX.ambush();
+        triggerJumpScare(0.3);
       } else if (fb.state === 'drop') {
-        fb.vy += 1550 * dt;
+        fb.vy += 2900 * dt;
         fb.y += fb.vy * dt;
         if (fb.y >= fb.maxY) {
-          fb.y = fb.maxY;
-          fb.state = 'wait';
-          fb.waitTimer = 0.7;
-          triggerShake(5, 0.14);
+          fb.y = fb.maxY; fb.state = 'wait'; fb.waitTimer = 0.65;
+          SFX.slam(); triggerShake(8, 0.16);
         }
       } else if (fb.state === 'wait') {
         fb.waitTimer -= dt;
         if (fb.waitTimer <= 0) fb.state = 'rise';
       } else if (fb.state === 'rise') {
-        fb.y -= 130 * dt;
-        if (fb.y <= fb.origY) {
-          fb.y = fb.origY;
-          fb.vy = 0;
-          fb.state = 'idle';
-        }
+        fb.y -= 140 * dt;
+        if (fb.y <= fb.origY) { fb.y = fb.origY; fb.vy = 0; fb.state = 'hidden'; }
       }
-      if (rectsOverlap(player, { x: fb.x + 4, y: fb.y + 4, w: fb.w - 8, h: fb.h - 4 })) {
-        killPlayer();
-        return;
+      if (fb.state !== 'hidden' && rectsOverlap(player, { x: fb.x + 4, y: fb.y + 4, w: fb.w - 8, h: fb.h - 4 })) {
+        killPlayer(); return;
       }
     }
 
-    // Ceiling Crushers
+    // INVISIBLE AMBUSH CRUSHERS (slam down like lightning!)
     for (const c of levelData.crushers) {
-      if (c.state === 'idle' && Math.abs(pxCenter - c.triggerX) < 70 && player.y > c.y) {
-        c.state = 'telegraph';
-        c.telegraphTimer = 0.24;
-        SFX.trap();
-      } else if (c.state === 'telegraph') {
-        c.telegraphTimer -= dt;
-        if (c.telegraphTimer <= 0) c.state = 'drop';
+      if (c.state === 'hidden' && Math.abs(pxCenter - c.triggerX) < c.triggerDist) {
+        c.state = 'drop';
+        SFX.ambush();
+        triggerJumpScare(0.38);
       } else if (c.state === 'drop') {
-        c.vy += 1700 * dt;
+        c.vy += 3200 * dt;
         c.y += c.vy * dt;
         if (c.y >= c.maxY) {
-          c.y = c.maxY;
-          c.state = 'pause';
-          c.pauseTimer = 0.4;
-          triggerShake(6, 0.16);
+          c.y = c.maxY; c.state = 'pause'; c.pauseTimer = 0.45;
+          SFX.slam(); triggerShake(11, 0.22);
         }
       } else if (c.state === 'pause') {
         c.pauseTimer -= dt;
         if (c.pauseTimer <= 0) c.state = 'rise';
       } else if (c.state === 'rise') {
-        c.y -= 130 * dt;
-        if (c.y <= c.origY) {
-          c.y = c.origY;
-          c.vy = 0;
-          c.state = 'idle';
-        }
+        c.y -= 140 * dt;
+        if (c.y <= c.origY) { c.y = c.origY; c.vy = 0; c.state = 'hidden'; }
       }
-      if (rectsOverlap(player, { x: c.x + 6, y: c.y + 4, w: c.w - 12, h: c.h - 2 })) {
-        killPlayer();
-        return;
+      if (c.state !== 'hidden' && rectsOverlap(player, { x: c.x + 6, y: c.y + 4, w: c.w - 12, h: c.h - 2 })) {
+        killPlayer(); return;
       }
     }
 
-    // Door Troll Logic
+    // Door Troll (final heart attack!)
     const d = levelData.door;
-    if (d.trollEnabled && !d.trolled && Math.abs((player.x + player.w / 2) - (d.x + d.w / 2)) < 92 && Math.abs(player.y - d.y) < 110) {
+    if (!d.trolled && Math.abs(pxCenter - (d.x + d.w / 2)) < 90 && Math.abs(player.y - d.y) < 110) {
       d.trolled = true;
-      d.trollTargetX = Math.min(CANVAS_W - d.w - 14, d.x + 36);
+      d.trollTargetX = Math.min(levelData.worldW - d.w - 14, d.x + 42);
       SFX.troll();
-      spawnParticles(d.x + d.w / 2, d.y + d.h / 2, '#facc15', 12, 160);
+      triggerJumpScare(0.3);
+      spawnParticles(d.x + d.w / 2, d.y + d.h / 2, '#facc15', 14, 180);
     }
-    d.x += (d.trollTargetX - d.x) * Math.min(1, dt * 11);
+    d.x += (d.trollTargetX - d.x) * Math.min(1, dt * 13);
 
-    if (rectsOverlap(player, d)) {
-      winLevel();
-      return;
-    }
-
+    if (rectsOverlap(player, d)) { winLevel(); return; }
     if (player.y > CANVAS_H + 60) killPlayer();
   }
 
   // ---------- RENDER ----------
-  function drawBackgroundScenery(t, props) {
-    ctx.save();
-    ctx.fillStyle = t.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
-    if (t.scenery === 'mountains') {
-      props.forEach(pr => {
-        ctx.beginPath();
-        ctx.moveTo(pr.x - pr.w, CANVAS_H);
-        ctx.lineTo(pr.x, CANVAS_H - pr.h - 60);
-        ctx.lineTo(pr.x + pr.w, CANVAS_H);
-        ctx.closePath();
-        ctx.fill();
-      });
-    } else if (t.scenery === 'pillars' || t.scenery === 'ruins') {
-      props.forEach(pr => {
-        ctx.fillRect(pr.x, CANVAS_H - pr.h - 90, 32, pr.h + 90);
-      });
-    } else if (t.scenery === 'stars') {
-      ctx.fillStyle = t.isLight ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.22)';
-      props.forEach(pr => {
-        ctx.beginPath();
-        ctx.arc(pr.x, pr.y, 3 + (pr.w % 3), 0, Math.PI * 2);
-        ctx.fill();
-      });
-    } else if (t.scenery === 'skyline') {
-      props.forEach(pr => {
-        ctx.fillRect(pr.x - pr.w * 0.4, CANVAS_H - pr.h - 50, pr.w * 0.8, pr.h + 50);
-      });
-    } else if (t.scenery === 'arches') {
-      props.forEach(pr => {
-        ctx.beginPath();
-        ctx.arc(pr.x, CANVAS_H - 90, 52, Math.PI, 0);
-        ctx.lineTo(pr.x + 52, CANVAS_H);
-        ctx.lineTo(pr.x - 52, CANVAS_H);
-        ctx.closePath();
-        ctx.fill();
-      });
-    } else {
-      props.forEach(pr => {
-        ctx.beginPath();
-        ctx.ellipse(pr.x, pr.y, pr.w * 0.45, 22, 0, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-    ctx.restore();
-  }
-
   function drawFloorPattern(p, t) {
     const px = p.x + (p.shake || 0);
+    if (px + p.w < cameraX - 40 || px > cameraX + CANVAS_W + 40) return;
+
     ctx.save();
     ctx.beginPath();
     ctx.rect(px, p.y, p.w, p.h);
@@ -1968,10 +1660,9 @@
     ctx.fillStyle = t.floor;
     ctx.fillRect(px, p.y, p.w, p.h);
 
-    ctx.strokeStyle = 'rgba(0,0,0,0.24)';
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
     ctx.lineWidth = 2;
-
-    if (t.pattern === 'brick' || t.pattern === 'stone' || t.pattern === 'bevel') {
+    if (t.pattern === 'brick' || t.pattern === 'stone') {
       const bw = 42, bh = 24;
       for (let y = p.y; y < p.y + p.h; y += bh) {
         const offset = Math.floor((y - p.y) / bh) % 2 === 0 ? 0 : bw / 2;
@@ -1980,51 +1671,35 @@
     } else if (t.pattern === 'hazard' || t.pattern === 'stripes') {
       ctx.fillStyle = 'rgba(0,0,0,0.24)';
       for (let x = px - p.h; x < px + p.w + p.h; x += 30) {
-        ctx.beginPath();
-        ctx.moveTo(x, p.y); ctx.lineTo(x + 14, p.y);
-        ctx.lineTo(x - 16, p.y + 46); ctx.lineTo(x - 30, p.y + 46);
-        ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x + 14, p.y);
+        ctx.lineTo(x - 16, p.y + 46); ctx.lineTo(x - 30, p.y + 46); ctx.closePath(); ctx.fill();
       }
     } else if (t.pattern === 'circuit' || t.pattern === 'grid' || t.pattern === 'grate') {
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
       for (let x = px; x < px + p.w; x += 26) { ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x, p.y + p.h); ctx.stroke(); }
       for (let y = p.y; y < p.y + p.h; y += 26) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + p.w, y); ctx.stroke(); }
     } else if (t.pattern === 'checker') {
-      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
       const sz = 22;
       for (let y = p.y; y < p.y + p.h; y += sz) {
         for (let x = px; x < px + p.w; x += sz) {
           if (((Math.floor((x - px) / sz) + Math.floor((y - p.y) / sz)) % 2) === 0) ctx.fillRect(x, y, sz, sz);
         }
       }
-    } else if (t.pattern === 'ice' || t.pattern === 'cracked' || t.pattern === 'diamonds') {
-      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-      for (let x = px + 14; x < px + p.w; x += 48) {
-        ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x + 16, p.y + 24); ctx.lineTo(x + 6, p.y + 54); ctx.stroke();
-      }
     } else if (t.pattern === 'planks') {
-      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.strokeStyle = 'rgba(0,0,0,0.3)';
       for (let y = p.y + 18; y < p.y + p.h; y += 18) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + p.w, y); ctx.stroke(); }
     } else {
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
       for (let y = p.y + 16; y < p.y + p.h; y += 22) {
-        for (let x = px + 14; x < px + p.w; x += 22) { ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); }
+        for (let x = px + 14; x < px + p.w; x += 22) { ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill(); }
       }
     }
 
-    // Thick top highlight
-    ctx.fillStyle = p.type === 'collapse' ? '#f97316' : (p.type === 'moving' ? '#38bdf8' : (p.type === 'slide_troll' ? '#facc15' : t.floorTop));
+    // CAMOUFLAGED! Hidden collapse & slide traps look 100% identical to safe floor!
+    // Only moving platforms are visibly blue so players know they can ride them.
+    ctx.fillStyle = p.type === 'moving' ? '#38bdf8' : t.floorTop;
     ctx.fillRect(px, p.y, p.w, 12);
-
-    if (p.type === 'collapse') {
-      ctx.strokeStyle = '#111';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(px + p.w * 0.35, p.y + 2);
-      ctx.lineTo(px + p.w * 0.44, p.y + 18);
-      ctx.lineTo(px + p.w * 0.38, p.y + 34);
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
@@ -2034,7 +1709,7 @@
 
     ctx.save();
     if (shakeTime > 0) {
-      const mag = shakeMag * (shakeTime / 0.28);
+      const mag = shakeMag * Math.min(1, shakeTime / 0.25);
       ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
     }
 
@@ -2044,24 +1719,45 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    drawBackgroundScenery(t, levelData.props);
-
-    // Big subtle level watermark & biome name
+    // World Space Camera Transform
     ctx.save();
-    ctx.fillStyle = t.isLight ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.09)';
-    ctx.font = '900 155px Inter, system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(String(currentLevel), CANVAS_W / 2, CANVAS_H / 2 + 22);
-    ctx.font = '700 20px Inter, system-ui, sans-serif';
-    ctx.fillStyle = t.isLight ? 'rgba(0,0,0,0.52)' : 'rgba(255,255,255,0.52)';
-    ctx.fillText(t.name, CANVAS_W / 2, 32);
-    ctx.restore();
+    ctx.translate(-cameraX, 0);
+
+    // Parallax Background Scenery
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    for (const pr of levelData.props) {
+      if (pr.x + pr.w < cameraX - 80 || pr.x - pr.w > cameraX + CANVAS_W + 80) continue;
+      if (t.scenery === 'mountains') {
+        ctx.beginPath(); ctx.moveTo(pr.x - pr.w, CANVAS_H);
+        ctx.lineTo(pr.x, CANVAS_H - pr.h - 60); ctx.lineTo(pr.x + pr.w, CANVAS_H);
+        ctx.closePath(); ctx.fill();
+      } else if (t.scenery === 'pillars' || t.scenery === 'ruins') {
+        ctx.fillRect(pr.x, CANVAS_H - pr.h - 90, 32, pr.h + 90);
+      } else {
+        ctx.beginPath(); ctx.arc(pr.x, pr.y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
 
     // Platforms
     for (const p of levelData.platforms) drawFloorPattern(p, t);
 
+    // Checkpoints
+    for (const cp of levelData.checkpoints) {
+      if (cp.x < cameraX - 60 || cp.x > cameraX + CANVAS_W + 60) continue;
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(cp.x + 12, cp.y, 6, cp.h);
+      ctx.fillStyle = cp.reached ? '#22c55e' : '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(cp.x + 18, cp.y + 4);
+      ctx.lineTo(cp.x + 48, cp.y + 18);
+      ctx.lineTo(cp.x + 18, cp.y + 32);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     // Springs
     for (const sp of levelData.springs) {
+      if (sp.x + sp.w < cameraX - 40 || sp.x > cameraX + CANVAS_W + 40) continue;
       const squash = sp.bounce * 10;
       ctx.fillStyle = '#374151';
       ctx.fillRect(sp.x + 8, sp.y + 8 - squash, sp.w - 16, 10 + squash);
@@ -2069,115 +1765,75 @@
       ctx.fillRect(sp.x, sp.y - squash, sp.w, 8);
     }
 
-    // Spikes (Up & Hanging Ceiling Down)
+    // ONLY draw spikes once revealed! (100% invisible until ambush!)
     for (const s of levelData.spikes) {
-      if (s.riseProgress <= 0.02) {
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        ctx.fillRect(s.x + 4, s.y + s.h - 4, s.w - 8, 4);
-        continue;
-      }
+      if (!s.revealed || s.riseProgress <= 0.02) continue;
       const sw = s.w / s.count;
       const h = s.h * s.riseProgress;
-      ctx.fillStyle = t.spike;
-      ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillStyle = '#ef4444';
+      ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       for (let i = 0; i < s.count; i++) {
         const bx = s.x + i * sw;
         ctx.beginPath();
         if (s.dir === 'up') {
-          ctx.moveTo(bx, s.y + s.h);
-          ctx.lineTo(bx + sw / 2, s.y + s.h - h);
-          ctx.lineTo(bx + sw, s.y + s.h);
+          ctx.moveTo(bx, s.y + s.h); ctx.lineTo(bx + sw / 2, s.y + s.h - h); ctx.lineTo(bx + sw, s.y + s.h);
         } else {
-          ctx.moveTo(bx, s.y);
-          ctx.lineTo(bx + sw / 2, s.y + h);
-          ctx.lineTo(bx + sw, s.y);
+          ctx.moveTo(bx, s.y); ctx.lineTo(bx + sw / 2, s.y + h); ctx.lineTo(bx + sw, s.y);
         }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.closePath(); ctx.fill(); ctx.stroke();
       }
     }
 
-    // Saw guide rails
-    for (const saw of levelData.saws) {
-      ctx.save();
-      ctx.strokeStyle = t.isLight ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.28)';
-      ctx.lineWidth = 5;
-      ctx.setLineDash([8, 8]);
-      ctx.beginPath();
-      if (saw.horizontal) {
-        ctx.moveTo(saw.baseX - saw.range, saw.baseY);
-        ctx.lineTo(saw.baseX + saw.range, saw.baseY);
-      } else {
-        ctx.moveTo(saw.baseX, saw.baseY - saw.range);
-        ctx.lineTo(saw.baseX, saw.baseY + saw.range);
-      }
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Lasers
+    // ONLY draw lasers once active!
     for (const lz of levelData.lasers) {
-      ctx.fillStyle = '#1f2937';
-      ctx.fillRect(lz.x - 6, lz.yTop - 10, lz.w + 12, 12);
-      ctx.fillRect(lz.x - 6, lz.yBot - 2, lz.w + 12, 10);
-      if (lz.warn) {
-        ctx.fillStyle = 'rgba(250, 204, 21, 0.55)';
-        ctx.fillRect(lz.x + 3, lz.yTop, 6, lz.yBot - lz.yTop);
-      } else if (lz.active) {
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(lz.x, lz.yTop, lz.w, lz.yBot - lz.yTop);
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(lz.x + 4, lz.yTop, 4, lz.yBot - lz.yTop);
-      }
+      if (lz.state !== 'active') continue;
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(lz.x, lz.yTop, lz.w, lz.yBot - lz.yTop);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(lz.x + 4, lz.yTop, 4, lz.yBot - lz.yTop);
     }
 
-    // Falling Hazard Bricks
+    // ONLY draw falling bricks once triggered!
     for (const fb of levelData.fallBlocks) {
-      ctx.fillStyle = '#374151';
+      if (fb.state === 'hidden') continue;
+      ctx.fillStyle = '#1f2937';
       ctx.fillRect(fb.x, fb.y, fb.w, fb.h);
-      ctx.strokeStyle = '#f97316';
+      ctx.strokeStyle = '#ef4444';
       ctx.lineWidth = 3;
       ctx.strokeRect(fb.x + 1.5, fb.y + 1.5, fb.w - 3, fb.h - 3);
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(fb.x + 10, fb.y + fb.h - 14, 8, 6);
-      ctx.fillRect(fb.x + fb.w - 18, fb.y + fb.h - 14, 8, 6);
+      ctx.fillRect(fb.x + 10, fb.y + fb.h - 15, 9, 7);
+      ctx.fillRect(fb.x + fb.w - 19, fb.y + fb.h - 15, 9, 7);
     }
 
-    // Crushers
+    // ONLY draw crushers once triggered!
     for (const c of levelData.crushers) {
-      const cxShake = c.state === 'telegraph' ? Math.sin(performance.now() * 0.12) * 5 : 0;
-      const cx = c.x + cxShake;
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.fillRect(cx + c.w / 2 - 4, 0, 8, c.y);
-
-      ctx.fillStyle = '#1f2937';
-      ctx.fillRect(cx, c.y, c.w, c.h);
-      ctx.strokeStyle = c.state === 'telegraph' ? '#facc15' : '#ef4444';
+      if (c.state === 'hidden') continue;
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.fillRect(c.x + c.w / 2 - 4, 0, 8, c.y);
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(c.x, c.y, c.w, c.h);
+      ctx.strokeStyle = '#ef4444';
       ctx.lineWidth = 4;
-      ctx.strokeRect(cx + 2, c.y + 2, c.w - 4, c.h - 4);
-      ctx.fillStyle = c.state === 'telegraph' ? '#facc15' : '#ef4444';
-      ctx.fillRect(cx + 12, c.y + c.h - 28, 12, 9);
-      ctx.fillRect(cx + c.w - 24, c.y + c.h - 28, 12, 9);
+      ctx.strokeRect(c.x + 2, c.y + 2, c.w - 4, c.h - 4);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(c.x + 12, c.y + c.h - 28, 13, 10);
+      ctx.fillRect(c.x + c.w - 25, c.y + c.h - 28, 13, 10);
       ctx.fillStyle = '#f3f4f6';
-      for (let x = cx; x < cx + c.w; x += 16.5) {
-        ctx.beginPath();
-        ctx.moveTo(x, c.y + c.h);
-        ctx.lineTo(x + 8, c.y + c.h + 12);
-        ctx.lineTo(x + 16.5, c.y + c.h);
-        ctx.closePath();
-        ctx.fill();
+      for (let x = c.x; x < c.x + c.w; x += 17) {
+        ctx.beginPath(); ctx.moveTo(x, c.y + c.h); ctx.lineTo(x + 8.5, c.y + c.h + 14); ctx.lineTo(x + 17, c.y + c.h); ctx.closePath(); ctx.fill();
       }
     }
 
-    // Moving Saws
+    // ONLY draw saws once revealed!
     for (const saw of levelData.saws) {
+      if (!saw.revealed) continue;
       ctx.save();
       ctx.translate(saw.x, saw.y);
       ctx.rotate(saw.angle);
       ctx.fillStyle = '#f3f4f6';
-      ctx.strokeStyle = '#111827';
+      ctx.strokeStyle = '#ef4444';
       ctx.lineWidth = 2;
       const teeth = 10;
       ctx.beginPath();
@@ -2187,76 +1843,47 @@
         if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
         else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(0, 0, saw.r * 0.36, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.arc(0, 0, saw.r * 0.36, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     // Goal Door
     const d = levelData.door;
-    ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.fillRect(d.x - 5, d.y - 5, d.w + 10, d.h + 5);
-    ctx.fillStyle = t.door;
-    ctx.beginPath();
-    ctx.roundRect(d.x, d.y, d.w, d.h, [14, 14, 0, 0]);
-    ctx.fill();
-    const glow = ctx.createRadialGradient(d.x + d.w / 2, d.y + d.h / 2, 8, d.x + d.w / 2, d.y + d.h / 2, 62);
-    glow.addColorStop(0, 'rgba(255,255,255,0.6)');
-    glow.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(d.x - 24, d.y - 24, d.w + 48, d.h + 48);
-    ctx.fillStyle = '#111';
-    ctx.beginPath();
-    ctx.arc(d.x + d.w - 13, d.y + d.h * 0.56, 5, 0, Math.PI * 2);
-    ctx.fill();
-    const bob = Math.sin(performance.now() * 0.006) * 6;
-    ctx.fillStyle = '#facc15';
-    ctx.beginPath();
-    ctx.moveTo(d.x + d.w / 2, d.y - 12 + bob);
-    ctx.lineTo(d.x + d.w / 2 - 12, d.y - 28 + bob);
-    ctx.lineTo(d.x + d.w / 2 + 12, d.y - 28 + bob);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    if (d.x + d.w > cameraX - 60 && d.x < cameraX + CANVAS_W + 60) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(d.x - 5, d.y - 5, d.w + 10, d.h + 5);
+      ctx.fillStyle = t.door;
+      ctx.beginPath(); ctx.roundRect(d.x, d.y, d.w, d.h, [14, 14, 0, 0]); ctx.fill();
+      const glow = ctx.createRadialGradient(d.x + d.w / 2, d.y + d.h / 2, 8, d.x + d.w / 2, d.y + d.h / 2, 65);
+      glow.addColorStop(0, 'rgba(255,255,255,0.65)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = glow; ctx.fillRect(d.x - 26, d.y - 26, d.w + 52, d.h + 52);
+      ctx.fillStyle = '#111';
+      ctx.beginPath(); ctx.arc(d.x + d.w - 13, d.y + d.h * 0.56, 5, 0, Math.PI * 2); ctx.fill();
+      const bob = Math.sin(performance.now() * 0.006) * 6;
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.moveTo(d.x + d.w / 2, d.y - 12 + bob); ctx.lineTo(d.x + d.w / 2 - 12, d.y - 28 + bob); ctx.lineTo(d.x + d.w / 2 + 12, d.y - 28 + bob); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
 
-    // Big Chunky Player
+    // Player
     if (state !== 'dead') {
       ctx.save();
       const cx = player.x + player.w / 2;
       const by = player.y + player.h;
       ctx.translate(cx, by);
       ctx.scale(player.scaleX, player.scaleY);
-
       const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 7 : 0;
       ctx.fillStyle = t.player;
       ctx.fillRect(-13 + swing, -12, 9, 12);
       ctx.fillRect(4 - swing, -12, 9, 12);
-
-      ctx.beginPath();
-      ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 8, 9);
-      ctx.fill();
-
-      // Devil horns
-      ctx.fillStyle = '#ff5c39';
-      ctx.beginPath();
-      ctx.moveTo(-15, -player.h + 4);
-      ctx.lineTo(-22, -player.h - 11);
-      ctx.lineTo(-6, -player.h + 2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(15, -player.h + 4);
-      ctx.lineTo(22, -player.h - 11);
-      ctx.lineTo(6, -player.h + 2);
-      ctx.closePath();
-      ctx.fill();
-
+      ctx.beginPath(); ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 8, 9); ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.moveTo(-15, -player.h + 4); ctx.lineTo(-22, -player.h - 11); ctx.lineTo(-6, -player.h + 2); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(15, -player.h + 4); ctx.lineTo(22, -player.h - 11); ctx.lineTo(6, -player.h + 2); ctx.closePath(); ctx.fill();
       const eyeOff = player.facing * 4;
       ctx.fillStyle = t.playerEye;
       ctx.fillRect(-10 + eyeOff, -player.h + 15, 7, 9);
@@ -2273,50 +1900,66 @@
       ctx.restore();
     }
 
-    // REC indicator inside canvas during recording
-    if (isRecording) {
-      const pulse = Math.sin(performance.now() * 0.01) > 0;
-      ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.beginPath();
-      ctx.roundRect(CANVAS_W - 118, 14, 104, 30, 15);
-      ctx.fill();
-      if (pulse) {
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(CANVAS_W - 99, 29, 6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 14px Inter, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 86, 34);
-      ctx.restore();
-    }
+    ctx.restore(); // End Camera Space
 
+    // Atmospheric Horror Vignette around screen edges (tightens with tension!)
+    const vig = ctx.createRadialGradient(CANVAS_W / 2, CANVAS_H / 2, 130 - tensionLevel * 40, CANVAS_W / 2, CANVAS_H / 2, 520);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, `rgba(0,0,0,${0.48 + tensionLevel * 0.28})`);
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Thin top progress bar inside canvas
+    const pct = Math.max(0, Math.min(1, player.x / Math.max(1, levelData.door.origX)));
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(16, 12, 180, 8);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(16, 12, 180 * pct, 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.font = '700 13px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${t.name} • ${Math.round(pct * 100)}%`, CANVAS_W / 2, 24);
+
+    // Jump-Scare Red Edge Flash on ambush or death!
+    if (redScareAlpha > 0) {
+      ctx.fillStyle = `rgba(220,38,38,${redScareAlpha * 0.45})`;
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
     if (flashAlpha > 0) {
       ctx.fillStyle = `rgba(255,255,255,${flashAlpha})`;
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
 
+    // Recording indicator
+    if (isRecording) {
+      const pulse = Math.sin(performance.now() * 0.01) > 0;
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.beginPath(); ctx.roundRect(CANVAS_W - 118, 14, 104, 30, 15); ctx.fill();
+      if (pulse) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(CANVAS_W - 99, 29, 6, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = '#fff'; ctx.font = '700 14px Inter, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('REC ' + recLabel.textContent, CANVAS_W - 86, 34);
+      ctx.restore();
+    }
+
     if (state === 'win') {
       ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.48)';
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       ctx.fillStyle = '#facc15';
-      ctx.font = '800 44px Inter, system-ui, sans-serif';
+      ctx.font = '800 42px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`লেভেল ${currentLevel} ক্লিয়ার! 🎉`, CANVAS_W / 2, CANVAS_H / 2);
+      ctx.fillText(`লেভেল ${currentLevel} ক্লিয়ার! 🎉`, CANVAS_W / 2, CANVAS_H / 2 - 10);
+      ctx.fillStyle = '#e5e7eb';
+      ctx.font = '700 20px Inter, sans-serif';
+      ctx.fillText(`সময়: ${formatTime(levelTime)}`, CANVAS_W / 2, CANVAS_H / 2 + 28);
       ctx.restore();
     }
 
     ctx.restore();
   }
 
-  // ---------- MAIN LOOP ----------
-  let lastTime = 0;
-  let rafId = null;
-
+  let lastTime = 0, rafId = null;
   function loop(now) {
     if (!lastTime) lastTime = now;
     const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -2328,52 +1971,35 @@
 
   // ---------- LEVEL SELECTOR MODAL ----------
   let activeChunk = 0;
-
   function openLevelsModal() {
-    ensureAudio();
-    SFX.click();
+    ensureAudio(); SFX.click();
     activeChunk = Math.floor((currentLevel - 1) / 100);
     jumpInput.value = String(currentLevel);
     clearedTotalEl.textContent = String(Object.keys(saved.cleared).length);
-    renderChunkTabs();
-    renderLevelGrid();
+    renderChunkTabs(); renderLevelGrid();
     levelsModal.classList.add('open');
   }
-
   function renderChunkTabs() {
     chunkTabs.innerHTML = '';
     for (let i = 0; i < 10; i++) {
-      const start = i * 100 + 1;
-      const end = Math.min(TOTAL_LEVELS, (i + 1) * 100);
+      const s = i * 100 + 1, e = Math.min(TOTAL_LEVELS, (i + 1) * 100);
       const tab = document.createElement('button');
       tab.className = 'chunk-tab' + (i === activeChunk ? ' active' : '');
-      tab.textContent = `${start}-${end}`;
-      tab.addEventListener('click', () => {
-        activeChunk = i;
-        renderChunkTabs();
-        renderLevelGrid();
-      });
+      tab.textContent = `${s}-${e}`;
+      tab.addEventListener('click', () => { activeChunk = i; renderChunkTabs(); renderLevelGrid(); });
       chunkTabs.appendChild(tab);
     }
   }
-
   function renderLevelGrid() {
     levelGrid.innerHTML = '';
-    const start = activeChunk * 100 + 1;
-    const end = Math.min(TOTAL_LEVELS, (activeChunk + 1) * 100);
-    for (let i = start; i <= end; i++) {
+    const s = activeChunk * 100 + 1, e = Math.min(TOTAL_LEVELS, (activeChunk + 1) * 100);
+    for (let i = s; i <= e; i++) {
       const btn = document.createElement('button');
-      btn.className = 'lvl-tile';
-      if (i === currentLevel) btn.classList.add('current');
-      else if (saved.cleared[i]) btn.classList.add('cleared');
-      const twistMark = (i % 11 === 0) ? '☁' : ((i % 4 === 0) ? '🚪' : '');
-      btn.innerHTML = `<span>${i}</span><span class="mini">${saved.cleared[i] ? '✓' : twistMark}</span>`;
+      btn.className = 'lvl-tile' + (i === currentLevel ? ' current' : (saved.cleared[i] ? ' cleared' : ''));
+      btn.innerHTML = `<span>${i}</span><span class="mini">${saved.cleared[i] ? '✓' : (i % 13 === 0 ? '☁' : '')}</span>`;
       btn.addEventListener('click', () => {
-        loadLevel(i);
-        gameStarted = true;
-        startOverlay.classList.add('hidden');
-        levelsModal.classList.remove('open');
-        SFX.click();
+        loadLevel(i); gameStarted = true; startOverlay.classList.add('hidden');
+        levelsModal.classList.remove('open'); SFX.click();
       });
       levelGrid.appendChild(btn);
     }
@@ -2381,115 +2007,68 @@
 
   // ---------- FULLSCREEN ----------
   function toggleFullscreen() {
-    ensureAudio();
-    SFX.click();
-    const doc = document;
-    if (!doc.fullscreenElement && !appRoot.classList.contains('pseudo-fullscreen')) {
+    ensureAudio(); SFX.click();
+    if (!document.fullscreenElement && !appRoot.classList.contains('pseudo-fullscreen')) {
       if (appRoot.requestFullscreen) {
         appRoot.requestFullscreen().catch(() => {
-          appRoot.classList.add('pseudo-fullscreen');
-          fullscreenBtn.textContent = '⤡ ছোট করুন';
+          appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট করুন';
         });
       } else {
-        appRoot.classList.add('pseudo-fullscreen');
-        fullscreenBtn.textContent = '⤡ ছোট করুন';
+        appRoot.classList.add('pseudo-fullscreen'); fullscreenBtn.textContent = '⤡ ছোট করুন';
       }
     } else {
-      if (doc.fullscreenElement && doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
-      appRoot.classList.remove('pseudo-fullscreen');
-      fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন';
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন';
     }
   }
-
   document.addEventListener('fullscreenchange', () => {
     if (document.fullscreenElement) fullscreenBtn.textContent = '⤡ ছোট করুন';
-    else {
-      appRoot.classList.remove('pseudo-fullscreen');
-      fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন';
-    }
+    else { appRoot.classList.remove('pseudo-fullscreen'); fullscreenBtn.textContent = '⤢ ফুল স্ক্রিন'; }
   });
 
   // ---------- EVENTS ----------
-  startPlayBtn.addEventListener('click', () => {
-    ensureAudio();
-    SFX.click();
-    gameStarted = true;
-    startOverlay.classList.add('hidden');
-  });
-
+  startPlayBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); gameStarted = true; startOverlay.classList.add('hidden'); });
   startLevelsBtn.addEventListener('click', openLevelsModal);
   levelsBtn.addEventListener('click', openLevelsModal);
   closeLevelsBtn.addEventListener('click', () => levelsModal.classList.remove('open'));
   levelsModal.addEventListener('click', (e) => { if (e.target === levelsModal) levelsModal.classList.remove('open'); });
-
   jumpBtn.addEventListener('click', () => {
     const val = parseInt(jumpInput.value, 10);
     if (!isNaN(val) && val >= 1 && val <= TOTAL_LEVELS) {
-      loadLevel(val);
-      gameStarted = true;
-      startOverlay.classList.add('hidden');
-      levelsModal.classList.remove('open');
-      SFX.click();
-    } else {
-      showToast('১ থেকে ৯৯৯ এর মধ্যে সংখ্যা লিখুন');
-    }
+      loadLevel(val); gameStarted = true; startOverlay.classList.add('hidden');
+      levelsModal.classList.remove('open'); SFX.click();
+    } else showToast('১ থেকে ৯৯৯ এর মধ্যে সংখ্যা লিখুন');
   });
-
   nextUnclearedBtn.addEventListener('click', () => {
     let target = 1;
-    for (let i = 1; i <= TOTAL_LEVELS; i++) {
-      if (!saved.cleared[i]) { target = i; break; }
-    }
-    loadLevel(target);
-    gameStarted = true;
-    startOverlay.classList.add('hidden');
-    levelsModal.classList.remove('open');
-    SFX.click();
+    for (let i = 1; i <= TOTAL_LEVELS; i++) if (!saved.cleared[i]) { target = i; break; }
+    loadLevel(target); gameStarted = true; startOverlay.classList.add('hidden');
+    levelsModal.classList.remove('open'); SFX.click();
   });
-
   restartBtn.addEventListener('click', () => { ensureAudio(); resetAttempt(true); });
-
   soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    ensureAudio();
-    if (masterGain && audioCtx) masterGain.gain.setValueAtTime(soundEnabled ? 0.55 : 0, audioCtx.currentTime);
+    soundEnabled = !soundEnabled; ensureAudio();
+    if (masterGain && audioCtx) masterGain.gain.setValueAtTime(soundEnabled ? 0.6 : 0, audioCtx.currentTime);
     soundBtn.textContent = soundEnabled ? '🔊 সাউন্ড' : '🔇 মিউট';
     if (soundEnabled) SFX.click();
   });
-
   recordBtn.addEventListener('click', () => {
     ensureAudio();
     if (!gameStarted) { gameStarted = true; startOverlay.classList.add('hidden'); }
     toggleRecording();
   });
-
-  galleryBtn.addEventListener('click', () => {
-    ensureAudio();
-    SFX.click();
-    renderGallery();
-    galleryModal.classList.add('open');
-  });
-
+  galleryBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); renderGallery(); galleryModal.classList.add('open'); });
   closeGalleryBtn.addEventListener('click', () => galleryModal.classList.remove('open'));
   galleryModal.addEventListener('click', (e) => { if (e.target === galleryModal) galleryModal.classList.remove('open'); });
-
   clearAllRecBtn.addEventListener('click', () => {
     if (recordings.length === 0) return;
     recordings.forEach(r => URL.revokeObjectURL(r.url));
-    recordings = [];
-    updateRecCount();
-    renderGallery();
-    SFX.click();
-    showToast('সব ভিডিও ডিলিট করা হয়েছে');
+    recordings = []; updateRecCount(); renderGallery(); SFX.click(); showToast('সব ভিডিও ডিলিট করা হয়েছে');
   });
-
   fullscreenBtn.addEventListener('click', toggleFullscreen);
 
-  // Keyboard
   window.addEventListener('keydown', (e) => {
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) {
-      if (document.activeElement !== jumpInput) e.preventDefault();
-    }
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key) && document.activeElement !== jumpInput) e.preventDefault();
     if (document.activeElement === jumpInput) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
@@ -2502,44 +2081,30 @@
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
     if (e.key === 'm' || e.key === 'M') soundBtn.click();
   });
-
   window.addEventListener('keyup', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.jump = false;
   });
 
-  // Control Buttons (Below Canvas in Portrait, Floating on Top in Landscape/Fullscreen)
   function bindTouch(id, onDown, onUp) {
-    const el = document.getElementById(id);
-    if (!el) return;
+    const el = document.getElementById(id); if (!el) return;
     const start = (e) => {
-      e.preventDefault();
-      ensureAudio();
+      e.preventDefault(); ensureAudio();
       if (!gameStarted) { gameStarted = true; startOverlay.classList.add('hidden'); }
-      el.classList.add('active');
-      onDown();
+      el.classList.add('active'); onDown();
     };
-    const end = (e) => {
-      e.preventDefault();
-      el.classList.remove('active');
-      onUp();
-    };
+    const end = (e) => { e.preventDefault(); el.classList.remove('active'); onUp(); };
     el.addEventListener('touchstart', start, { passive: false });
     el.addEventListener('touchend', end, { passive: false });
     el.addEventListener('touchcancel', end, { passive: false });
-    el.addEventListener('mousedown', start);
-    el.addEventListener('mouseup', end);
-    el.addEventListener('mouseleave', end);
+    el.addEventListener('mousedown', start); el.addEventListener('mouseup', end); el.addEventListener('mouseleave', end);
   }
-
   bindTouch('btnLeft', () => { keys.left = true; }, () => { keys.left = false; });
   bindTouch('btnRight', () => { keys.right = true; }, () => { keys.right = false; });
   bindTouch('btnJump', () => { if (!keys.jump) keys.jumpPressed = true; keys.jump = true; }, () => { keys.jump = false; });
 
   window.addEventListener('resize', () => render());
-
-  // ---------- INIT ----------
   window.onload = () => {
     loadLevel(currentLevel);
     updateRecCount();
