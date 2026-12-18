@@ -508,6 +508,22 @@
     .controls-bar { margin-top: 38px !important; margin-bottom: 8px !important; }
     .ad-banner-section { margin-top: 8px !important; padding-top: 4px !important; border-top: none !important; padding-bottom: 28px; }
   }
+
+  /* Edge-to-Edge Fullscreen (No black bars in landscape!) */
+  .app.pseudo-fullscreen canvas#gameCanvas, .app:fullscreen canvas#gameCanvas {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    body, html, .app { width: 100vw; height: 100vh; overflow: hidden; }
+    .main-content { padding: 0 !important; margin: 0 !important; height: 100vh; }
+    .stage-wrap { width: 100vw !important; height: 100vh !important; max-width: 100vw !important; border-radius: 0 !important; }
+    canvas#gameCanvas { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; object-fit: cover !important; }
+  }
 </style>
 </head>
 <body>
@@ -669,9 +685,12 @@
           <button class="btn gold" id="buyEyeBtn">কিনুন (🪙 60)</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
-          <button class="btn active" id="skinFilterAll" style="font-size:11px; padding:5px 10px;">সব (56)</button>
-          <button class="btn" id="skinFilterOwned" style="font-size:11px; padding:5px 10px;">কেনা আছে</button>
-          <button class="btn" id="skinFilterExpensive" style="font-size:11px; padding:5px 10px;">এলিট / দামি</button>
+          <button class="btn active" id="skinFilterAll" style="font-size:11px; padding:5px 9px;">সব (111)</button>
+          <button class="btn" id="skinFilterHuman" style="font-size:11px; padding:5px 9px;">🧑 পুতুল</button>
+          <button class="btn" id="skinFilterAlien" style="font-size:11px; padding:5px 9px;">👽 এলিয়েন</button>
+          <button class="btn" id="skinFilterAnimal" style="font-size:11px; padding:5px 9px;">🐱 পশু</button>
+          <button class="btn" id="skinFilterOwned" style="font-size:11px; padding:5px 9px;">কেনা</button>
+          <button class="btn" id="skinFilterExpensive" style="font-size:11px; padding:5px 9px;">এলিট</button>
         </div>
         <div class="skin-grid" id="skinGrid"></div>
       </div>
@@ -975,7 +994,62 @@
     { id: 'sk_47', name: 'অমর লিচ', price: 4320, body: '#14532d', eye: '#f43f5e', horn: '#86efac', emoji: '☠️', acc: 'halo' },
     { id: 'sk_48', name: 'মাস্টার অব শেড', price: 4800, body: '#09090b', eye: '#facc15', horn: '#ef4444', emoji: '🦇', acc: 'aura' },
     { id: 'sk_49', name: 'অ্যালটিমেট টাইটান', price: 5400, body: '#f59e0b', eye: '#7f1d1d', horn: '#fef08a', emoji: '🏆', acc: 'crown' },
-    { id: 'sk_50', name: 'ডেভিল গড ৯৯৯', price: 6000, body: '#dc2626', eye: '#fde047', horn: '#ffffff', emoji: '🔱', acc: 'crown' }
+    { id: 'sk_50', name: 'ডেভিল গড ৯৯৯', price: 6000, body: '#dc2626', eye: '#fde047', horn: '#ffffff', emoji: '🔱', acc: 'crown', kind: 'alien' },
+    { id: 'doll_01', name: 'রাহুল (পুতুল)', price: 0, body: '#2563eb', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑', acc: 'cap', kind: 'human' },
+    { id: 'doll_02', name: 'মিনা (মেয়ে পুতুল)', price: 140, body: '#ec4899', eye: '#0f172a', horn: '#f5c6a5', emoji: '👧', acc: 'bow', kind: 'human' },
+    { id: 'doll_03', name: 'পুলিশ অফিসার', price: 190, body: '#1e3a8a', eye: '#0f172a', horn: '#f5c6a5', emoji: '👮', acc: 'cap', kind: 'human' },
+    { id: 'doll_04', name: 'ডাক্তার বাবু', price: 210, body: '#f8fafc', eye: '#0f172a', horn: '#f5c6a5', emoji: '👨‍⚕️', acc: 'band', kind: 'human' },
+    { id: 'doll_05', name: 'ফায়ার ফাইটার', price: 240, body: '#dc2626', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑‍🚒', acc: 'helmet', kind: 'human' },
+    { id: 'doll_06', name: 'শেফ (বাবুর্চি)', price: 250, body: '#e2e8f0', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑‍🍳', acc: 'cap', kind: 'human' },
+    { id: 'doll_07', name: 'কৃষক ভাই', price: 180, body: '#65a30d', eye: '#0f172a', horn: '#e8b691', emoji: '🧑‍🌾', acc: 'cap', kind: 'human' },
+    { id: 'doll_08', name: 'স্কুল ছাত্র', price: 160, body: '#0ea5e9', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑‍🎓', acc: 'hair', kind: 'human' },
+    { id: 'doll_09', name: 'ফুটবলার ১০', price: 320, body: '#16a34a', eye: '#0f172a', horn: '#e8b691', emoji: '⚽', acc: 'band', kind: 'human' },
+    { id: 'doll_10', name: 'ক্রিকেট হিরো', price: 340, body: '#1d4ed8', eye: '#0f172a', horn: '#e8b691', emoji: '🏏', acc: 'helmet', kind: 'human' },
+    { id: 'doll_11', name: 'বক্সিং চ্যাম্প', price: 360, body: '#b91c1c', eye: '#0f172a', horn: '#d6a17c', emoji: '🥊', acc: 'band', kind: 'human' },
+    { id: 'doll_12', name: 'কাউবয়', price: 380, body: '#92400e', eye: '#0f172a', horn: '#f5c6a5', emoji: '🤠', acc: 'hat', kind: 'human' },
+    { id: 'doll_13', name: 'পাইলট', price: 420, body: '#334155', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑‍✈️', acc: 'visor', kind: 'human' },
+    { id: 'doll_14', name: 'ইঞ্জিনিয়ার', price: 290, body: '#f59e0b', eye: '#0f172a', horn: '#f5c6a5', emoji: '👷', acc: 'helmet', kind: 'human' },
+    { id: 'doll_15', name: 'নভোচারী', price: 540, body: '#cbd5e1', eye: '#38bdf8', horn: '#e2e8f0', emoji: '🧑‍🚀', acc: 'visor', kind: 'human' },
+    { id: 'doll_16', name: 'রকস্টার গিটার', price: 460, body: '#7c3aed', eye: '#0f172a', horn: '#f5c6a5', emoji: '🧑‍🎤', acc: 'visor', kind: 'human' },
+    { id: 'doll_17', name: 'রাজকুমারী', price: 520, body: '#f472b6', eye: '#0f172a', horn: '#fde2cf', emoji: '👸', acc: 'crown', kind: 'human' },
+    { id: 'doll_18', name: 'জলদস্যু ক্যাপ্টেন', price: 480, body: '#0f172a', eye: '#facc15', horn: '#e8b691', emoji: '🏴‍☠️', acc: 'hat', kind: 'human' },
+    { id: 'doll_19', name: 'আর্মি কমান্ডো', price: 580, body: '#3f6212', eye: '#0f172a', horn: '#d6a17c', emoji: '🪖', acc: 'helmet', kind: 'human' },
+    { id: 'doll_20', name: 'রাজা মহারাজা', price: 680, body: '#a16207', eye: '#0f172a', horn: '#f5c6a5', emoji: '🤴', acc: 'crown', kind: 'human' },
+    { id: 'alien_01', name: 'সবুজ এলিয়েন', price: 260, body: '#22c55e', eye: '#020617', horn: '#86efac', emoji: '👽', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_02', name: 'নীল মঙ্গলগ্রহী', price: 340, body: '#38bdf8', eye: '#0f172a', horn: '#bae6fd', emoji: '🛸', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_03', name: 'বেগুনি এক্সটি', price: 410, body: '#a855f7', eye: '#fef08a', horn: '#e9d5ff', emoji: '👾', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_04', name: 'সাইক্লপস (এক চোখ)', price: 470, body: '#14b8a6', eye: '#ef4444', horn: '#99f6e4', emoji: '🧿', acc: 'cyclops', kind: 'alien' },
+    { id: 'alien_05', name: 'নিওন সাইবার এলিয়েন', price: 620, body: '#0f172a', eye: '#22d3ee', horn: '#f43f5e', emoji: '🤖', acc: 'visor', kind: 'alien' },
+    { id: 'alien_06', name: 'গোল্ডেন স্টার এলিয়েন', price: 780, body: '#eab308', eye: '#0f172a', horn: '#fef08a', emoji: '🌟', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_07', name: 'প্লাজমা বিস্ট', price: 890, body: '#f43f5e', eye: '#ffffff', horn: '#fda4af', emoji: '☄️', acc: 'aura', kind: 'alien' },
+    { id: 'alien_08', name: 'আইস এলিয়েন', price: 720, body: '#67e8f9', eye: '#083344', horn: '#ecfeff', emoji: '🧊', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_09', name: 'মুন ওয়াকার', price: 650, body: '#94a3b8', eye: '#a855f7', horn: '#e2e8f0', emoji: '🌙', acc: 'halo', kind: 'alien' },
+    { id: 'alien_10', name: 'ব্ল্যাকহোল এলিয়েন', price: 1150, body: '#020617', eye: '#c084fc', horn: '#38bdf8', emoji: '🕳️', acc: 'aura', kind: 'alien' },
+    { id: 'alien_11', name: 'টক্সিক মিউট্যান্ট', price: 540, body: '#84cc16', eye: '#4a044e', horn: '#bef264', emoji: '☢️', acc: 'antenna', kind: 'alien' },
+    { id: 'alien_12', name: 'রোবো টার্মিনেটর', price: 960, body: '#475569', eye: '#ef4444', horn: '#94a3b8', emoji: '🦾', acc: 'visor', kind: 'alien' },
+    { id: 'alien_13', name: 'কসমিক লর্ড', price: 1350, body: '#4338ca', eye: '#fde047', horn: '#38bdf8', emoji: '🌌', acc: 'halo', kind: 'alien' },
+    { id: 'alien_14', name: 'ফায়ার অ্যাস্ট্রাল', price: 1080, body: '#ea580c', eye: '#fef08a', horn: '#fdba74', emoji: '🔥', acc: 'aura', kind: 'alien' },
+    { id: 'alien_15', name: 'এলিয়েন সম্রাট', price: 1600, body: '#581c87', eye: '#22d3ee', horn: '#facc15', emoji: '👑', acc: 'crown', kind: 'alien' },
+    { id: 'ani_01', name: 'মিষ্টি বিড়াল', price: 200, body: '#f59e0b', eye: '#0f172a', horn: '#fef3c7', emoji: '🐱', acc: 'ears', kind: 'animal' },
+    { id: 'ani_02', name: 'বুদ্ধিমান কুকুর', price: 220, body: '#b45309', eye: '#0f172a', horn: '#fde68a', emoji: '🐶', acc: 'ears', kind: 'animal' },
+    { id: 'ani_03', name: 'সাদা খরগোশ', price: 230, body: '#f8fafc', eye: '#ec4899', horn: '#fbcfe8', emoji: '🐰', acc: 'bunny', kind: 'animal' },
+    { id: 'ani_04', name: 'কিউট পান্ডা', price: 320, body: '#ffffff', eye: '#000000', horn: '#111827', emoji: '🐼', acc: 'ears', kind: 'animal' },
+    { id: 'ani_05', name: 'ভালুক মশাই', price: 280, body: '#78350f', eye: '#0f172a', horn: '#d97706', emoji: '🐻', acc: 'ears', kind: 'animal' },
+    { id: 'ani_06', name: 'বনের রাজা সিংহ', price: 460, body: '#d97706', eye: '#0f172a', horn: '#78350f', emoji: '🦁', acc: 'mane', kind: 'animal' },
+    { id: 'ani_07', name: 'রয়্যাল বাঘ', price: 490, body: '#ea580c', eye: '#fef08a', horn: '#111827', emoji: '🐯', acc: 'ears', kind: 'animal' },
+    { id: 'ani_08', name: 'দুষ্টু বানর', price: 260, body: '#92400e', eye: '#0f172a', horn: '#fcd34d', emoji: '🐵', acc: 'ears', kind: 'animal' },
+    { id: 'ani_09', name: 'চালাক শেয়াল', price: 350, body: '#f97316', eye: '#0f172a', horn: '#ffffff', emoji: '🦊', acc: 'ears', kind: 'animal' },
+    { id: 'ani_10', name: 'সবুজ ব্যাঙ', price: 210, body: '#16a34a', eye: '#0f172a', horn: '#bbf7d0', emoji: '🐸', acc: 'ears', kind: 'animal' },
+    { id: 'ani_11', name: 'পেঙ্গুইন', price: 310, body: '#1e293b', eye: '#0f172a', horn: '#f8fafc', emoji: '🐧', acc: 'none', kind: 'animal' },
+    { id: 'ani_12', name: 'রাতের পেঁচা', price: 340, body: '#6b7280', eye: '#facc15', horn: '#e5e7eb', emoji: '🦉', acc: 'ears', kind: 'animal' },
+    { id: 'ani_13', name: 'হিংস্র নেকড়ে', price: 440, body: '#475569', eye: '#ef4444', horn: '#cbd5e1', emoji: '🐺', acc: 'ears', kind: 'animal' },
+    { id: 'ani_14', name: 'বিরাট হাতি', price: 520, body: '#64748b', eye: '#0f172a', horn: '#cbd5e1', emoji: '🐘', acc: 'ears', kind: 'animal' },
+    { id: 'ani_15', name: 'সবুজ কুমির', price: 480, body: '#15803d', eye: '#fef08a', horn: '#86efac', emoji: '🐊', acc: 'ears', kind: 'animal' },
+    { id: 'ani_16', name: 'গোলাপি শূকরছানা', price: 240, body: '#f472b6', eye: '#0f172a', horn: '#fbcfe8', emoji: '🐷', acc: 'ears', kind: 'animal' },
+    { id: 'ani_17', name: 'সুন্দর গরু', price: 260, body: '#f1f5f9', eye: '#0f172a', horn: '#78350f', emoji: '🐮', acc: 'ears', kind: 'animal' },
+    { id: 'ani_18', name: 'সোনালী ড্রাগন', price: 1200, body: '#eab308', eye: '#7f1d1d', horn: '#ef4444', emoji: '🐉', acc: 'crown', kind: 'animal' },
+    { id: 'ani_19', name: 'ব্লাক প্যান্থার', price: 850, body: '#09090b', eye: '#22d3ee', horn: '#334155', emoji: '🐆', acc: 'ears', kind: 'animal' },
+    { id: 'ani_20', name: 'হিরার ইউনিকর্ন', price: 1450, body: '#e0e7ff', eye: '#ec4899', horn: '#facc15', emoji: '🦄', acc: 'halo', kind: 'animal' }
   ];
 
   const ACHIEVEMENTS = [
@@ -1132,8 +1206,8 @@
     cleared: {},
     coins: 20,
     spyEyes: 3,
-    ownedSkins: ['classic'],
-    equippedSkin: 'classic',
+    ownedSkins: ['classic', 'doll_01'],
+    equippedSkin: 'doll_01',
     achievements: {},
     streak: 0,
     lastDailyDone: '',
@@ -1232,16 +1306,16 @@
   ];
 
   const BIOME_WORLDS = [
-    { name: '🌑 অন্ধকার গুহা', bg1: '#1a1f2e', bg2: '#090b10', floor: '#2b3345', floorTop: '#64748b', fog: 'rgba(148,163,184,0.14)', door: '#e2e8f0', pattern: 'brick', depth: 'cave' },
-    { name: '🌋 লাভা আগ্নেয়গিরি', bg1: '#3d100c', bg2: '#140404', floor: '#4a1d17', floorTop: '#f97316', fog: 'rgba(249,115,22,0.16)', door: '#fed7aa', pattern: 'hazard', depth: 'volcano' },
-    { name: '❄️ বরফের রাজ্য', bg1: '#0f2f47', bg2: '#071522', floor: '#1e4b68', floorTop: '#7dd3fc', fog: 'rgba(186,230,253,0.18)', door: '#f0f9ff', pattern: 'stone', depth: 'ice' },
-    { name: '🪦 ভৌতিক কবরস্থান', bg1: '#1f1930', bg2: '#0b0812', floor: '#2f2940', floorTop: '#a855f7', fog: 'rgba(192,132,252,0.15)', door: '#f3e8ff', pattern: 'brick', depth: 'grave' },
-    { name: '🤖 সাইবার ল্যাব', bg1: '#0a2633', bg2: '#030d14', floor: '#133c4d', floorTop: '#22d3ee', fog: 'rgba(34,211,238,0.14)', door: '#cffafe', pattern: 'stripes', depth: 'cyber' },
-    { name: '☣️ বিষাক্ত জঙ্গল', bg1: '#122b18', bg2: '#061209', floor: '#1d4026', floorTop: '#84cc16', fog: 'rgba(132,204,22,0.15)', door: '#ecfccb', pattern: 'stone', depth: 'jungle' },
-    { name: '🏜️ মরুভূমির পিরামিড', bg1: '#3e2912', bg2: '#180e05', floor: '#5c3f1d', floorTop: '#facc15', fog: 'rgba(250,204,21,0.14)', door: '#fef9c3', pattern: 'brick', depth: 'desert' },
-    { name: '☁️ মেঘের দুর্গ', bg1: '#1c2b4a', bg2: '#0c1426', floor: '#2e4369', floorTop: '#93c5fd', fog: 'rgba(219,234,254,0.18)', door: '#ffffff', pattern: 'stone', depth: 'sky' },
-    { name: '🩸 রক্তিম নরক', bg1: '#420912', bg2: '#140205', floor: '#54121d', floorTop: '#f43f5e', fog: 'rgba(244,63,94,0.16)', door: '#ffe4e6', pattern: 'hazard', depth: 'abyss' },
-    { name: '🏙️ ছায়া শহর', bg1: '#181829', bg2: '#080812', floor: '#272740', floorTop: '#818cf8', fog: 'rgba(129,140,248,0.14)', door: '#e0e7ff', pattern: 'stripes', depth: 'city' }
+    { name: '🌳 সবুজ গ্রামের পথ', bg1: '#38bdf8', bg2: '#bae6fd', floor: '#7c5333', floorTop: '#22c55e', fog: 'rgba(255,255,255,0.22)', door: '#fef08a', pattern: 'stone', depth: 'village', sun: '#fef08a' },
+    { name: '🏙️ ব্যস্ত শহরের রাস্তা', bg1: '#60a5fa', bg2: '#dbeafe', floor: '#334155', floorTop: '#64748b', fog: 'rgba(226,232,240,0.2)', door: '#fde047', pattern: 'brick', depth: 'city', sun: '#fef9c3' },
+    { name: '🌅 গোধূলির সূর্যাস্ত', bg1: '#f97316', bg2: '#fde68a', floor: '#6b4226', floorTop: '#84cc16', fog: 'rgba(254,215,170,0.22)', door: '#ffffff', pattern: 'stone', depth: 'sunset', sun: '#fff7ed' },
+    { name: '🌧️ বৃষ্টির দুপুর', bg1: '#475569', bg2: '#94a3b8', floor: '#3f3f46', floorTop: '#16a34a', fog: 'rgba(203,213,225,0.24)', door: '#fef08a', pattern: 'brick', depth: 'rainy', sun: '#e2e8f0' },
+    { name: '🏖️ সমুদ্র সৈকত', bg1: '#0ea5e9', bg2: '#e0f2fe', floor: '#ca8a04', floorTop: '#fde047', fog: 'rgba(255,255,255,0.2)', door: '#fff', pattern: 'stone', depth: 'beach', sun: '#fef08a' },
+    { name: '🌲 গভীর সবুজ বন', bg1: '#15803d', bg2: '#86efac', floor: '#5c3a21', floorTop: '#16a34a', fog: 'rgba(220,252,231,0.2)', door: '#fef9c3', pattern: 'brick', depth: 'forest', sun: '#fef08a' },
+    { name: '🏜️ মরুভূমির বালুপথ', bg1: '#fb923c', bg2: '#fef08a', floor: '#92400e', floorTop: '#f59e0b', fog: 'rgba(254,240,138,0.2)', door: '#fff', pattern: 'stone', depth: 'desert', sun: '#fffbeb' },
+    { name: '❄️ তুষারের পাহাড়', bg1: '#0284c7', bg2: '#e0f2fe', floor: '#475569', floorTop: '#f1f5f9', fog: 'rgba(241,245,249,0.26)', door: '#fde047', pattern: 'stone', depth: 'ice', sun: '#ffffff' },
+    { name: '🌆 রাতের আলো শহর', bg1: '#0f172a', bg2: '#1e293b', floor: '#1e293b', floorTop: '#475569', fog: 'rgba(148,163,184,0.16)', door: '#fef08a', pattern: 'brick', depth: 'nightcity', sun: '#f8fafc' },
+    { name: '🌄 সকালের পাহাড়ি পথ', bg1: '#3b82f6', bg2: '#fef3c7', floor: '#713f12', floorTop: '#4ade80', fog: 'rgba(255,255,255,0.2)', door: '#fef08a', pattern: 'stone', depth: 'mountain', sun: '#fef08a' }
   ];
 
   function buildTheme(lvl, rng, isBoss) {
@@ -1433,7 +1507,19 @@
 
     const platforms = [], spikes = [], saws = [], crushers = [], springs = [];
     const lasers = [], fallBlocks = [], boulders = [], darts = [], baits = [], fakeDoors = [], checkpoints = [];
-    const acidDrops = [], claws = [], pendulums = [], mines = [], realCoins = [], bossFireballs = [];
+    const acidDrops = [], claws = [], pendulums = [], mines = [], realCoins = [], bossFireballs = [], extraTraps = [];
+    const EXTRA_TRAP_TYPES = [
+      'bear_trap','electric_wire','falling_piano','broken_glass','manhole_open',
+      'car_horn_dash','bowling_ball','cactus_pop','bee_swarm','anvil_drop',
+      'steam_vent','banana_slip','coconut_drop','fire_hydrant','rolling_tire',
+      'swinging_lamp','crow_swoop','ice_icicle','spring_spike_wall','lightning_strike'
+    ];
+    const EXTRA_TRAP_ICONS = {
+      bear_trap:'🪤', electric_wire:'⚡', falling_piano:'🎹', broken_glass:'💎', manhole_open:'💨',
+      car_horn_dash:'🚕', bowling_ball:'🎳', cactus_pop:'🌵', bee_swarm:'🐝', anvil_drop:'⬛',
+      steam_vent:'♨️', banana_slip:'🍌', coconut_drop:'🥥', fire_hydrant:'🚿', rolling_tire:'🛞',
+      swinging_lamp:'💡', crow_swoop:'🐦‍⬛', ice_icicle:'🧊', spring_spike_wall:'🧱', lightning_strike:'🌩️'
+    };
     const isDarkLevel = (!isBoss && lvl % 7 === 0);
     const weatherTypes = ['none', 'rain', 'snow', 'embers', 'storm'];
     const weather = weatherTypes[Math.floor(rng() * weatherTypes.length)];
@@ -1609,6 +1695,21 @@
       }
 
       if (i % 2 === 0) realCoins.push({ x: cx - Math.floor(w * 0.5), y: cy - 72, r: 12, collected: false });
+      if (i % 3 === 1) {
+        const et = EXTRA_TRAP_TYPES[Math.floor(rng() * EXTRA_TRAP_TYPES.length)];
+        const tx = cx - Math.floor(w * 0.45);
+        const mode = ['falling_piano','electric_wire','bowling_ball','anvil_drop','coconut_drop','ice_icicle','lightning_strike','swinging_lamp'].includes(et) ? 'drop'
+          : (['car_horn_dash','bee_swarm','steam_vent','rolling_tire','crow_swoop'].includes(et) ? 'dash' : 'pop');
+        extraTraps.push({
+          kind: et, icon: EXTRA_TRAP_ICONS[et], mode,
+          x: mode === 'dash' ? tx + 130 : tx,
+          origX: mode === 'dash' ? tx + 130 : tx,
+          y: mode === 'drop' ? cy - 230 : (mode === 'dash' ? cy - 40 : cy - 8),
+          origY: mode === 'drop' ? cy - 230 : (mode === 'dash' ? cy - 40 : cy - 8),
+          floorY: cy, vx: mode === 'dash' ? -(260 + diff * 120) : 0, vy: 0,
+          r: 22, state: 'hidden', timer: 0, triggerDist: mode === 'dash' ? 185 : 95
+        });
+      }
 
       if (cy - 260 < minY) minY = cy - 260;
       if (cy + 260 > maxY) maxY = cy + 260;
@@ -1628,9 +1729,9 @@
 
     return {
       level: lvl, theme, worldW, minY, maxY, lowGravity, isBoss,
-      spawn: { x: 48, y: 398 },
+      spawn: { x: 48, y: 386 },
       bossWall: isBoss ? { x: -260, speed: 88 + diff * 42 } : null,
-      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, acidDrops, claws, pendulums, mines, realCoins, bossFireballs, isDarkLevel, weather, weatherParticles, door, props
+      platforms, spikes, saws, crushers, springs, lasers, fallBlocks, boulders, darts, baits, fakeDoors, checkpoints, acidDrops, claws, pendulums, mines, realCoins, bossFireballs, extraTraps, isDarkLevel, weather, weatherParticles, door, props
     };
   }
 
@@ -1668,7 +1769,7 @@
   let happyTimer = 0;
   let prankDoneThisLevel = false;
 
-  const player = { x: 48, y: 398, w: 46, h: 62, vx: 0, vy: 0, onGround: false, facing: 1, scaleX: 1, scaleY: 1, runCycle: 0 };
+  const player = { x: 48, y: 386, w: 50, h: 74, vx: 0, vy: 0, onGround: false, facing: 1, scaleX: 1, scaleY: 1, runCycle: 0 };
   const keys = { left: false, right: false, jump: false, jumpPressed: false };
 
   function loadLevel(lvl, isDaily = false) {
@@ -1704,6 +1805,7 @@
     levelData.pendulums.forEach(pn => { pn.angle = -1.15; pn.activeTimer = 0; pn.state = 'hidden'; });
     levelData.mines.forEach(mn => { mn.blastR = 0; mn.activeTimer = 0; mn.state = 'hidden'; });
     levelData.bossFireballs.length = 0;
+    if (levelData.extraTraps) levelData.extraTraps.forEach(et => { et.x = et.origX; et.y = et.origY; et.vx = et.mode === 'dash' ? et.vx : 0; et.vy = 0; et.state = 'hidden'; et.timer = 0; });
     slowMoTimer = 0; idleTimer = 0; deathCamTimer = 0; bossShootTimer = 3.0;
     shieldActive = (saved.shields > 0);
     doubleJumpAvail = (saved.doubleJumps > 0);
@@ -2166,6 +2268,32 @@
       }
     }
 
+    if (levelData.extraTraps) {
+      for (const et of levelData.extraTraps) {
+        if (et.state === 'hidden') {
+          if (Math.abs(pxCenter - et.origX) < et.triggerDist && Math.abs(pyCenter - et.floorY) < 150) {
+            et.state = 'active'; et.timer = et.mode === 'dash' ? 1.15 : 0.78;
+            if (et.mode === 'drop') et.vy = 160;
+            SFX.ambush(); triggerJumpScare(0.3); triggerShake(6, 0.14);
+          }
+        } else if (et.state === 'active') {
+          et.timer -= trapDt;
+          if (et.mode === 'drop') {
+            et.vy += 1550 * trapDt; et.y += et.vy * trapDt;
+            if (et.y >= et.floorY - 18) { et.y = et.floorY - 18; et.state = 'spent'; SFX.slam(); spawnParticles(et.x, et.floorY - 10, '#facc15', 14, 180); }
+          } else if (et.mode === 'dash') {
+            et.x += et.vx * trapDt;
+            if (et.timer <= 0) et.state = 'spent';
+          } else {
+            et.y = et.floorY - 46 * Math.min(1, (0.78 - et.timer) * 6);
+            if (et.timer <= 0) et.state = 'spent';
+          }
+          const dx = pxCenter - et.x, dy = pyCenter - et.y;
+          if (dx * dx + dy * dy < (et.r + 14) * (et.r + 14)) { killPlayer(); return; }
+        }
+      }
+    }
+
     for (const fd of levelData.fakeDoors) {
       if (fd.state === 'ready' && rectsOverlap(player, fd)) {
         fd.state = 'spent'; SFX.troll(); triggerJumpScare(0.42); triggerShake(9, 0.22);
@@ -2255,6 +2383,13 @@
     ctx.save();
     ctx.beginPath(); ctx.rect(px, p.y, p.w, p.h); ctx.clip();
     ctx.fillStyle = t.floor; ctx.fillRect(px, p.y, p.w, p.h);
+    // 3D Extruded Top Perspective Plane & Underside Depth Shadow
+    ctx.fillStyle = t.floorTop;
+    ctx.fillRect(px, p.y, p.w, 12);
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.fillRect(px, p.y, p.w, 3);
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.fillRect(px, p.y + p.h - 7, p.w, 7);
     ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 2;
     if (t.pattern === 'brick' || t.pattern === 'stone') {
       const bw = 42, bh = 22;
@@ -2299,31 +2434,51 @@
     grad.addColorStop(0, t.bg1); grad.addColorStop(1, t.bg2);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    // FAR PARALLAX BACKGROUND (0.16x depth)
+    // REAL-LIFE OUTDOOR SCENERY (Sun/Moon, Fluffy Clouds, Hills, Trees, City Windows, Streetlamps!)
     ctx.save();
-    const farOff = -(cameraX * 0.16) % 240;
-    ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    for (let x = farOff - 240; x < CANVAS_W + 240; x += 240) {
-      if (t.depth === 'desert') {
-        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.lineTo(x + 115, CANVAS_H - 185); ctx.lineTo(x + 230, CANVAS_H); ctx.closePath(); ctx.fill();
-      } else if (t.depth === 'city' || t.depth === 'cyber') {
-        ctx.fillRect(x + 14, CANVAS_H - 210, 62, 210);
-        ctx.fillRect(x + 92, CANVAS_H - 155, 48, 155);
-        ctx.fillRect(x + 156, CANVAS_H - 240, 70, 240);
-      } else if (t.depth === 'ice' || t.depth === 'volcano') {
-        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.lineTo(x + 70, CANVAS_H - 215); ctx.lineTo(x + 140, CANVAS_H - 95); ctx.lineTo(x + 195, CANVAS_H - 235); ctx.lineTo(x + 260, CANVAS_H); ctx.closePath(); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.quadraticCurveTo(x + 120, CANVAS_H - 210, x + 240, CANVAS_H); ctx.closePath(); ctx.fill();
-      }
+    // Sun or Moon with atmospheric halo
+    const sunX = CANVAS_W * 0.8, sunY = 66;
+    const sunHalo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 92);
+    sunHalo.addColorStop(0, t.sun || '#fef08a'); sunHalo.addColorStop(0.3, 'rgba(255,255,255,0.35)'); sunHalo.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sunHalo; ctx.beginPath(); ctx.arc(sunX, sunY, 92, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = t.sun || '#fef08a'; ctx.beginPath(); ctx.arc(sunX, sunY, 26, 0, Math.PI * 2); ctx.fill();
+
+    // Drifting fluffy real-world clouds
+    const clShift = (performance.now() * 0.012) % (CANVAS_W + 240);
+    ctx.fillStyle = t.depth === 'nightcity' ? 'rgba(148,163,184,0.18)' : 'rgba(255,255,255,0.72)';
+    for (let i = 0; i < 4; i++) {
+      const cx2 = ((i * 210 - clShift) + CANVAS_W * 2) % (CANVAS_W + 220) - 90;
+      const cy2 = 46 + (i % 2) * 32;
+      ctx.beginPath(); ctx.arc(cx2, cy2, 22, 0, Math.PI * 2); ctx.arc(cx2 + 20, cy2 - 8, 26, 0, Math.PI * 2); ctx.arc(cx2 + 44, cy2, 20, 0, Math.PI * 2); ctx.fill();
     }
-    // MID PARALLAX PILLARS / ARCHES / CHAINS (0.42x depth)
-    const midOff = -(cameraX * 0.42) % 220;
-    ctx.fillStyle = 'rgba(255,255,255,0.045)';
-    for (let x = midOff - 220; x < CANVAS_W + 220; x += 220) {
-      ctx.fillRect(x + 40, 0, 26, CANVAS_H);
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      ctx.fillRect(x + 142, 0, 12, 175);
-      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+
+    // Far Rolling Hills / Mountains (0.14x depth)
+    const farOff = -(cameraX * 0.14) % 280;
+    ctx.fillStyle = t.depth === 'desert' ? 'rgba(217,119,6,0.42)' : (t.depth === 'ice' ? 'rgba(226,232,240,0.48)' : (t.depth === 'nightcity' ? 'rgba(15,23,42,0.75)' : 'rgba(22,163,74,0.34)'));
+    for (let x = farOff - 280; x < CANVAS_W + 280; x += 280) {
+      ctx.beginPath(); ctx.moveTo(x, CANVAS_H); ctx.quadraticCurveTo(x + 140, CANVAS_H - 210, x + 280, CANVAS_H); ctx.closePath(); ctx.fill();
+    }
+
+    // Mid-ground Real-Life Trees / City Buildings with glowing windows (0.36x depth)
+    const midOff = -(cameraX * 0.36) % 210;
+    for (let x = midOff - 210; x < CANVAS_W + 210; x += 210) {
+      if (t.depth === 'city' || t.depth === 'nightcity') {
+        ctx.fillStyle = t.depth === 'nightcity' ? 'rgba(30,41,59,0.85)' : 'rgba(51,65,85,0.45)';
+        ctx.fillRect(x + 18, CANVAS_H - 185, 68, 185);
+        ctx.fillRect(x + 108, CANVAS_H - 135, 58, 135);
+        ctx.fillStyle = t.depth === 'nightcity' ? 'rgba(253,224,71,0.68)' : 'rgba(255,255,255,0.38)';
+        for (let wy = CANVAS_H - 170; wy < CANVAS_H - 30; wy += 24) {
+          ctx.fillRect(x + 28, wy, 12, 12); ctx.fillRect(x + 54, wy, 12, 12);
+        }
+      } else {
+        // Real-life tree trunk + leafy crown
+        ctx.fillStyle = 'rgba(120,53,15,0.58)';
+        ctx.fillRect(x + 62, CANVAS_H - 115, 14, 115);
+        ctx.fillStyle = t.depth === 'ice' ? 'rgba(241,245,249,0.65)' : (t.depth === 'desert' ? 'rgba(101,163,13,0.62)' : 'rgba(21,128,61,0.55)');
+        ctx.beginPath(); ctx.arc(x + 69, CANVAS_H - 130, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 48, CANVAS_H - 118, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 90, CANVAS_H - 118, 22, 0, Math.PI * 2); ctx.fill();
+      }
     }
     ctx.restore();
 
@@ -2547,6 +2702,21 @@
       ctx.restore();
     }
 
+    // 20 Extra Real-Life One-Time Ambush Traps
+    if (levelData.extraTraps) {
+      for (const et of levelData.extraTraps) {
+        const ghost = (spyEyeTimer > 0 && et.state === 'hidden');
+        if (!ghost && et.state !== 'active') continue;
+        ctx.save();
+        if (ghost) ctx.globalAlpha = 0.45;
+        ctx.fillStyle = et.kind === 'lightning_strike' ? 'rgba(250,204,21,0.5)' : 'rgba(239,68,68,0.28)';
+        ctx.beginPath(); ctx.arc(et.x, et.y, et.r + 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 32px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(et.icon, et.x, et.y);
+        ctx.restore();
+      }
+    }
+
     // Real Goal Door
     const d = levelData.door;
     ctx.save();
@@ -2575,88 +2745,154 @@
       ctx.fillText('😈', bx - 30, player.y + 34);
     }
 
-    // Player with Equipped Skin + Real-Life Ground Shadow & Rich Shading
+    // Bigger 3D-Shaded Doll / Human / Alien / Animal Character!
     if (state !== 'dead') {
+      const kind = skin.kind || (skin.id === 'classic' ? 'human' : 'human');
+      const isBlinking = (Math.floor(performance.now() / 160) % 24 === 0);
+      const bob = Math.abs(player.vx) > 20 && player.onGround ? Math.abs(Math.sin(player.runCycle * 2)) * -4 : Math.sin(performance.now() * 0.004) * 1.5;
+      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 10 : 0;
+      const eyeOff = player.facing * 4;
+      const skinTone = (kind === 'human' && skin.horn && skin.horn.startsWith('#f') || kind === 'human' && skin.horn && skin.horn.startsWith('#e') || kind === 'human' && skin.horn && skin.horn.startsWith('#d')) ? skin.horn : (kind === 'human' ? '#f5c6a5' : skin.body);
+
       ctx.save();
       ctx.translate(player.x + player.w / 2, player.y + player.h);
-      // Dynamic ground contact shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.38)';
-      ctx.beginPath(); ctx.ellipse(0, 1, player.onGround ? player.w * 0.52 : player.w * 0.3, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Realistic 3D Ground Contact Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath(); ctx.ellipse(0, 2, player.onGround ? 26 : 16, 6.5, 0, 0, Math.PI * 2); ctx.fill();
 
       ctx.scale(player.scaleX, player.scaleY);
-      const bob = Math.abs(player.vx) > 20 && player.onGround ? Math.abs(Math.sin(player.runCycle * 2)) * -3 : 0;
-      const swing = Math.abs(player.vx) > 20 && player.onGround ? Math.sin(player.runCycle) * 8 : 0;
       ctx.translate(0, bob);
 
-      // Skin Aura
+      // Optional Aura
       if (skin.acc === 'aura') {
-        const auraR = 36 + Math.sin(performance.now() * 0.01) * 4;
-        const aGrad = ctx.createRadialGradient(0, -player.h / 2, 10, 0, -player.h / 2, auraR);
-        aGrad.addColorStop(0, 'rgba(255,255,255,0)');
-        aGrad.addColorStop(1, skin.horn);
-        ctx.save(); ctx.globalAlpha = 0.42; ctx.fillStyle = aGrad;
-        ctx.beginPath(); ctx.arc(0, -player.h / 2, auraR, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        const auraR = 44 + Math.sin(performance.now() * 0.01) * 4;
+        const aGrad = ctx.createRadialGradient(0, -36, 8, 0, -36, auraR);
+        aGrad.addColorStop(0, 'rgba(255,255,255,0)'); aGrad.addColorStop(1, skin.horn);
+        ctx.save(); ctx.globalAlpha = 0.4; ctx.fillStyle = aGrad;
+        ctx.beginPath(); ctx.arc(0, -36, auraR, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
 
-      // Legs
-      ctx.fillStyle = skin.body;
-      ctx.beginPath(); ctx.roundRect(-15 + swing, -14, 11, 14, 3); ctx.fill();
-      ctx.beginPath(); ctx.roundRect(4 - swing, -14, 11, 14, 3); ctx.fill();
+      // Legs + Real Shoes
+      const legCol = kind === 'human' ? '#1e293b' : skin.body;
+      ctx.fillStyle = legCol;
+      ctx.beginPath(); ctx.roundRect(-12 + swing, -22, 10, 18, 4); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(2 - swing, -22, 10, 18, 4); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.roundRect(-14 + swing, -7, 13, 7, 3); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(1 - swing, -7, 13, 7, 3); ctx.fill();
 
-      // Main Body with Outline & Highlight
+      // Back Arm
       ctx.fillStyle = skin.body;
-      ctx.strokeStyle = skin.horn;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.roundRect(-player.w / 2, -player.h, player.w, player.h - 10, 11); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-21 - swing * 0.8, -46, 9, 20, 4.5); ctx.fill();
+
+      // 3D-Shaded Torso / Shirt
+      const bodyGrad = ctx.createLinearGradient(-15, -48, 16, -20);
+      bodyGrad.addColorStop(0, skin.body); bodyGrad.addColorStop(1, 'rgba(0,0,0,0.28)');
+      ctx.fillStyle = skin.body;
+      ctx.beginPath(); ctx.roundRect(-15, -49, 30, 30, 10); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.beginPath(); ctx.roundRect(3, -49, 12, 30, [0, 10, 10, 0]); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.beginPath(); ctx.roundRect(-player.w / 2 + 4, -player.h + 4, 8, player.h - 24, 4); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-12, -46, 7, 22, 4); ctx.fill();
 
-      // Horns
-      ctx.fillStyle = skin.horn;
-      ctx.beginPath(); ctx.moveTo(-17, -player.h + 4); ctx.lineTo(-25, -player.h - 13); ctx.lineTo(-7, -player.h + 2); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(17, -player.h + 4); ctx.lineTo(25, -player.h - 13); ctx.lineTo(7, -player.h + 2); ctx.closePath(); ctx.fill();
+      // Front Arm + Hand
+      ctx.fillStyle = skin.body;
+      ctx.beginPath(); ctx.roundRect(12 + swing * 0.8, -46, 9, 20, 4.5); ctx.fill();
+      ctx.fillStyle = skinTone;
+      ctx.beginPath(); ctx.arc(16.5 + swing * 0.8, -25, 4.5, 0, Math.PI * 2); ctx.fill();
 
-      // Eyes with natural blink
-      const isBlinking = (Math.floor(performance.now() / 160) % 24 === 0);
-      const eyeOff = player.facing * 5;
-      ctx.fillStyle = skin.eye;
-      if (skin.id === 'cool' || skin.acc === 'visor') {
-        ctx.beginPath(); ctx.roundRect(-16 + eyeOff, -player.h + 15, 32, 11, 3); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.fillRect(-12 + eyeOff, -player.h + 17, 10, 3);
-      } else if (isBlinking) {
-        ctx.fillRect(-12 + eyeOff, -player.h + 21, 9, 3);
-        ctx.fillRect(3 + eyeOff, -player.h + 21, 9, 3);
-      } else {
-        ctx.fillRect(-12 + eyeOff, -player.h + 16, 8, 11);
-        ctx.fillRect(4 + eyeOff, -player.h + 16, 8, 11);
+      // Animal Ears / Alien Antennae behind head
+      if (kind === 'animal') {
+        ctx.fillStyle = skin.body;
+        if (skin.acc === 'bunny') {
+          ctx.beginPath(); ctx.ellipse(-9, -86, 5, 13, -0.15, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(9, -86, 5, 13, 0.15, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(-14, -77, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(14, -77, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = skin.horn;
+          ctx.beginPath(); ctx.arc(-14, -77, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(14, -77, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (kind === 'alien') {
+        ctx.strokeStyle = skin.horn; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-8, -77); ctx.lineTo(-15, -90); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(8, -77); ctx.lineTo(15, -90); ctx.stroke();
+        ctx.fillStyle = skin.eye;
+        ctx.beginPath(); ctx.arc(-15, -91, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(15, -91, 4.5, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Unique chest badge / skin emoji so every store purchase is unmistakably visible!
-      if (skin.id !== 'classic') {
-        ctx.font = '700 16px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(skin.emoji, 0, -20);
-      }
+      // 3D Rounded Head
+      const headGrad = ctx.createRadialGradient(-6, -69, 4, 0, -64, 21);
+      headGrad.addColorStop(0, '#ffffff');
+      headGrad.addColorStop(0.2, skinTone);
+      headGrad.addColorStop(1, skinTone);
+      ctx.fillStyle = skinTone;
+      ctx.beginPath(); ctx.arc(0, -63, 19, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.24)';
+      ctx.beginPath(); ctx.ellipse(-6, -71, 7, 4, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, -63, 19, 0, Math.PI * 2); ctx.stroke();
 
-      // Character Expressions (fear sweat when tense, smile when happy!)
-      if (tensionLevel > 0.65 && state === 'play') {
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath(); ctx.ellipse(16, -player.h + 12, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
-      } else if (happyTimer > 0) {
-        ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(eyeOff, -player.h + 30, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-      }
-      // Top Accessory
-      if (skin.acc === 'crown') {
+      // Human Hair / Hat / Helmet / Cap / Bow
+      if (skin.acc === 'cap') {
+        ctx.fillStyle = skin.body;
+        ctx.beginPath(); ctx.arc(0, -67, 19, Math.PI, 0); ctx.fill();
+        ctx.fillRect(player.facing > 0 ? -4 : -22, -68, 26, 5);
+      } else if (skin.acc === 'helmet' || skin.acc === 'hat') {
+        ctx.fillStyle = skin.acc === 'helmet' ? '#facc15' : '#78350f';
+        ctx.beginPath(); ctx.arc(0, -67, 20, Math.PI, 0); ctx.fill();
+        ctx.fillRect(-23, -68, 46, 5);
+      } else if (skin.acc === 'bow') {
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath(); ctx.arc(-10, -80, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(10, -80, 6, 0, Math.PI * 2); ctx.fill();
+      } else if (skin.acc === 'crown') {
         ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(-14, -player.h); ctx.lineTo(-12, -player.h - 16); ctx.lineTo(0, -player.h - 8); ctx.lineTo(12, -player.h - 16); ctx.lineTo(14, -player.h); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-13, -78); ctx.lineTo(-11, -92); ctx.lineTo(0, -84); ctx.lineTo(11, -92); ctx.lineTo(13, -78); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (skin.acc === 'halo') {
         ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.ellipse(0, -player.h - 15, 17, 5.5, 0, 0, Math.PI * 2); ctx.stroke();
-      } else if (skin.acc === 'band') {
-        ctx.fillStyle = skin.horn;
-        ctx.fillRect(-player.w / 2, -player.h + 7, player.w, 6.5);
+        ctx.beginPath(); ctx.ellipse(0, -87, 16, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (kind === 'human') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(0, -67, 18.5, Math.PI * 1.05, Math.PI * -0.05); ctx.fill();
+      }
+
+      // Expressive Eyes & Cute Cheeks
+      ctx.fillStyle = skin.eye;
+      if (skin.acc === 'visor' || skin.id === 'cool') {
+        ctx.beginPath(); ctx.roundRect(-14 + eyeOff * 0.6, -67, 28, 10, 4); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.38)'; ctx.fillRect(-10 + eyeOff * 0.6, -65, 9, 3);
+      } else if (skin.acc === 'cyclops') {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(eyeOff * 0.5, -63, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = skin.eye; ctx.beginPath(); ctx.arc(eyeOff * 0.8, -63, 4.2, 0, Math.PI * 2); ctx.fill();
+      } else if (isBlinking) {
+        ctx.fillRect(-10 + eyeOff * 0.6, -63, 7, 2.5);
+        ctx.fillRect(3 + eyeOff * 0.6, -63, 7, 2.5);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-6 + eyeOff * 0.6, -63, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(6 + eyeOff * 0.6, -63, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = skin.eye;
+        ctx.beginPath(); ctx.arc(-5.5 + eyeOff * 0.8, -63, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(6.5 + eyeOff * 0.8, -63, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Rosy cheeks + Expression (sweat / smile)
+      if (kind === 'human') {
+        ctx.fillStyle = 'rgba(244,63,94,0.32)';
+        ctx.beginPath(); ctx.arc(-11, -56, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(11, -56, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2;
+      if (tensionLevel > 0.65 && state === 'play') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.ellipse(17, -70, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(eyeOff * 0.6, -54, 4, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(eyeOff * 0.6, -56, 5.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
       }
       ctx.restore();
     }
@@ -2811,13 +3047,22 @@
   const skinFilterAll = document.getElementById('skinFilterAll');
   const skinFilterOwned = document.getElementById('skinFilterOwned');
   const skinFilterExpensive = document.getElementById('skinFilterExpensive');
+  const skinFilterHuman = document.getElementById('skinFilterHuman');
+  const skinFilterAlien = document.getElementById('skinFilterAlien');
+  const skinFilterAnimal = document.getElementById('skinFilterAnimal');
   function setSkinFilter(f) {
     skinFilter = f;
     if (skinFilterAll) skinFilterAll.classList.toggle('active', f === 'all');
+    if (skinFilterHuman) skinFilterHuman.classList.toggle('active', f === 'human');
+    if (skinFilterAlien) skinFilterAlien.classList.toggle('active', f === 'alien');
+    if (skinFilterAnimal) skinFilterAnimal.classList.toggle('active', f === 'animal');
     if (skinFilterOwned) skinFilterOwned.classList.toggle('active', f === 'owned');
     if (skinFilterExpensive) skinFilterExpensive.classList.toggle('active', f === 'expensive');
     renderSkins();
   }
+  if (skinFilterHuman) skinFilterHuman.addEventListener('click', () => setSkinFilter('human'));
+  if (skinFilterAlien) skinFilterAlien.addEventListener('click', () => setSkinFilter('alien'));
+  if (skinFilterAnimal) skinFilterAnimal.addEventListener('click', () => setSkinFilter('animal'));
   if (skinFilterAll) skinFilterAll.addEventListener('click', () => setSkinFilter('all'));
   if (skinFilterOwned) skinFilterOwned.addEventListener('click', () => setSkinFilter('owned'));
   if (skinFilterExpensive) skinFilterExpensive.addEventListener('click', () => setSkinFilter('expensive'));
@@ -2825,6 +3070,9 @@
   function renderSkins() {
     skinGrid.innerHTML = '';
     const list = SKINS.filter(sk => {
+      if (skinFilter === 'human') return sk.kind === 'human';
+      if (skinFilter === 'alien') return sk.kind === 'alien';
+      if (skinFilter === 'animal') return sk.kind === 'animal';
       if (skinFilter === 'owned') return saved.ownedSkins.includes(sk.id);
       if (skinFilter === 'expensive') return sk.price >= 1500;
       return true;
@@ -2933,7 +3181,7 @@
   });
 
   // ---------- EVENTS ----------
-  startPlayBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); gameStarted = true; startOverlay.classList.add('hidden'); });
+  startPlayBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); gameStarted = true; startOverlay.classList.add('hidden'); if (!document.fullscreenElement && !appRoot.classList.contains('pseudo-fullscreen')) toggleFullscreen(); });
   startDailyBtn.addEventListener('click', () => { ensureAudio(); SFX.click(); loadLevel(getDailyLevelNumber(), true); gameStarted = true; startOverlay.classList.add('hidden'); });
   startLevelsBtn.addEventListener('click', openLevelsModal);
   nextLevelBtn.addEventListener('click', () => {
