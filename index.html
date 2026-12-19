@@ -119,7 +119,7 @@
     background: rgba(51,65,85,0.9); border: 2px solid rgba(255,255,255,0.22);
     color: #fff; font-size: 22px; font-weight: 900; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    touch-action: manipulation;
+    touch-action: none; -webkit-user-select: none; user-select: none;
   }
   .ctrl-btn:active, .ctrl-btn.pressed { background: #64748b; transform: scale(0.94); }
   .ctrl-btn.jump {
@@ -218,18 +218,28 @@
   .app.pseudo-fullscreen .topbar-left, .app:fullscreen .topbar-left,
   .app.pseudo-fullscreen .topbar-right, .app:fullscreen .topbar-right { pointer-events: auto; }
   .app.pseudo-fullscreen .controls-bar, .app:fullscreen .controls-bar {
-    position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: none; margin: 0;
-    background: transparent; border: none; padding: 0; pointer-events: none; z-index: 50;
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom, 16px));
+    left: max(22px, env(safe-area-inset-left, 20px));
+    right: max(22px, env(safe-area-inset-right, 20px));
+    width: auto; max-width: none; margin: 0;
+    background: transparent; border: none; padding: 0; pointer-events: none; z-index: 55;
+    box-sizing: border-box;
   }
-  .app.pseudo-fullscreen .ctrl-group, .app:fullscreen .ctrl-group { pointer-events: auto; }
+  .app.pseudo-fullscreen .ctrl-group, .app:fullscreen .ctrl-group { pointer-events: auto; align-items: flex-end; gap: 12px; }
   .app.pseudo-fullscreen .ctrl-btn, .app:fullscreen .ctrl-btn {
-    width: 62px; min-width: 62px; height: 62px; border-radius: 50%;
-    background: rgba(15,23,42,0.52); backdrop-filter: blur(4px);
-    border: 2px solid rgba(255,255,255,0.45);
+    width: 58px; min-width: 58px; height: 58px; border-radius: 50%;
+    background: rgba(15,23,42,0.6); backdrop-filter: blur(4px);
+    border: 2px solid rgba(255,255,255,0.5); font-size: 20px;
   }
   .app.pseudo-fullscreen .ctrl-btn.jump, .app:fullscreen .ctrl-btn.jump {
-    width: 74px; min-width: 74px; height: 74px;
-    background: rgba(220,38,38,0.68);
+    width: 68px; min-width: 68px; height: 68px;
+    background: rgba(220,38,38,0.78); font-size: 24px;
+  }
+  .app.pseudo-fullscreen .ctrl-btn.emote-mini, .app:fullscreen .ctrl-btn.emote-mini {
+    width: 44px; min-width: 44px; height: 44px; font-size: 18px;
+    position: fixed; right: max(34px, env(safe-area-inset-right, 30px));
+    bottom: calc(max(18px, env(safe-area-inset-bottom, 16px)) + 80px);
   }
   .app.pseudo-fullscreen .ctrl-label, .app:fullscreen .ctrl-label { display: none; }
 
@@ -237,11 +247,24 @@
     .ad-banner-section { display: none !important; }
     .main-content { padding: 0; width: 100vw; height: 100vh; }
     .stage-wrap { width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none; aspect-ratio: unset; }
-    .topbar { position: fixed; top: 0; left: 0; right: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55), transparent); border: none; }
-    .controls-bar { position: fixed; bottom: 12px; left: 14px; right: 14px; max-width: none; margin: 0; background: transparent; border: none; padding: 0; pointer-events: none; z-index: 50; }
-    .ctrl-group { pointer-events: auto; }
-    .ctrl-btn { width: 60px; min-width: 60px; height: 60px; border-radius: 50%; background: rgba(15,23,42,0.5); border: 2px solid rgba(255,255,255,0.42); }
-    .ctrl-btn.jump { width: 70px; min-width: 70px; height: 70px; background: rgba(220,38,38,0.68); }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55), transparent); border: none; pointer-events: none; }
+    .topbar-left, .topbar-right { pointer-events: auto; }
+    .controls-bar {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom, 14px));
+      left: max(22px, env(safe-area-inset-left, 20px));
+      right: max(22px, env(safe-area-inset-right, 20px));
+      width: auto; max-width: none; margin: 0; background: transparent; border: none; padding: 0; pointer-events: none; z-index: 55;
+      box-sizing: border-box;
+    }
+    .ctrl-group { pointer-events: auto; align-items: flex-end; gap: 12px; }
+    .ctrl-btn { width: 56px; min-width: 56px; height: 56px; border-radius: 50%; background: rgba(15,23,42,0.58); border: 2px solid rgba(255,255,255,0.48); font-size: 20px; }
+    .ctrl-btn.jump { width: 66px; min-width: 66px; height: 66px; background: rgba(220,38,38,0.78); font-size: 24px; }
+    .ctrl-btn.emote-mini {
+      width: 42px; min-width: 42px; height: 42px; font-size: 17px;
+      position: fixed; right: max(32px, env(safe-area-inset-right, 28px));
+      bottom: calc(max(16px, env(safe-area-inset-bottom, 14px)) + 78px);
+    }
     .ctrl-label { display: none; }
   }
   /* High-Contrast Outdoor HUD Mode */
@@ -396,7 +419,7 @@
         <button class="ctrl-btn" id="rightBtn"><span class="ctrl-label">ডানে</span> ▶</button>
       </div>
       <div class="ctrl-group">
-        <button class="ctrl-btn" id="quickEmoteBtn" style="min-width:48px;height:48px;font-size:18px;opacity:0.9;" title="ড্যান্স / ইমোট">🕺</button>
+        <button class="ctrl-btn emote-mini" id="quickEmoteBtn" style="min-width:44px;height:44px;font-size:18px;opacity:0.9;" title="ড্যান্স / ইমোট">🕺</button>
         <button class="ctrl-btn jump" id="jumpBtn">▲ <span class="ctrl-label">লাফ</span></button>
       </div>
     </div>
@@ -746,9 +769,9 @@
   const canvas = document.getElementById('threeCanvas');
   const stageWrap = document.getElementById('stageWrap');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = saved.gfxHigh;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.BasicShadowMap || THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, 16 / 10, 0.1, 220);
@@ -759,8 +782,8 @@
   const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
   dirLight.position.set(8, 18, 10);
   dirLight.castShadow = saved.gfxHigh;
-  dirLight.shadow.mapSize.width = 1024;
-  dirLight.shadow.mapSize.height = 1024;
+  dirLight.shadow.mapSize.width = 512;
+  dirLight.shadow.mapSize.height = 512;
   dirLight.shadow.camera.near = 1;
   dirLight.shadow.camera.far = 65;
   dirLight.shadow.camera.left = -24;
@@ -880,19 +903,30 @@
   let shakeMag = 0, shakeTime = 0, slowMoTimer = 0, shieldActive = false, doubleJumpAvail = false, skateTimer = 0;
   let bossShootT = 3.0, levelStartTime = 0;
 
-  function spawn3DBurst(x, y, colorHex, count=10, speed=5.5) {
-    const geo = new THREE.BoxGeometry(0.22, 0.22, 0.22);
-    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4 });
-    for (let i = 0; i < count; i++) {
-      const m = new THREE.Mesh(geo, mat);
-      m.position.set(x, y, (Math.random() - 0.5) * 0.6);
+  const sharedParticleGeo = new THREE.BoxGeometry(0.22, 0.22, 0.22);
+  const sharedParticleMats = {};
+  const sharedFootprintGeo = new THREE.BoxGeometry(0.28, 0.04, 0.2);
+  const sharedFootprintMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.3 });
+  function spawn3DBurst(x, y, colorHex, count=8, speed=5.5) {
+    const c = Math.min(count, 10);
+    if (!sharedParticleMats[colorHex]) {
+      sharedParticleMats[colorHex] = new THREE.MeshBasicMaterial({ color: colorHex });
+    }
+    const mat = sharedParticleMats[colorHex];
+    while (particles3D.length + c > 36) {
+      const old = particles3D.shift();
+      fxGroup.remove(old.mesh);
+    }
+    for (let i = 0; i < c; i++) {
+      const m = new THREE.Mesh(sharedParticleGeo, mat);
+      m.position.set(x, y, (Math.random() - 0.5) * 0.5);
       fxGroup.add(m);
       particles3D.push({
         mesh: m,
-        vx: (Math.random() - 0.5) * speed * 2,
-        vy: 1.5 + Math.random() * speed,
-        vz: (Math.random() - 0.5) * 3,
-        life: 0.65 + Math.random() * 0.45
+        vx: (Math.random() - 0.5) * speed * 1.8,
+        vy: 1.4 + Math.random() * speed * 0.85,
+        vz: (Math.random() - 0.5) * 2.2,
+        life: 0.45 + Math.random() * 0.3
       });
     }
   }
@@ -1152,18 +1186,31 @@
       }
     }
 
-    // Living Wildlife (3D Birds, Butterflies & Fireflies!)
+    // Solid Horizon Ground Plane below hills (never show sky under terrain!)
+    const groundCol = biome.type === 'desert' ? 0xb45309 : (biome.type === 'ice' ? 0xcbd5e1 : (biome.type === 'nightcity' ? 0x0f172a : (biome.type === 'beach' ? 0x0369a1 : 0x14532d)));
+    const horizon = new THREE.Mesh(new THREE.PlaneGeometry(totalLen + 140, 60), new THREE.MeshBasicMaterial({ color: groundCol }));
+    horizon.rotation.x = -Math.PI / 2;
+    horizon.position.set(totalLen * 0.5, -5.6, -16);
+    bgGroup.add(horizon);
+
+    // Living Wildlife (subtle 3D V-Birds or Fireflies at night!)
     wildMeshes = [];
     const isNight = biome.type === 'nightcity';
-    const wCol = isNight ? 0xfef08a : (biome.type === 'forest' || biome.type === 'village' ? 0xf472b6 : 0x1e293b);
-    const wlMat = new THREE.MeshBasicMaterial({ color: wCol });
-    const wlGeo = isNight ? new THREE.SphereGeometry(0.11, 6, 6) : new THREE.BoxGeometry(0.45, 0.08, 0.18);
-    for (let i = 0; i < 14; i++) {
-      const wm = new THREE.Mesh(wlGeo, wlMat);
-      const wy = isNight ? 0.8 + Math.random() * 4.5 : 5 + Math.random() * 7;
-      wm.position.set(Math.random() * totalLen, wy, isNight ? -1 - Math.random() * 3 : -8 - Math.random() * 6);
+    const wlMat = new THREE.MeshBasicMaterial({ color: isNight ? 0xfef08a : 0x334155 });
+    for (let i = 0; i < 8; i++) {
+      let wm;
+      if (isNight) {
+        wm = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), wlMat);
+      } else {
+        wm = new THREE.Group();
+        const w1 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.1), wlMat); w1.position.x = -0.14; w1.rotation.z = 0.35;
+        const w2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.1), wlMat); w2.position.x = 0.14; w2.rotation.z = -0.35;
+        wm.add(w1, w2);
+      }
+      const wy = isNight ? 1.2 + Math.random() * 4.0 : 7.5 + Math.random() * 5.0;
+      wm.position.set(Math.random() * totalLen, wy, isNight ? -2 - Math.random() * 3 : -12 - Math.random() * 5);
       bgGroup.add(wm);
-      wildMeshes.push({ mesh: wm, baseY: wy, sp: isNight ? 0.6 + Math.random() : 2.2 + Math.random() * 2.5, ph: Math.random() * 6, isNight });
+      wildMeshes.push({ mesh: wm, baseY: wy, sp: isNight ? 0.6 + Math.random() * 0.8 : 2.0 + Math.random() * 1.8, ph: Math.random() * 6, isNight });
     }
 
     // Clouds
@@ -1239,25 +1286,29 @@
     document.getElementById('bossHpWrap').style.display = isMiniBattle ? 'block' : 'none';
     if (isMiniBattle) document.getElementById('bossHpBar').style.width = '100%';
 
+    const signTexCache = window.__signTexCache || (window.__signTexCache = {});
     function makeSignTexture(txt) {
+      if (signTexCache[txt]) return signTexCache[txt];
       const sc = document.createElement('canvas'); sc.width = 256; sc.height = 96;
       const sg = sc.getContext('2d');
       sg.fillStyle = '#78350f'; sg.fillRect(0, 0, 256, 96);
       sg.strokeStyle = '#fde047'; sg.lineWidth = 6; sg.strokeRect(4, 4, 248, 88);
       sg.fillStyle = '#fef9c3'; sg.font = 'bold 22px sans-serif'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
       sg.fillText(txt, 128, 48);
-      return new THREE.CanvasTexture(sc);
+      const tx = new THREE.CanvasTexture(sc); signTexCache[txt] = tx; return tx;
     }
     const TROLL_SIGNS = ['সামনে একদম সেফ!', 'এখানে ট্রাপ নেই!', 'সাবধান... নাকি?', 'জাম্প না দিলেই হবে!'];
 
-    function addPlat(x, y, w, h=1.2) {
+    function addPlat(x, y, w, h=null) {
+      const isFloatingLedge = (h !== null && h < 1.0);
+      const colH = isFloatingLedge ? h : Math.max(8, y + 8);
       const grp = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(w, h, 3.6), bodyMat);
-      base.position.set(x + w / 2, y - h / 2, 0); base.receiveShadow = true; base.castShadow = true;
-      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.28, 3.8), topMat);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(w, colH, 3.6), bodyMat);
+      base.position.set(x + w / 2, y - colH / 2, 0); base.receiveShadow = true;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.3, 3.82), topMat);
       top.position.set(x + w / 2, y + 0.02, 0); top.receiveShadow = true;
       grp.add(base, top); worldGroup.add(grp);
-      platforms.push({ x, y, w, h });
+      platforms.push({ x, y, w, h: colH });
     }
 
     function addCheckpoint(x, y) {
@@ -1307,7 +1358,7 @@
 
       // Double-layer upper risk/reward ledge
       if (i % 5 === 1) {
-        const upY = cy + 2.6;
+        const upY = cy + 3.0;
         addPlat(cx + 1.0, upY, 3.6, 0.55);
         const bc = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.14, 16), coinMat);
         bc.rotation.z = Math.PI / 2; bc.position.set(cx + 2.8, upY + 1.2, 0); worldGroup.add(bc);
@@ -1317,7 +1368,7 @@
       // Moving 3D lift platform occasionally
       if (i % 6 === 3) {
         const mpMesh = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 3.2), topMat);
-        const mpx = cx + w * 0.5, mpy = cy + 1.5;
+        const mpx = cx + w * 0.5, mpy = cy + 2.4;
         mpMesh.position.set(mpx, mpy, 0); worldGroup.add(mpMesh);
         movingPlats.push({ mesh: mpMesh, x: mpx - 1.3, y: mpy, origY: mpy, w: 2.6, phase: rng() * 6 });
       }
@@ -1335,27 +1386,28 @@
         sk.position.set(cx + 1.4, cy + 0.16, 0); worldGroup.add(sk);
         skatePads.push({ mesh: sk, x: cx + 1.4, y: cy + 0.16 });
       }
-      // Crumbling Wooden/Glass Bridge Platform
-      if (i % 7 === 4) {
-        const cbM = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.36, 3.0), new THREE.MeshStandardMaterial({ color: 0xa16207, roughness: 0.85 }));
-        const cbx = cx + w * 0.5, cby = cy + 0.9;
+      // Crumbling Wooden/Glass Bridge Platform (only if no movingPlat/upper ledge here)
+      if (i % 7 === 4 && i % 6 !== 3 && i % 5 !== 1) {
+        const cbM = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.36, 3.0), new THREE.MeshStandardMaterial({ color: 0xa16207, roughness: 0.85 }));
+        const cbx = cx + w * 0.5, cby = cy + 2.1;
         cbM.position.set(cbx, cby, 0); worldGroup.add(cbM);
-        crumblePlats.push({ mesh: cbM, x: cbx - 1.4, y: cby, origY: cby, w: 2.8, state: 'solid', timer: 0 });
+        crumblePlats.push({ mesh: cbM, x: cbx - 1.3, y: cby, origY: cby, w: 2.6, state: 'solid', timer: 0 });
       }
-      // Troll Signpost near trap
+      // Troll Signpost cleanly behind the path edge (never colliding with coins/springs)
       if (i % 6 === 2) {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.6, 6), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-        post.position.set(cx + 1.0, cy + 0.8, -1.1); worldGroup.add(post);
-        const board = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.82, 0.12), new THREE.MeshBasicMaterial({ map: makeSignTexture(TROLL_SIGNS[i % TROLL_SIGNS.length]) }));
-        board.position.set(cx + 1.0, cy + 1.65, -1.1); worldGroup.add(board);
+        const sx = cx + w * 0.82;
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.7, 6), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+        post.position.set(sx, cy + 0.85, -1.45); worldGroup.add(post);
+        const board = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.78, 0.1), new THREE.MeshBasicMaterial({ map: makeSignTexture(TROLL_SIGNS[i % TROLL_SIGNS.length]) }));
+        board.position.set(sx, cy + 1.85, -1.45); worldGroup.add(board);
       }
-      // Rolling Physics Barrel obstacle
-      if (i % 5 === 3) {
+      // Rolling Physics Barrel obstacle (only if no spring or skatePad on this platform)
+      if (i % 5 === 3 && i % 4 !== 2) {
         const br = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.0, 12), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.6 }));
         br.rotation.x = Math.PI / 2;
-        const bx = cx + w - 1.0, by = cy + 0.55;
+        const bx = cx + w - 1.2, by = cy + 0.6;
         br.position.set(bx, by, 0); worldGroup.add(br);
-        barrels.push({ mesh: br, x: bx, origX: bx, y: by, vx: -2.4, minX: cx + 0.5, maxX: cx + w - 0.5 });
+        barrels.push({ mesh: br, x: bx, origX: bx, y: by, vx: -2.2, minX: cx + 0.8, maxX: cx + w - 0.8 });
       }
 
       // 14 DISTINCT ONE-TIME INVISIBLE 3D AMBUSH TRAPS!
@@ -1679,9 +1731,10 @@
       if (stepTimer <= 0) {
         stepTimer = 0.28;
         playFootstep(levelObj.biomeType);
-        const fp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.2), new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent:true, opacity:0.35 }));
-        fp.position.set(player.x, player.y + 0.02, (Math.random() - 0.5) * 0.25);
-        fxGroup.add(fp); footprints.push({ mesh: fp, life: 1.4 });
+        while (footprints.length >= 12) { const old = footprints.shift(); fxGroup.remove(old.mesh); }
+        const fp = new THREE.Mesh(sharedFootprintGeo, sharedFootprintMat);
+        fp.position.set(player.x, player.y + 0.02, (Math.random() - 0.5) * 0.22);
+        fxGroup.add(fp); footprints.push({ mesh: fp, life: 1.0 });
       }
     } else {
       if (limbL) limbL.rotation.z *= 0.8; if (limbR) limbR.rotation.z *= 0.8;
@@ -1923,12 +1976,13 @@
   const sideDrawer = document.getElementById('sideDrawer');
   const drawerBackdrop = document.getElementById('drawerBackdrop');
   const closeDrawer = () => { sideDrawer.classList.remove('open'); drawerBackdrop.classList.remove('open'); };
-  document.getElementById('menuDrawerBtn').addEventListener('click', () => { ensureAudio(); SFX.click(); sideDrawer.classList.add('open'); drawerBackdrop.classList.add('open'); });
+  document.getElementById('menuDrawerBtn').addEventListener('click', () => { ensureAudio(); SFX.click(); clearKeys(); sideDrawer.classList.add('open'); drawerBackdrop.classList.add('open'); });
   document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
   drawerBackdrop.addEventListener('click', closeDrawer);
 
   function setPaused(v) {
     if (!gameStarted && v) return;
+    clearKeys();
     paused = v; document.getElementById('pauseOverlay').classList.toggle('hidden', !paused);
     document.getElementById('pauseBtn').textContent = paused ? '▶' : '⏸';
   }
@@ -2264,13 +2318,15 @@
   // Shop Modal
   const shopModal = document.getElementById('shopModal');
   const skinGrid = document.getElementById('skinGrid');
-  let filter = 'all';
-  function renderShop() {
+  let filter = 'all', shopLimit = 30;
+  function renderShop(resetLimit=false) {
+    if (resetLimit) shopLimit = 30;
     document.getElementById('shopCoins').textContent = String(saved.coins);
     document.getElementById('shopEyeCount').textContent = String(saved.spyEyes);
     skinGrid.innerHTML = '';
     const list = CHARACTERS.filter(c => filter === 'all' ? true : (filter === 'owned' ? saved.owned.includes(c.id) : c.kind === filter));
-    for (const c of list) {
+    const slice = list.slice(0, shopLimit);
+    for (const c of slice) {
       const owned = saved.owned.includes(c.id), eq = saved.equipped === c.id;
       const rarity = c.price >= 1100 ? ['LEGEND','r-legend','#facc15'] : (c.price >= 600 ? ['EPIC','r-epic','#c084fc'] : (c.price >= 260 ? ['RARE','r-rare','#38bdf8'] : ['COMMON','','#94a3b8']));
       const d = new Date(), dealIdx = ((d.getFullYear()*17 + (d.getMonth()+1)*31 + d.getDate()*13) % (CHARACTERS.length - 1)) + 1;
@@ -2291,8 +2347,15 @@
       });
       card.append(rt, sw, nm, pr, btn); skinGrid.appendChild(card);
     }
+    if (list.length > shopLimit) {
+      const more = document.createElement('button');
+      more.className = 'btn gold'; more.style.cssText = 'grid-column: 1 / -1; justify-content: center; padding: 10px; margin-top: 6px;';
+      more.textContent = `আরও দেখুন (+${Math.min(30, list.length - shopLimit)} / মোট বাকি ${list.length - shopLimit})`;
+      more.addEventListener('click', () => { shopLimit += 30; renderShop(false); });
+      skinGrid.appendChild(more);
+    }
   }
-  function openShop() { closeDrawer(); renderShop(); shopModal.classList.add('open'); }
+  function openShop() { closeDrawer(); clearKeys(); renderShop(true); shopModal.classList.add('open'); }
   document.getElementById('shopBtn').addEventListener('click', openShop);
   document.getElementById('startShopBtn').addEventListener('click', openShop);
   document.getElementById('pauseShopBtn').addEventListener('click', () => { setPaused(false); openShop(); });
@@ -2305,7 +2368,7 @@
     document.getElementById(id).addEventListener('click', () => {
       filter = f;
       ['fAll','fHuman','fAlien','fAnimal','fRobot','fHero','fOwned'].forEach(k => document.getElementById(k).classList.toggle('active', k === id));
-      renderShop();
+      renderShop(true);
     });
   });
 
@@ -2418,12 +2481,37 @@
   document.getElementById('closeGalleryBtn').addEventListener('click', () => galleryModal.classList.remove('open'));
 
   // Controls
+  function clearKeys() {
+    keys.left = false; keys.right = false; keys.jump = false; keys.jumpPressed = false;
+    ['leftBtn','rightBtn','jumpBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('pressed'); });
+  }
+  window.addEventListener('blur', clearKeys);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearKeys(); });
+
   function bindBtn(id, key) {
     const el = document.getElementById(id);
-    const down = e => { e.preventDefault(); ensureAudio(); if (key === 'jump' && !keys.jump) keys.jumpPressed = true; keys[key] = true; el.classList.add('pressed'); };
-    const up = e => { e.preventDefault(); keys[key] = false; el.classList.remove('pressed'); };
-    el.addEventListener('touchstart', down, { passive: false }); el.addEventListener('touchend', up, { passive: false }); el.addEventListener('touchcancel', up, { passive: false });
-    el.addEventListener('mousedown', down); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+    const activePtrs = new Set();
+    const down = e => {
+      e.preventDefault(); ensureAudio();
+      if (e.pointerId !== undefined) activePtrs.add(e.pointerId);
+      if (el.setPointerCapture && e.pointerId !== undefined) { try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (key === 'jump' && !keys.jump) keys.jumpPressed = true;
+      keys[key] = true; el.classList.add('pressed');
+    };
+    const up = e => {
+      e.preventDefault();
+      if (e.pointerId !== undefined) activePtrs.delete(e.pointerId);
+      if (activePtrs.size === 0 || e.pointerId === undefined) { keys[key] = false; el.classList.remove('pressed'); }
+    };
+    if (window.PointerEvent) {
+      el.addEventListener('pointerdown', down, { passive: false });
+      el.addEventListener('pointerup', up, { passive: false });
+      el.addEventListener('pointercancel', up, { passive: false });
+      el.addEventListener('lostpointercapture', up, { passive: false });
+    } else {
+      el.addEventListener('touchstart', down, { passive: false }); el.addEventListener('touchend', up, { passive: false }); el.addEventListener('touchcancel', up, { passive: false });
+      el.addEventListener('mousedown', down); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+    }
   }
   bindBtn('leftBtn', 'left'); bindBtn('rightBtn', 'right'); bindBtn('jumpBtn', 'jump');
   window.addEventListener('keydown', e => {
