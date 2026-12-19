@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>গরিবের লেভেল ডেভিল 3D — Three.js Edition</title>
+<title>Robobox 3D — Three.js Edition</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
@@ -323,7 +323,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-head">
-      <h3>😈 গরিবের লেভেল ডেভিল 3D</h3>
+      <h3>🤖 Robobox 3D</h3>
       <button class="icon-btn" id="closeDrawerBtn">✕</button>
     </div>
     <button class="drawer-item" id="backHomeBtn"><span>🏠 হোম / ব্যাক</span><span>←</span></button>
@@ -379,7 +379,7 @@
       <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
         <div class="card">
-          <h1>গরিবের লেভেল ডেভিল 3D 🎮</h1>
+          <h1>Robobox 3D 🎮</h1>
           <p>আসল <strong>Three.js WebGL 3D ইঞ্জিন!</strong> ২২০+ ৩ডি পুতুল/এলিয়েন/পশু ক্যারেক্টার, রিয়েল-লাইফ ৩ডি ফ্লোর ও গাছপালা, প্রতি লেভেলে ৩টি চেকপয়েন্ট এবং অদৃশ্য ১-বার অ্যাটাক ট্রাপ!</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
             <button class="btn primary" id="startPlayBtn" style="padding:10px 22px;font-size:14px;">▶ খেলা শুরু করুন</button>
@@ -731,7 +731,7 @@
   ];
 
   // ---------- SAVE ----------
-  const SAVE_KEY = 'goriber_level_devil_3d_v1';
+  const SAVE_KEY = 'robobox_3d_v1';
   let saved = {
     level: 1, deaths: 0, coins: 120, spyEyes: 3, owned: ['doll_01'], equipped: 'doll_01', cleared: {},
     shields: 1, slowMos: 1, doubleJumps: 1, magnets: 1, ownedPets: ['none'], pet: 'none',
@@ -742,7 +742,7 @@
     bossWins: 0, claimedAch: {}
   };
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('goriber_level_devil_3d_v1');
     if (raw) saved = { ...saved, ...JSON.parse(raw) };
   } catch (_) {}
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); } catch (_) {} };
@@ -763,7 +763,7 @@
   }
   // Dynamic PWA Manifest
   try {
-    const man = { name:'গরিবের লেভেল ডেভিল 3D', short_name:'LevelDevil3D', start_url:'.', display:'fullscreen', background_color:'#0b0d15', theme_color:'#0b0d15', icons:[] };
+    const man = { name:'Robobox 3D', short_name:'Robobox', start_url:'.', display:'fullscreen', background_color:'#0b0d15', theme_color:'#0b0d15', icons:[] };
     const ml = document.createElement('link'); ml.rel = 'manifest';
     ml.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(man));
     document.head.appendChild(ml);
@@ -2539,7 +2539,7 @@
     closeDrawer();
     try {
       renderer.render(scene, camera);
-      const a = document.createElement('a'); a.download = `goriber-3d-lvl-${currentLevel}.png`;
+      const a = document.createElement('a'); a.download = `robobox-lvl-${currentLevel}.png`;
       a.href = canvas.toDataURL('image/png'); a.click();
       showToast('📸 স্ক্রিনশট সেভ হয়েছে!');
     } catch (_) { showToast('স্ক্রিনশট নেওয়া যায়নি'); }
@@ -2595,7 +2595,7 @@
   // Progress Backup Export / Import
   document.getElementById('backupExportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'goriber-3d-backup.json'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'robobox-backup.json'; a.click();
     showToast('💾 ব্যাকআপ ফাইল ডাউনলোড হয়েছে!');
   });
   const bfi = document.getElementById('backupFileInput');
@@ -2829,7 +2829,7 @@
 
   // Share
   function shareScore() {
-    const txt = `আমি গরিবের লেভেল ডেভিল 3D-তে লেভেল ${currentLevel}/5000-এ আছি! মৃত্যু: ${saved.deaths}, কয়েন: ${saved.coins}।`;
+    const txt = `আমি Robobox-এ লেভেল ${currentLevel}/5000-এ আছি! মৃত্যু: ${saved.deaths}, কয়েন: ${saved.coins}।`;
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('📋 স্কোর কপি হয়েছে!')).catch(() => showToast(txt));
     else showToast(txt);
   }
@@ -2862,7 +2862,7 @@
           renderer.shadowMap.enabled = !!saved.gfxHigh;
           const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'video/webm' });
           const url = URL.createObjectURL(blob);
-          recordings.unshift({ url, name: `goriber-3d-lvl-${currentLevel}.webm`, size: (blob.size / 1048576).toFixed(2) + ' MB' });
+          recordings.unshift({ url, name: `robobox-lvl-${currentLevel}.webm`, size: (blob.size / 1048576).toFixed(2) + ' MB' });
           document.getElementById('recCount').textContent = String(recordings.length);
           showToast('🎬 ভিডিও সেভ হয়েছে! গ্যালারিতে দেখুন');
         };
