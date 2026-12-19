@@ -173,7 +173,10 @@
     position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(5px);
     z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px;
   }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
   .modal-backdrop.open { display: flex; }
+  .modal-backdrop.open .modal { animation: popIn 0.18s ease-out; }
+  .overlay:not(.hidden) .card { animation: popIn 0.2s ease-out; }
   .modal {
     background: #121524; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
     width: 100%; max-width: 680px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
@@ -183,9 +186,10 @@
   .modal-body { padding: 12px 14px; overflow-y: auto; }
   .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px; margin-top: 10px; }
   .skin-card {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px; padding: 9px 7px; text-align: center;
-    display: flex; flex-direction: column; gap: 5px; align-items: center;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px; padding: 10px 7px; text-align: center;
+    display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: space-between;
+    min-height: 148px;
   }
   .skin-card.equipped { border-color: #22c55e; background: rgba(34,197,94,0.14); }
   .skin-card.r-rare { border-color: #38bdf8; }
@@ -615,30 +619,92 @@
     { id:'an_19', name:'ব্লাক প্যান্থার', kind:'animal', price:760, body:0x09090b, skin:0x18181b, acc:'ears', emoji:'🐆' },
     { id:'an_20', name:'হিরার ইউনিকর্ন', kind:'animal', price:1300, body:0xe0e7ff, skin:0xec4899, acc:'halo', emoji:'🦄' }
   ];
-  // +160 NEW 3D CHARACTERS (Total = 221 Characters!)
+  // +160 NEW 3D CHARACTERS (100% MATCHED Name ↔ Emoji ↔ Body Color ↔ Accessory!)
   (function() {
-    const pal = [0xef4444,0xf97316,0xf59e0b,0xeab308,0x84cc16,0x22c55e,0x10b981,0x14b8a6,0x06b6d4,0x0ea5e9,0x3b82f6,0x6366f1,0x8b5cf6,0xa855f7,0xd946ef,0xec4899,0xf43f5e,0x64748b,0x334155,0x0f172a];
-    const skins = [0xf5c6a5,0xfde2cf,0xe8b691,0xd6a17c,0xc68652,0x4ade80,0x7dd3fc,0xc084fc,0xfde047,0xe2e8f0];
-    const accs = ['cap','helmet','hat','visor','crown','halo','horn','bow','band','antenna','ears','bunny'];
-    const addGroup = (prefix, kind, count, baseNames, emojis, basePrice, step) => {
+    const skins = [0xf5c6a5,0xfde2cf,0xe8b691,0xd6a17c,0xc68652];
+    const addPaired = (prefix, kind, count, pairs, basePrice, step, fixedSkin) => {
+      const variants = ['', ' প্রো', ' গোল্ড', ' এক্স', ' ম্যাক্স'];
       for (let i = 0; i < count; i++) {
+        const [nm, em, col, acc] = pairs[i % pairs.length];
+        const tier = Math.floor(i / pairs.length);
         CHARACTERS.push({
           id: `${prefix}_${String(i + 1).padStart(2, '0')}`,
-          name: `${baseNames[i % baseNames.length]} ${i + 1}`,
+          name: `${nm}${variants[tier] || ' ' + (tier + 1)}`,
           kind,
           price: basePrice + i * step,
-          body: pal[(i * 3 + prefix.length) % pal.length],
-          skin: skins[(i * 2 + count) % skins.length],
-          acc: accs[(i + prefix.length) % accs.length],
-          emoji: emojis[i % emojis.length]
+          body: col,
+          skin: fixedSkin !== null ? fixedSkin : skins[i % skins.length],
+          acc,
+          emoji: em
         });
       }
     };
-    addGroup('xh', 'human', 40, ['ঢাকাই বাবু','রংপুরি হিরো','রিকশাওয়ালা','দোকানদার','মাস্টার','গায়ক','নায়ক','ভিলেন','ড্রাইভার','বৈমানিক','খেলোয়াড়','জাদুকর','যোদ্ধা','নাবিক','গোয়েন্দা','ফটোগ্রাফার'], ['🧑','🧔','🧑‍🎤','🧑‍💻','🧑‍🎨','🕵️','🧙','🧑‍🚀','🧑‍🍳','👷'], 140, 28);
-    addGroup('xa', 'alien', 35, ['মার্স কিং','ভেনাস স্টার','জুপাইটার','প্লুটো','নেবুলা','কোয়ান্টাম','গ্যালাক্সি','অ্যানড্রোমিডা','ভয়েড','আস্ট্রাল','প্লাজমা','ফোটন'], ['👽','🛸','👾','🌌','☄️','🔮','🧿','✨'], 260, 42);
-    addGroup('xn', 'animal', 35, ['সাদা বাঘ','লাল শেয়াল','নীল পাখি','গোল্ড ফিশ','জঙ্গল কিউব','কিং কোবরা','চিল','ময়ূর','হরিণ','ক্যাঙারু','জিরাফ','জেব্রা'], ['🦁','🐯','🦊','🐺','🦅','🦚','🦌','🦘','🦒','🦓','🐬','🦈'], 210, 35);
-    addGroup('xr', 'robot', 25, ['টাইটান বট','মেকা এক্স','নিওন রোবো','সিলভার মেক','আইরন গার্ড','ব্লিটজ বট','টার্বো','কোবাল্ট','ওমেগা','আলফা'], ['🤖','🦾','⚙️','🔋','🖥️','📡'], 350, 55);
-    addGroup('xs', 'hero', 25, ['বজ্র ম্যান','অগ্নি হিরো','বরফ কুইন','ছায়া যোদ্ধা','সোনালী রক্ষক','তুফান','লেজার কিং','মিটিওর','ফিনিক্স','থান্ডার'], ['🦸','🦹','⚡','🔥','❄️','🛡️','🗡️','👑'], 450, 70);
+    addPaired('xh', 'human', 40, [
+      ['ঢাকাই বাবু','🧔',0x1d4ed8,'cap'],
+      ['গায়ক ভাই','🧑‍🎤',0x7c3aed,'visor'],
+      ['কোডার বন্ধু','🧑‍💻',0x0f172a,'visor'],
+      ['চিত্রশিল্পী','🧑‍🎨',0xec4899,'hat'],
+      ['গোয়েন্দা','🕵️',0x334155,'hat'],
+      ['জাদুকর','🧙',0x4c1d95,'crown'],
+      ['বৈমানিক','🧑‍✈️',0x1e3a8a,'visor'],
+      ['বাবুর্চি','🧑‍🍳',0xe2e8f0,'cap'],
+      ['ইঞ্জিনিয়ার','👷',0xf59e0b,'helmet'],
+      ['নভোচারী','🧑‍🚀',0xcbd5e1,'helmet'],
+      ['খেলোয়াড়','🏃',0x16a34a,'band'],
+      ['সার্ফার','🏄',0x0ea5e9,'cap'],
+      ['ডাক্তার','👨‍⚕️',0xf8fafc,'band'],
+      ['অগ্নিনির্বাপক','🧑‍🚒',0xdc2626,'helmet'],
+      ['কৃষক','🧑‍🌾',0x65a30d,'hat'],
+      ['শিক্ষক','🧑‍🏫',0x78350f,'hair']
+    ], 140, 28, null);
+
+    addPaired('xa', 'alien', 35, [
+      ['মার্স এলিয়েন','👽',0x22c55e,'antenna'],
+      ['ইউএফও পাইলট','🛸',0x38bdf8,'visor'],
+      ['পিক্সেল এক্সটি','👾',0xa855f7,'antenna'],
+      ['গ্যালাক্সি লর্ড','🌌',0x4338ca,'halo'],
+      ['উল্কা দানব','☄️',0xea580c,'horn'],
+      ['ক্রিস্টাল অরব','🔮',0xd946ef,'halo'],
+      ['নজর এলিয়েন','🧿',0x0284c7,'antenna'],
+      ['স্টার বিং','✨',0xeab308,'crown'],
+      ['চাঁদের রাজা','🌙',0x94a3b8,'halo'],
+      ['শনির প্রহরী','🪐',0xf59e0b,'antenna']
+    ], 260, 42, 0x7dd3fc);
+
+    addPaired('xn', 'animal', 35, [
+      ['সিংহ রাজা','🦁',0xd97706,'crown'],
+      ['রয়্যাল বাঘ','🐯',0xea580c,'ears'],
+      ['চালাক শেয়াল','🦊',0xf97316,'ears'],
+      ['ধূসর নেকড়ে','🐺',0x475569,'ears'],
+      ['ঈগল পাখি','🦅',0x78350f,'ears'],
+      ['ময়ূর পাখি','🦚',0x0d9488,'crown'],
+      ['মায়াবী হরিণ','🦌',0xb45309,'ears'],
+      ['ক্যাঙারু','🦘',0xc2410c,'ears'],
+      ['লম্বা জিরাফ','🦒',0xfacc15,'ears'],
+      ['জেব্রা','🦓',0x1e293b,'ears'],
+      ['ডলফিন','🐬',0x0ea5e9,'none'],
+      ['হাঙর','🦈',0x64748b,'none']
+    ], 210, 35, 0xfde2cf);
+
+    addPaired('xr', 'robot', 25, [
+      ['টাইটান বট','🤖',0x475569,'visor'],
+      ['মেকা আর্ম','🦾',0x64748b,'helmet'],
+      ['টার্বো গিয়ার','⚙️',0x334155,'visor'],
+      ['পাওয়ার সেল','🔋',0x16a34a,'antenna'],
+      ['সাইবার কোর','🖥️',0x0284c7,'visor'],
+      ['সিগন্যাল বট','📡',0x0f172a,'antenna']
+    ], 350, 55, 0x94a3b8);
+
+    addPaired('xs', 'hero', 25, [
+      ['সুপার হিরো','🦸',0x2563eb,'crown'],
+      ['ডার্ক ভিলেন','🦹',0x581c87,'horn'],
+      ['বজ্র ম্যান','⚡',0xeab308,'visor'],
+      ['অগ্নি হিরো','🔥',0xef4444,'horn'],
+      ['বরফ কুইন','❄️',0x06b6d4,'crown'],
+      ['শিল্ড গার্ড','🛡️',0x1e40af,'helmet'],
+      ['তলোয়ারবাজ','🗡️',0x334155,'band'],
+      ['সোনালী রাজা','👑',0xf59e0b,'crown']
+    ], 450, 70, 0xf5c6a5);
   })();
 
   const ROAST_MESSAGES = [
@@ -790,6 +856,8 @@
   dirLight.shadow.camera.right = 24;
   dirLight.shadow.camera.top = 18;
   dirLight.shadow.camera.bottom = -14;
+  dirLight.shadow.bias = -0.002;
+  dirLight.shadow.normalBias = 0.03;
   scene.add(dirLight);
   scene.add(dirLight.target);
 
@@ -899,7 +967,9 @@
   let wildMeshes = [], footprints = [], trailTimer = 0, stepTimer = 0, magnetTimer = 0;
   let emoteTimer = 0, previewMode = false, previewYaw = 0, isDraggingPrev = false, lastDragX = 0;
   let endlessMode = false, bossRushMode = false, endlessDist = 0, bossHP = 3, bossMaxHP = 3, cinematicTimer = 0, dayPhase = 0, timeAttackLeft = 25, coyoteTimer = 0, torchLight = null;
-  let eyeMeshL = null, eyeMeshR = null, mouthMesh = null, baseBiome = BIOMES[0];
+  let eyeMeshL = null, eyeMeshR = null, pupilL = null, pupilR = null, mouthMesh = null, tailMesh = null, baseBiome = BIOMES[0];
+  let blinkT = 2.6, squashY = 1, wasOnGround = false, blobShadow = null, floatLogs = [];
+  let shieldBubble = null, swayTrees = [], driftClouds = [], lavaEmbers = [], reactTimer = 0, reactEl = null, curYaw = 0, puffT = 0, splashT = 0;
   let shakeMag = 0, shakeTime = 0, slowMoTimer = 0, shieldActive = false, doubleJumpAvail = false, skateTimer = 0;
   let bossShootT = 3.0, levelStartTime = 0;
 
@@ -981,12 +1051,24 @@
   skateMesh.visible = false;
   torchLight = new THREE.PointLight(0xfef08a, 0, 14);
   torchLight.position.set(0, 1.8, 1.6);
+  blobShadow = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.45, 0.04, 16),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })
+  );
+  scene.add(blobShadow);
+  shieldBubble = new THREE.Mesh(
+    new THREE.SphereGeometry(1.25, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, wireframe: true })
+  );
+  shieldBubble.position.set(0, 1.1, 0);
+  shieldBubble.visible = false;
 
   function build3DCharacter(charId) {
     const ch = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
     while (playerGroup.children.length) playerGroup.remove(playerGroup.children[0]);
     if (skateMesh) playerGroup.add(skateMesh);
     if (torchLight) playerGroup.add(torchLight);
+    if (shieldBubble) playerGroup.add(shieldBubble);
 
     const bodyMat = new THREE.MeshStandardMaterial({ color: ch.body, roughness: 0.45, metalness: 0.1 });
     const skinMat = new THREE.MeshStandardMaterial({ color: ch.skin, roughness: 0.5 });
@@ -994,37 +1076,94 @@
     const eyeMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.1 });
     const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
 
-    // Torso
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.78, 0.44), bodyMat);
-    torso.position.y = 0.92; torso.castShadow = true; playerGroup.add(torso);
+    // Rounded Doll Torso (shirt + belt/pants contrast)
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.72, 14), bodyMat);
+    torso.position.y = 0.95; torso.castShadow = true; playerGroup.add(torso);
+    const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.34, 0.24, 14), ch.kind === 'human' ? darkMat : bodyMat);
+    shorts.position.y = 0.58; playerGroup.add(shorts);
 
-    // Head (Sphere)
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), skinMat);
+    // Head (smooth sphere) + cute nose + eyebrows
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), skinMat);
     head.position.y = 1.66; head.castShadow = true; playerGroup.add(head);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), skinMat);
+    nose.position.set(0.41, 1.62, 0); playerGroup.add(nose);
+    const browGeo = new THREE.BoxGeometry(0.04, 0.035, 0.14);
+    const brL = new THREE.Mesh(browGeo, darkMat); brL.position.set(0.35, 1.84, 0.16); playerGroup.add(brL);
+    const brR = new THREE.Mesh(browGeo, darkMat); brR.position.set(0.35, 1.84, -0.16); playerGroup.add(brR);
 
-    // Eyes (facing +X)
-    const eL = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), whiteMat);
+    // Eyes (glowing neon eyes for robots/aliens!)
+    const isNeonEye = (ch.kind === 'robot' || ch.kind === 'alien');
+    const eMat = isNeonEye ? new THREE.MeshBasicMaterial({ color: ch.kind === 'robot' ? 0x38bdf8 : 0xa3e635 }) : whiteMat;
+    const eL = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), eMat);
     eL.position.set(0.32, 1.72, 0.16); playerGroup.add(eL);
-    const eR = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), whiteMat);
+    const eR = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), eMat);
     eR.position.set(0.32, 1.72, -0.16); playerGroup.add(eR);
-    const pL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat);
-    pL.position.set(0.38, 1.72, 0.16); playerGroup.add(pL);
-    const pR = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat);
-    pR.position.set(0.38, 1.72, -0.16); playerGroup.add(pR);
-    eyeMeshL = eL; eyeMeshR = eR;
-    mouthMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.2), new THREE.MeshBasicMaterial({ color: 0x7f1d1d }));
+    const pL = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), eyeMat);
+    pL.position.set(0.39, 1.72, 0.16); playerGroup.add(pL);
+    const pR = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), eyeMat);
+    pR.position.set(0.39, 1.72, -0.16); playerGroup.add(pR);
+    eyeMeshL = eL; eyeMeshR = eR; pupilL = pL; pupilR = pR;
+    mouthMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.18), new THREE.MeshBasicMaterial({ color: 0x7f1d1d }));
     mouthMesh.position.set(0.38, 1.54, 0); playerGroup.add(mouthMesh);
+    // Cute pink blush cheeks & small ears
+    const blushMat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.55 });
+    const bl1 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), blushMat); bl1.position.set(0.33, 1.58, 0.24); playerGroup.add(bl1);
+    const bl2 = bl1.clone(); bl2.position.z = -0.24; playerGroup.add(bl2);
+    if (ch.kind === 'human') {
+      const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), skinMat); ear1.position.set(0, 1.66, 0.41); playerGroup.add(ear1);
+      const ear2 = ear1.clone(); ear2.position.z = -0.41; playerGroup.add(ear2);
+    }
+    // Shirt collar, belt buckle & Hero/Robot glowing chest core!
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 6, 12), whiteMat);
+    collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.31, 0); playerGroup.add(collar);
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.14), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    buckle.position.set(0.35, 0.68, 0); playerGroup.add(buckle);
+    if (ch.kind === 'hero' || ch.kind === 'robot') {
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.12, 0), new THREE.MeshBasicMaterial({ color: ch.kind === 'robot' ? 0x38bdf8 : 0xfacc15 }));
+      core.position.set(0.34, 1.02, 0); playerGroup.add(core);
+    }
+    // Legendary / Epic Rarity Passive Aura Ring!
+    if (ch.price >= 600) {
+      const auraCol = ch.price >= 1100 ? 0xfacc15 : 0xc084fc;
+      const aura = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.035, 6, 20), new THREE.MeshBasicMaterial({ color: auraCol, transparent: true, opacity: 0.65 }));
+      aura.rotation.x = Math.PI / 2; aura.position.set(0, 0.14, 0); playerGroup.add(aura);
+    }
 
-    // Legs with shoes
-    const legGeo = new THREE.CylinderGeometry(0.11, 0.1, 0.56, 10);
+    // Legs with Red/White Sneakers (Group pivoted at hip!)
+    const legGeo = new THREE.CylinderGeometry(0.11, 0.095, 0.48, 10);
     const legMat = ch.kind === 'human' ? darkMat : bodyMat;
-    limbL = new THREE.Mesh(legGeo, legMat); limbL.position.set(0, 0.32, 0.18); limbL.castShadow = true; playerGroup.add(limbL);
-    limbR = new THREE.Mesh(legGeo, legMat); limbR.position.set(0, 0.32, -0.18); limbR.castShadow = true; playerGroup.add(limbR);
+    const shoeMat = new THREE.MeshStandardMaterial({ color: ch.kind === 'human' ? 0xef4444 : 0xf8fafc, roughness: 0.4 });
+    const shoeGeo = new THREE.BoxGeometry(0.26, 0.14, 0.18);
+    limbL = new THREE.Group(); limbL.position.set(0, 0.56, 0.18);
+    const llM = new THREE.Mesh(legGeo, legMat); llM.position.y = -0.24; llM.castShadow = true;
+    const shL = new THREE.Mesh(shoeGeo, shoeMat); shL.position.set(0.06, -0.49, 0);
+    limbL.add(llM, shL); playerGroup.add(limbL);
 
-    // Arms
-    const armGeo = new THREE.CylinderGeometry(0.09, 0.08, 0.54, 10);
-    armL = new THREE.Mesh(armGeo, bodyMat); armL.position.set(0, 0.96, 0.44); armL.castShadow = true; playerGroup.add(armL);
-    armR = new THREE.Mesh(armGeo, bodyMat); armR.position.set(0, 0.96, -0.44); armR.castShadow = true; playerGroup.add(armR);
+    limbR = new THREE.Group(); limbR.position.set(0, 0.56, -0.18);
+    const lrM = new THREE.Mesh(legGeo, legMat); lrM.position.y = -0.24; lrM.castShadow = true;
+    const shR = new THREE.Mesh(shoeGeo, shoeMat); shR.position.set(0.06, -0.49, 0);
+    limbR.add(lrM, shR); playerGroup.add(limbR);
+
+    // Arms with Hand Gloves (pivoted at shoulder!)
+    const armGeo = new THREE.CylinderGeometry(0.085, 0.075, 0.46, 10);
+    const handGeo = new THREE.SphereGeometry(0.095, 8, 8);
+    armL = new THREE.Group(); armL.position.set(0, 1.24, 0.42);
+    const alM = new THREE.Mesh(armGeo, bodyMat); alM.position.y = -0.22; alM.castShadow = true;
+    const hnL = new THREE.Mesh(handGeo, skinMat); hnL.position.y = -0.46;
+    armL.add(alM, hnL); playerGroup.add(armL);
+
+    armR = new THREE.Group(); armR.position.set(0, 1.24, -0.42);
+    const arM = new THREE.Mesh(armGeo, bodyMat); arM.position.y = -0.22; arM.castShadow = true;
+    const hnR = new THREE.Mesh(handGeo, skinMat); hnR.position.y = -0.46;
+    armR.add(arM, hnR); playerGroup.add(armR);
+
+    // Wagging Animal Tail!
+    tailMesh = null;
+    if (ch.kind === 'animal') {
+      tailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 0.46, 8), bodyMat);
+      tailMesh.position.set(-0.4, 0.72, 0); tailMesh.rotation.z = 0.85;
+      playerGroup.add(tailMesh);
+    }
 
     // Archetype & Accessories
     if (ch.kind === 'alien' && ch.acc === 'antenna') {
@@ -1132,7 +1271,17 @@
     } else {
       scene.background = new THREE.Color(biome.sky);
       scene.fog = new THREE.FogExp2(biome.fog, 0.015);
-      hemiLight.intensity = 0.95; dirLight.intensity = 1.15;
+      const lTint = {
+        sunset: [0xfde68a, 0x9a3412, 0xfb923c],
+        ice: [0xe0f2fe, 0x1e3a8a, 0xf0f9ff],
+        forest: [0xdcfce7, 0x14532d, 0xfef9c3],
+        desert: [0xfef3c7, 0x92400e, 0xfde047],
+        rainy: [0xcbd5e1, 0x334155, 0xe2e8f0],
+        nightcity: [0x60a5fa, 0x0f172a, 0x93c5fd]
+      }[biome.type] || [0xffffff, 0x334155, 0xfffbeb];
+      hemiLight.color.setHex(lTint[0]); hemiLight.groundColor.setHex(lTint[1]); dirLight.color.setHex(lTint[2]);
+      hemiLight.intensity = biome.type === 'nightcity' ? 0.55 : 0.95;
+      dirLight.intensity = biome.type === 'nightcity' ? 0.65 : 1.15;
       if (torchLight) torchLight.intensity = 0;
     }
 
@@ -1155,6 +1304,14 @@
       waterMesh.rotation.x = -Math.PI / 2;
       waterMesh.position.set(totalLen * 0.5, -5.2, -2);
       bgGroup.add(waterMesh);
+      // Floating Wooden Logs on Water/Lava!
+      floatLogs = [];
+      const logMat = new THREE.MeshStandardMaterial({ color: isLava ? 0x334155 : 0x78350f, roughness: 0.9 });
+      for (let lx = 2; lx < totalLen; lx += 14) {
+        const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 2.4, 8), logMat);
+        lg.rotation.z = Math.PI / 2; lg.position.set(lx, -5.0, -2.5);
+        bgGroup.add(lg); floatLogs.push({ mesh: lg, ph: lx * 0.4 });
+      }
     }
 
     // 3D Stars & Streetlamps for Night City!
@@ -1213,7 +1370,28 @@
       wildMeshes.push({ mesh: wm, baseY: wy, sp: isNight ? 0.6 + Math.random() * 0.8 : 2.0 + Math.random() * 1.8, ph: Math.random() * 6, isNight });
     }
 
-    // Clouds
+    // Rainbow Arc in village / mountain / rainy biomes!
+    if (biome.type === 'village' || biome.type === 'mountain' || biome.type === 'rainy') {
+      const rCols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x38bdf8, 0xa855f7];
+      rCols.forEach((rc, ri) => {
+        const rb = new THREE.Mesh(new THREE.TorusGeometry(18 - ri * 0.55, 0.25, 6, 32, Math.PI), new THREE.MeshBasicMaterial({ color: rc, transparent: true, opacity: 0.35 }));
+        rb.position.set(totalLen * 0.45, -1, -30);
+        bgGroup.add(rb);
+      });
+    }
+    // Lava Embers rising in sunset / boss levels!
+    lavaEmbers = [];
+    if (biome.type === 'sunset' || currentLevel % 10 === 0) {
+      const emMat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+      const emGeo = new THREE.SphereGeometry(0.11, 5, 5);
+      for (let i = 0; i < 18; i++) {
+        const em = new THREE.Mesh(emGeo, emMat);
+        em.position.set(Math.random() * totalLen, -4 + Math.random() * 6, -2 + (Math.random() - 0.5) * 4);
+        bgGroup.add(em); lavaEmbers.push({ mesh: em, sp: 1.4 + Math.random() * 1.8 });
+      }
+    }
+    // Drifting Clouds
+    driftClouds = [];
     const cloudMat = new THREE.MeshStandardMaterial({ color: biome.type === 'nightcity' ? 0x64748b : 0xffffff, roughness: 0.9 });
     for (let x = -10; x < totalLen + 25; x += 14) {
       const cg = new THREE.Group();
@@ -1221,8 +1399,9 @@
       const s2 = new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 8), cloudMat); s2.position.set(1.5, 0.4, 0);
       const s3 = new THREE.Mesh(new THREE.SphereGeometry(1.2, 10, 8), cloudMat); s3.position.set(3.0, 0, 0);
       cg.add(s1, s2, s3); cg.position.set(x, 10 + (x % 5), -16 - (x % 8));
-      bgGroup.add(cg);
+      bgGroup.add(cg); driftClouds.push(cg);
     }
+    swayTrees = [];
 
     // Rolling Real-Life Hills & Trees / City Buildings
     const hillMat = new THREE.MeshStandardMaterial({
@@ -1248,13 +1427,38 @@
           w1.position.set(x - 0.8, 1.2, -8.05); bgGroup.add(w1);
           const w2 = w1.clone(); w2.position.set(x + 0.8, 2.8, -8.05); bgGroup.add(w2);
         }
+        // Small colorful city shop awning every 27 units
+        if (Math.abs(x) % 27 < 9) {
+          const awn = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.25, 1.1), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+          awn.position.set(x, -0.5, -7.8); bgGroup.add(awn);
+        }
       } else {
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.8, 8), trunkMat);
-        trunk.position.set(x, -1.2, -6.5 - (Math.abs(x) % 3));
-        bgGroup.add(trunk);
-        const crown = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 10), leafMat);
-        crown.position.set(x, 0.9, trunk.position.z);
-        bgGroup.add(crown);
+        // Real-life Village Hut every 27 units in village/forest/mountain
+        if ((biome.type === 'village' || biome.type === 'forest' || biome.type === 'mountain') && Math.abs(x) % 27 < 9) {
+          const hut = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 }));
+          hut.position.set(x + 3.2, -1.6, -8.5); bgGroup.add(hut);
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.2, 4), new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.85 }));
+          roof.position.set(x + 3.2, -0.1, -8.5); roof.rotation.y = Math.PI / 4; bgGroup.add(roof);
+        }
+        if (biome.type === 'desert') {
+          const cac = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 2.4, 8), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 }));
+          cac.position.set(x, -1.2, -6.8); bgGroup.add(cac);
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.9, 6), cac.material);
+          arm.position.set(x + 0.45, -0.7, -6.8); arm.rotation.z = -0.6; bgGroup.add(arm);
+        } else if (biome.type === 'ice' && Math.abs(x) % 27 < 9) {
+          const sm1 = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffffff })); sm1.position.set(x, -1.8, -6.5); bgGroup.add(sm1);
+          const sm2 = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), sm1.material); sm2.position.set(x, -0.85, -6.5); bgGroup.add(sm2);
+          const noseS = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.35, 6), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+          noseS.position.set(x + 0.42, -0.85, -6.5); noseS.rotation.z = -Math.PI / 2; bgGroup.add(noseS);
+        } else {
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.8, 8), trunkMat);
+          trunk.position.set(x, -1.2, -6.5 - (Math.abs(x) % 3));
+          bgGroup.add(trunk);
+          const crown = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 10), leafMat);
+          crown.position.set(x, 0.9, trunk.position.z);
+          bgGroup.add(crown);
+          swayTrees.push({ mesh: crown, baseX: x, ph: x * 0.3 });
+        }
       }
     }
   }
@@ -1270,8 +1474,8 @@
     document.getElementById('levelPill').textContent = `লেভেল ${currentLevel} / ${TOTAL_LEVELS}`;
 
     const floorTex = makeFloorTexture(biome.type, biome.top, biome.body);
-    const bodyMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.85 });
-    const topMat = new THREE.MeshStandardMaterial({ color: biome.top, roughness: 0.7 });
+    const bodyMat = new THREE.MeshStandardMaterial({ map: floorTex, bumpMap: floorTex, bumpScale: 0.14, roughness: 0.85 });
+    const topMat = new THREE.MeshStandardMaterial({ color: biome.top, roughness: (biome.type === 'ice' || biome.type === 'rainy') ? 0.22 : 0.7, metalness: biome.type === 'ice' ? 0.25 : 0.05 });
     const spikeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.4, roughness: 0.3 });
     const coinMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2, emissive: 0xca8a04, emissiveIntensity: 0.35 });
     const sawMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.25 });
@@ -1305,9 +1509,37 @@
       const grp = new THREE.Group();
       const base = new THREE.Mesh(new THREE.BoxGeometry(w, colH, 3.6), bodyMat);
       base.position.set(x + w / 2, y - colH / 2, 0); base.receiveShadow = true;
-      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.3, 3.82), topMat);
-      top.position.set(x + w / 2, y + 0.02, 0); top.receiveShadow = true;
-      grp.add(base, top); worldGroup.add(grp);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.28, 3.82), topMat);
+      top.position.set(x + w / 2, y - 0.02, 0); top.receiveShadow = true;
+      grp.add(base, top);
+      // Real-life surface details along back edge (never blocks gameplay!)
+      if (!isFloatingLedge && w >= 5) {
+        if (biome.type === 'village' || biome.type === 'forest' || biome.type === 'mountain') {
+          const fMat = new THREE.MeshBasicMaterial({ color: 0x78350f });
+          const post1 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.14), fMat); post1.position.set(x + 0.8, y + 0.42, -1.65); grp.add(post1);
+          const post2 = post1.clone(); post2.position.x = x + w - 0.8; grp.add(post2);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(w - 1.6, 0.1, 0.08), fMat); rail.position.set(x + w / 2, y + 0.56, -1.65); grp.add(rail);
+          const flCol = [0xfef08a, 0xf472b6, 0x38bdf8][Math.floor(Math.abs(x)) % 3];
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 6, 6), new THREE.MeshBasicMaterial({ color: flCol }));
+          fl.position.set(x + w * 0.3, y + 0.18, -1.4); grp.add(fl);
+          const fl2 = fl.clone(); fl2.position.x = x + w * 0.72; grp.add(fl2);
+        } else if (biome.type === 'city' || biome.type === 'nightcity') {
+          const dash = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.06, 0.25), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
+          dash.position.set(x + w * 0.35, y + 0.14, 0.0); grp.add(dash);
+          const dash2 = dash.clone(); dash2.position.x = x + w * 0.7; grp.add(dash2);
+          // Traffic Cone on back edge
+          if (Math.floor(Math.abs(x)) % 3 === 0) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.56, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            cone.position.set(x + 1.1, y + 0.4, -1.55); grp.add(cone);
+          }
+        }
+        // Overhanging Grass Vine / Subterranean Crystal & Rock accent
+        const vine = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.65, 0.12), new THREE.MeshBasicMaterial({ color: biome.type === 'ice' ? 0x93c5fd : 0x16a34a }));
+        vine.position.set(x + w * 0.2, y - 0.42, 1.92); grp.add(vine);
+        const crys = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshBasicMaterial({ color: biome.type === 'desert' ? 0xf59e0b : 0x38bdf8 }));
+        crys.position.set(x + w * 0.65, y - 1.6, 1.82); grp.add(crys);
+      }
+      worldGroup.add(grp);
       platforms.push({ x, y, w, h: colH });
     }
 
@@ -1322,7 +1554,11 @@
     }
 
     let cx = -3, cy = 0;
-    addPlat(cx, cy, 8); cx += 8;
+    addPlat(cx, cy, 8);
+    // Starting Neon/Stone Pad
+    const startPad = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    startPad.position.set(0, 0.2, 0); worldGroup.add(startPad);
+    cx += 8;
 
     const numSegs = endlessMode ? 28 : (12 + Math.min(8, Math.floor(currentLevel / 80)));
     const cpSet = (saved.hardcoreMode || endlessMode) ? new Set() : new Set([Math.floor(numSegs * 0.25), Math.floor(numSegs * 0.5), Math.floor(numSegs * 0.75)]);
@@ -1341,7 +1577,7 @@
         addCheckpoint(cx + 3.2, cy);
         cx += 6.0;
       }
-      const gap = 1.4 + rng() * 1.1;
+      const gap = currentLevel <= 20 ? (1.1 + rng() * 0.7) : (1.4 + rng() * 1.1);
       const dy = (rng() < 0.45 ? 1 : -1) * (rng() < 0.55 ? 1.1 : 0.4);
       const w = 6.2 + rng() * 3.0;
       cy = Math.max(-2.6, Math.min(4.2, cy + dy));
@@ -1411,7 +1647,8 @@
       }
 
       // 14 DISTINCT ONE-TIME INVISIBLE 3D AMBUSH TRAPS!
-      const tType = Math.floor(rng() * 14);
+      const maxTrapTypes = currentLevel <= 10 ? 5 : (currentLevel <= 25 ? 9 : 14);
+      const tType = Math.floor(rng() * maxTrapTypes);
       const tx = cx + w * 0.52;
       const spdScale = Math.min(3.5, currentLevel * 0.01);
       if (tType === 0) {
@@ -1488,7 +1725,12 @@
     const doorX = cx + 4.4;
     const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.7, 0.5), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xca8a04, emissiveIntensity: 0.45 }));
     doorFrame.position.set(doorX, cy + 1.45, 0);
-    worldGroup.add(doorFrame);
+    // 3D Archway Gate & Colorful Balloons beside Goal Door!
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.16, 8, 20, Math.PI), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6 }));
+    arch.position.set(doorX, cy + 2.1, 0);
+    const bln1 = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 })); bln1.position.set(doorX - 1.5, cy + 3.4, 0.2);
+    const bln2 = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); bln2.position.set(doorX + 1.5, cy + 3.6, -0.2);
+    worldGroup.add(doorFrame, arch, bln1, bln2);
 
     build3DBackground(biome, cx + 12);
 
@@ -1565,7 +1807,7 @@
       spawn3DBurst(player.x, player.y + 1, 0x38bdf8, 14, 6);
       SFX.spring(); showToast('🛡️ শিল্ড আপনাকে বাঁচিয়েছে!'); return;
     }
-    state = 'dead'; stateTimer = 1.05; playerGroup.visible = false;
+    state = 'dead'; stateTimer = 0.65; playerGroup.visible = false;
     shakeMag = 0.45; shakeTime = 0.35;
     // 3D Ragdoll cube burst!
     const ch = CHARACTERS.find(c => c.id === saved.equipped) || CHARACTERS[0];
@@ -1624,7 +1866,17 @@
       camera.lookAt(px, py, 0);
       return;
     }
-    if (!levelObj || paused || !gameStarted) return;
+    if (!levelObj) return;
+    // Live animated 3D world even on the Start Screen!
+    if (!gameStarted || paused) {
+      const tIdle = performance.now() * 0.001;
+      for (const c of driftClouds) { c.position.x += dt * 0.35; if (c.position.x > levelObj.worldLen + 30) c.position.x = -18; }
+      for (const st of swayTrees) { st.mesh.position.x = st.baseX + Math.sin(tIdle * 1.4 + st.ph) * 0.14; }
+      if (waterMesh) waterMesh.position.y = -5.2 + Math.sin(tIdle * 3) * 0.2;
+      const breathIdle = Math.sin(tIdle * 3.5) * 0.035;
+      playerGroup.scale.set(1, 1 + breathIdle, 1);
+      return;
+    }
     if (cinematicTimer > 0) cinematicTimer = Math.max(0, cinematicTimer - dt);
     if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
     if (emoteTimer > 0) emoteTimer = Math.max(0, emoteTimer - dt);
@@ -1678,6 +1930,14 @@
       if (w.mesh.position.y < -4) w.mesh.position.y = 16;
     }
     if (waterMesh) waterMesh.position.y = -5.2 + Math.sin(performance.now() * 0.003) * 0.2;
+    const tNow = performance.now() * 0.001;
+    for (const c of driftClouds) { c.position.x += dt * 0.35; if (c.position.x > levelObj.worldLen + 30) c.position.x = -18; }
+    for (const st of swayTrees) { st.mesh.position.x = st.baseX + Math.sin(tNow * 1.4 + st.ph) * 0.14; }
+    for (const em of lavaEmbers) { em.mesh.position.y += em.sp * dt; if (em.mesh.position.y > 4) em.mesh.position.y = -5; }
+    if (levelObj.biomeType === 'rainy') {
+      splashT -= dt;
+      if (splashT <= 0) { splashT = 0.24; spawn3DBurst(player.x + (Math.random() - 0.5) * 10, player.y + 0.18, 0xe0f2fe, 1, 2.0); }
+    }
 
     if (state === 'dead') {
       stateTimer -= dt;
@@ -1688,7 +1948,12 @@
 
     const move = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     const speed = skateTimer > 0 ? 11.2 : 7.2;
-    player.vx = (skateTimer > 0 ? 1 : move) * speed;
+    const targetVx = (skateTimer > 0 ? 1 : move) * speed;
+    if (levelObj.biomeType === 'ice' && skateTimer <= 0) {
+      player.vx += (targetVx - player.vx) * Math.min(1, dt * 3.8);
+    } else {
+      player.vx = targetVx;
+    }
     if (move !== 0 || skateTimer > 0) player.facing = skateTimer > 0 ? 1 : move;
 
     if (keys.jumpPressed && !player.onGround && doubleJumpAvail && saved.doubleJumps > 0) {
@@ -1698,7 +1963,8 @@
     if (player.onGround) coyoteTimer = 0.12; else coyoteTimer = Math.max(0, coyoteTimer - dt);
     if (keys.jumpPressed && coyoteTimer > 0) {
       player.vy = saved.moonMode ? 13.8 : 11.4; player.onGround = false; coyoteTimer = 0;
-      spawn3DBurst(player.x, player.y, 0xe2e8f0, 5, 3); SFX.jump();
+      squashY = 1.28;
+      spawn3DBurst(player.x, player.y, levelObj.biomeType === 'desert' ? 0xfde047 : 0xe2e8f0, 5, 3); SFX.jump();
     }
     keys.jumpPressed = false;
 
@@ -1708,11 +1974,12 @@
     player.y += player.vy * dt;
     if (player.x < -2.6) player.x = -2.6;
 
+    wasOnGround = player.onGround;
     player.onGround = false;
     for (const p of levelObj.platforms) {
       if (player.x + 0.35 > p.x && player.x - 0.35 < p.x + p.w) {
         if (prevY >= p.y - 0.25 && player.y <= p.y + 0.18 && player.vy <= 0) {
-          player.y = p.y + 0.15; player.vy = 0; player.onGround = true;
+          player.y = p.y + 0.14; player.vy = 0; player.onGround = true;
         }
       }
     }
@@ -1733,15 +2000,77 @@
         playFootstep(levelObj.biomeType);
         while (footprints.length >= 12) { const old = footprints.shift(); fxGroup.remove(old.mesh); }
         const fp = new THREE.Mesh(sharedFootprintGeo, sharedFootprintMat);
-        fp.position.set(player.x, player.y + 0.02, (Math.random() - 0.5) * 0.22);
+        fp.position.set(player.x, player.y + 0.06, (Math.random() - 0.5) * 0.22);
         fxGroup.add(fp); footprints.push({ mesh: fp, life: 1.0 });
       }
     } else {
       if (limbL) limbL.rotation.z *= 0.8; if (limbR) limbR.rotation.z *= 0.8;
       if (armL) armL.rotation.z *= 0.8; if (armR) armR.rotation.z *= 0.8;
     }
+    if (player.onGround && !wasOnGround) squashY = 0.74;
+    squashY += (1 - squashY) * Math.min(1, dt * 11);
+    const breath = (Math.abs(player.vx) < 0.2 && player.onGround) ? Math.sin(performance.now() * 0.005) * 0.035 : 0;
+    const invXZ = 1 / Math.sqrt(Math.max(0.65, squashY));
+    playerGroup.scale.set(invXZ, squashY + breath, invXZ);
+    // Skateboard balance lean or Jump spread pose
+    // Shield 3D Force Field Bubble visibility & spin
+    if (shieldBubble) {
+      shieldBubble.visible = (shieldActive && saved.shields > 0);
+      if (shieldBubble.visible) shieldBubble.rotation.y += dt * 1.8;
+    }
+    // Run forward tilt & bobbing OR Skateboard lean OR Win Celebration Pose
+    if (state === 'win') {
+      if (armL) armL.rotation.z = 2.6; if (armR) armR.rotation.z = -2.6;
+    } else if (skateTimer > 0) {
+      playerGroup.rotation.z = -0.18;
+    } else if (Math.abs(player.vx) > 0.3 && player.onGround) {
+      playerGroup.rotation.z = -0.09;
+      puffT -= dt;
+      if (puffT <= 0) { puffT = 0.22; spawn3DBurst(player.x - player.facing * 0.35, player.y + 0.12, levelObj.biomeType === 'desert' ? 0xfde047 : 0xe2e8f0, 1, 1.4); }
+    } else {
+      playerGroup.rotation.z = 0;
+    }
+    if (!player.onGround && emoteTimer <= 0) {
+      if (armL) armL.rotation.z = 0.9; if (armR) armR.rotation.z = -0.9;
+    }
+    // Subtle Eye Tracking toward facing direction / jump!
+    if (pupilL && pupilR) {
+      const lookY = player.vy > 1 ? 0.03 : (player.vy < -1 ? -0.03 : 0);
+      pupilL.position.y = 1.72 + lookY;
+      pupilR.position.y = 1.72 + lookY;
+    }
+    // Eye blinking!
+    blinkT -= dt;
+    if (blinkT <= 0) {
+      if (eyeMeshL && eyeMeshR) { eyeMeshL.scale.y = 0.15; eyeMeshR.scale.y = 0.15; }
+      if (blinkT < -0.12) { blinkT = 2.4 + Math.random() * 2.8; if (eyeMeshL && eyeMeshR) { eyeMeshL.scale.y = 1; eyeMeshR.scale.y = 1; } }
+    }
+    // Animal tail wag!
+    if (tailMesh) tailMesh.rotation.y = Math.sin(performance.now() * 0.012) * 0.55;
+    // Animate floating logs
+    for (const fl of floatLogs) fl.mesh.position.y = -5.0 + Math.sin(performance.now() * 0.0025 + fl.ph) * 0.22;
+    // Update Blob Drop Shadow Ring directly beneath player!
+    if (blobShadow) {
+      let shY = null;
+      for (const p of levelObj.platforms) {
+        if (player.x >= p.x && player.x <= p.x + p.w && p.y <= player.y + 0.3) {
+          if (shY === null || p.y > shY) shY = p.y;
+        }
+      }
+      if (shY !== null) {
+        blobShadow.visible = true;
+        const dist = Math.max(0, player.y - shY);
+        const sc = Math.max(0.35, 1.0 - dist * 0.1);
+        blobShadow.position.set(player.x, shY + 0.15, 0);
+        blobShadow.scale.set(sc, 1, sc);
+      } else { blobShadow.visible = false; }
+    }
     playerGroup.position.set(player.x, player.y, 0);
-    if (emoteTimer <= 0) playerGroup.rotation.y = player.facing > 0 ? 0 : Math.PI;
+    if (emoteTimer <= 0) {
+      const targetYaw = player.facing > 0 ? 0 : Math.PI;
+      curYaw += (targetYaw - curYaw) * Math.min(1, dt * 14);
+      playerGroup.rotation.y = curYaw;
+    }
     // Dynamic Trail Effect
     if (saved.trail && saved.trail !== 'none' && (Math.abs(player.vx) > 0.2 || !player.onGround)) {
       trailTimer -= dt;
@@ -1819,14 +2148,16 @@
     // Smooth 3D Follow Camera (Side 2.5D OR Angled 3D View + Shake!)
     const sx = shakeTime > 0 ? (Math.random() - 0.5) * shakeMag : 0;
     const sy = shakeTime > 0 ? (Math.random() - 0.5) * shakeMag : 0;
-    const isChase = saved.camMode === '3d';
-    const targetCamX = player.x + (isChase ? -4.8 : player.facing * 1.4);
-    const targetCamY = player.y + (isChase ? 5.2 : 3.6);
-    const targetCamZ = isChase ? 11.2 : 13.5;
-    camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 6) + sx;
-    camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 5) + sy;
+    const isChase = saved.camMode === '3d', isAction = saved.camMode === 'action';
+    const targetCamX = player.x + (isChase ? -4.8 : (isAction ? player.facing * 1.0 : player.facing * 1.4));
+    const targetCamY = player.y + (isChase ? 5.2 : (isAction ? 2.6 : 3.6));
+    const targetCamZ = isChase ? 11.2 : (isAction ? 8.6 : 13.5);
+    const lerpX = camera.position.x + (targetCamX - camera.position.x) * Math.min(1, dt * 6);
+    const lerpY = camera.position.y + (targetCamY - camera.position.y) * Math.min(1, dt * 5);
+    camera.position.x = lerpX;
+    camera.position.y = lerpY;
     camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 5);
-    camera.lookAt(player.x + player.facing * 1.5, player.y + 1.2, 0);
+    camera.lookAt(player.x + player.facing * 1.5 + sx * 0.4, player.y + 1.2 + sy * 0.4, 0);
     dirLight.position.set(player.x + 8, player.y + 16, 10);
     dirLight.target.position.set(player.x, player.y, 0);
 
@@ -1835,6 +2166,7 @@
       if (!cp.reached && Math.abs(player.x - cp.x) < 1.1 && Math.abs(player.y - cp.y) < 2.2) {
         cp.reached = true; activeSpawn = { x: cp.x, y: cp.y + 0.2 };
         cp.flagMat.color.setHex(0x22c55e); cp.flagMat.emissive.setHex(0x16a34a);
+        spawn3DBurst(cp.x, cp.y + 1.8, 0x22c55e, 10, 6); spawn3DBurst(cp.x, cp.y + 2.0, 0xfacc15, 8, 6.5);
         SFX.cp(); showToast('🚩 চেকপয়েন্ট সেভ হয়েছে!');
       }
     }
@@ -1903,8 +2235,9 @@
           if (tr.mesh.material) { tr.mesh.material.transparent = false; tr.mesh.material.opacity = 1; }
         }
         if (Math.abs(player.x - tr.x) < tr.triggerDist && Math.abs(player.y - (tr.type === 'crusher' || tr.type === 'anvil' ? tr.floorY : tr.y)) < 3.4) {
-          tr.state = 'active'; tr.mesh.visible = true;
+          tr.state = 'active'; tr.mesh.visible = true; tr.warnT = (tr.type === 'bait_coin' || tr.type === 'fake_door') ? 0 : 0.15;
           if (tr.mesh.material) { tr.mesh.material.transparent = false; tr.mesh.material.opacity = 1; }
+          if (tr.warnT > 0) spawn3DBurst(tr.x, tr.y + 0.35, 0xfef08a, 3, 2.2);
           tr.timer = (tr.type === 'spike' || tr.type === 'claw' || tr.type === 'laser' || tr.type === 'lightning') ? 0.85 : 1.75;
           const pan = Math.max(-1, Math.min(1, (tr.x - player.x) / 6));
           tone(200, 60, 0.2, 'sawtooth', 0.22, 0, pan);
@@ -1916,6 +2249,7 @@
           }
         }
       } else if (tr.state === 'active') {
+        if (tr.warnT > 0) { tr.warnT -= tDt; continue; }
         tr.timer -= tDt;
         if (tr.type === 'spike' || tr.type === 'claw') {
           tr.mesh.position.y = Math.min(tr.y + 0.58, tr.mesh.position.y + tDt * 11);
@@ -1948,6 +2282,10 @@
     if (Math.hypot(player.x - levelObj.door.x, player.y - levelObj.door.y) < 1.45) {
       if (endlessMode) { saved.coins += 50; showToast('♾ +50 কয়েন! পরের ধাপ...'); loadLevel(currentLevel + 1); return; }
       winLevel(); return;
+    }
+    if (player.y < -5.0 && waterMesh) {
+      const isLava = (levelObj.biomeType === 'sunset' || levelObj.isBoss);
+      spawn3DBurst(player.x, -4.8, isLava ? 0xf97316 : 0x7dd3fc, 10, 5.5);
     }
     if (player.y < -8) killPlayer();
     updateHUD();
@@ -2292,10 +2630,13 @@
     persist(); updateHUD(); SFX.win(); showToast(msg);
     document.getElementById('spinTag').textContent = 'শেষ';
   });
+  const CAM_MODES = [['side','2.5D সাইড'], ['3d','3D অ্যাঙ্গেল'], ['action','অ্যাকশন ক্লোজ-আপ']];
   document.getElementById('camBtn').addEventListener('click', () => {
-    saved.camMode = saved.camMode === '3d' ? 'side' : '3d'; persist();
-    document.getElementById('camBtn').innerHTML = saved.camMode === '3d' ? '<span>🎥 ক্যামেরা: 3D অ্যাঙ্গেল</span>' : '<span>🎥 ক্যামেরা: 2.5D সাইড</span>';
-    showToast(saved.camMode === '3d' ? '🎥 3D অ্যাঙ্গেল ভিউ!' : '🎥 2.5D সাইড ভিউ!');
+    const ci = CAM_MODES.findIndex(x => x[0] === saved.camMode);
+    const nxt = CAM_MODES[(ci + 1) % CAM_MODES.length];
+    saved.camMode = nxt[0]; persist();
+    document.getElementById('camBtn').innerHTML = `<span>🎥 ক্যামেরা: ${nxt[1]}</span>`;
+    showToast(`🎥 ${nxt[1]} ভিউ!`);
   });
   document.getElementById('gfxBtn').addEventListener('click', () => {
     saved.gfxHigh = !saved.gfxHigh; persist();
@@ -2374,7 +2715,7 @@
 
   // Levels Modal (All 999 levels in 100-level tabs with stars!)
   const levelsModal = document.getElementById('levelsModal');
-  let lvlPage = Math.floor((currentLevel - 1) / 100);
+  let lvlPage = Math.floor((currentLevel - 1) / 100), lvlFilter = 'all';
   function renderLevelsPage() {
     const g = document.getElementById('lvlGrid'); g.innerHTML = '';
     let tabs = document.getElementById('lvlTabs');
@@ -2400,8 +2741,20 @@
     const nextB = document.createElement('button'); nextB.className = 'btn'; nextB.textContent = '▶';
     nextB.addEventListener('click', () => { lvlPage = Math.min(maxPages - 1, lvlPage + 1); renderLevelsPage(); });
     tabs.append(prevB, sel, nextB);
+    const fRow = document.createElement('div');
+    fRow.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;width:100%;margin-top:4px;';
+    [['all','সব'],['boss','👑 বস'],['cleared','✓ ক্লিয়ার'],['star3','⭐⭐⭐']].forEach(([k, lbl]) => {
+      const fb = document.createElement('button'); fb.className = 'btn' + (lvlFilter === k ? ' active' : '');
+      fb.style.cssText = 'font-size:10px;padding:3px 7px;'; fb.textContent = lbl;
+      fb.addEventListener('click', () => { lvlFilter = k; renderLevelsPage(); });
+      fRow.appendChild(fb);
+    });
+    tabs.appendChild(fRow);
     const start = lvlPage * 100 + 1, end = Math.min(TOTAL_LEVELS, (lvlPage + 1) * 100);
     for (let i = start; i <= end; i++) {
+      if (lvlFilter === 'boss' && i % 10 !== 0) continue;
+      if (lvlFilter === 'cleared' && !saved.cleared[i]) continue;
+      if (lvlFilter === 'star3' && (saved.stars[i] || 0) < 3) continue;
       const b = document.createElement('button');
       b.className = 'lvl-btn' + (saved.cleared[i] ? ' cleared' : '') + (i === currentLevel ? ' current' : '');
       const st = saved.stars[i] || 0;
@@ -2530,7 +2883,7 @@
   });
 
   // Sync UI toggle labels from saved preferences
-  document.getElementById('camBtn').innerHTML = saved.camMode === '3d' ? '<span>🎥 ক্যামেরা: 3D অ্যাঙ্গেল</span>' : '<span>🎥 ক্যামেরা: 2.5D সাইড</span>';
+  document.getElementById('camBtn').innerHTML = `<span>🎥 ক্যামেরা: ${({side:'2.5D সাইড','3d':'3D অ্যাঙ্গেল',action:'অ্যাকশন ক্লোজ-আপ'})[saved.camMode] || '2.5D সাইড'}</span>`;
   document.getElementById('gfxBtn').innerHTML = saved.gfxHigh ? '<span>⚡ গ্রাফিক্স: High</span>' : '<span>⚡ গ্রাফিক্স: Low (ফাস্ট)</span>';
   document.getElementById('musicBtn').innerHTML = saved.musicOn ? '<span>🎵 মিউজিক: চালু</span>' : '<span>🎵 মিউজিক: বন্ধ</span>';
   if (saved.lastSpin === new Date().toISOString().slice(0, 10)) document.getElementById('spinTag').textContent = 'শেষ';
